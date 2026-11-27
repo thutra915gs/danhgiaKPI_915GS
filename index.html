@@ -906,6 +906,9 @@
             <button class="btn btn-orange-primary" onclick="openMinutesModal()">
               <i class="fa-solid fa-file-signature"></i> In Biên bản họp bình xét
             </button>
+            <button class="btn btn-danger-outline" onclick="promptDeleteAllDraftsInPeriod()">
+              <i class="fa-solid fa-trash-can"></i> Xóa dữ liệu nháp kỳ này
+            </button>
           </div>
         </div>
 
@@ -1346,61 +1349,147 @@
       "Bùi Thị Nhíp": "Ban Giám hiệu",
       "Nguyễn Thị Hồng Vân": "Ban Giám hiệu"
 };
+
     const STAFF_CAMPUS_MAP = {
-   "Hoàng Thị Thu Hằng": "Trường chính", "Nguyễn Thùy Linh": "Trường chính", "Đặng Thị Nguyệt": "Tiểu học Gia Sàng",
-   "Bùi Thị Hảo": "Tiểu học Gia Sàng", "Hứa Thu Hiền": "Tiểu học Gia Sàng", "Trần Lệ Thu": "Tiểu học Gia Sàng",
-   "Lý Thị Trang": "Tiểu học Gia Sàng", "Nguyễn Thị Thu Hằng": "Tiểu học Gia Sàng", "Dương Thu Hường": "Trường chính",
-   "Vi Thị Nga": "Trường chính", "Luân Thị Hoài Thương": "Tiểu học Gia Sàng", "Nguyễn Thị Quỳnh": "Tiểu học Gia Sàng",
-   "Nguyễn Thị Huyền Trang": "Tiểu học Gia Sàng", "Nguyễn Thị Chiên": "Tiểu học Gia Sàng", "Tô Thị Đông": "Tiểu học Gia Sàng",
-   "Lý Thu Thảo": "Tiểu học Gia Sàng", "Nguyễn Thị Minh Huệ": "Trường chính", "Nguyễn Thi Thu Hà": "Trường chính",
-   "Bạch Thị Kim Oanh": "Tiểu học Gia Sàng", "Đặng Thị Xiêm": "Tiểu học Gia Sàng", "Nguyễn Ngọc Bích": "Tiểu học Gia Sàng",
-   "Hà Thanh Huyền": "Tiểu học Gia Sàng", "Trần Thị Hồng Anh": "Tiểu học Gia Sàng", "Nguyễn Thu Hằng": "Tiểu học Gia Sàng",
-   "Lưu Vũ Huyền Nhung": "Trường chính", "Lê Thanh Hương": "Tiểu học Gia Sàng", "Chu Hải Anh": "Trường chính",
-   "Nguyễn Thị Thu Hà": "Tiểu học Gia Sàng", "Trần Lan Phương": "Tiểu học Gia Sàng", "Trần Xuân Quý": "Tiểu học Gia Sàng",
-   "Chu Yến Nhi": "Trường chính", "Hoàng Hồng Thuý": "Trường chính", "Dương Ngọc Mai": "Tiểu học Gia Sàng",
-   "Nguyễn Đàm Lâm": "Trường chính", "Lê Thị Nhàn": "Trường chính", "Trần Thu Trang": "Tiểu học Gia Sàng",
-   "Lưu Thị Huệ": "Tiểu học Gia Sàng", "Dương Thị Lan": "Tiểu học Gia Sàng", "Trương Thị Hồng Nhung": "Tiểu học Gia Sàng",
-   "Nguyễn Thị Thanh Xuân": "Trường chính", "Nguyễn Thị Hà Giang": "Trường chính", "Nguyễn Thị Huyền": "Tiểu học Gia Sàng",
-   "Vũ Thị Thi": "Tiểu học Gia Sàng", "Ân Tiến Dũng": "Tiểu học Gia Sàng", "Hứa Kim Chi": "Tiểu học Gia Sàng",
-   "Ngô Minh Thuỳ": "Tiểu học Gia Sàng", "Nguyễn Hà Thu": "Tiểu học Gia Sàng", "Nguyễn Thị Thơm": "Tiểu học Gia Sàng",
-   "Nguyễn Thị Thanh Thảo": "Tiểu học Gia Sàng", "Nguyễn Thị Thu Trà": "Trường chính", "Dương Ngọc Ánh": "Tiểu học Gia Sàng",
-   "Đoàn Thanh Tuấn": "Trường chính", "Nguyễn Thị Nga": "Tiểu học Gia Sàng", "Nguyễn Thị Hiền": "Trường chính",
-   "Nguyễn Thị Kim Hoa": "Tiểu học Gia Sàng", "Nguyễn Thị Thu Thương": "Trường chính", "Nguyễn Thị Hải": "Tiểu học Gia Sàng",
-   "Nguyễn Quỳnh Anh": "Tiểu học Gia Sàng", "Vũ Minh Hiếu": "Tiểu học Gia Sàng", "Nguyễn Huy Hoàng": "Tiểu học Gia Sàng",
-   "Vũ Thị Loan": "Tiểu học Gia Sàng", "Hà Thị Phương Loan": "THCS Gia Sàng", "Vương Thị Thủy": "Trường chính",
-   "Trần Thị Thu Hoài": "THCS Gia Sàng", "Nguyễn Thị Khánh Hiền": "THCS Gia Sàng", "Nguyễn Thị Kiều": "THCS Gia Sàng",
-   "Mai Phương Thảo": "Trường chính", "Ma Thị Uyên": "THCS Gia Sàng", "Nguyễn Thị Anh Ngọc": "THCS Gia Sàng",
-   "Lê Khắc Phúc": "THCS Gia Sàng", "Phạm Thị Bảo Yến": "Trường chính", "Đào Thị Vân Anh": "Trường chính",
-   "Nguyễn Thị Thuỳ Linh": "THCS Gia Sàng", "Nguyễn Thị Hạnh": "Trường chính", "Trần Thị Thanh Xuyên": "THCS Gia Sàng",
-   "Đào Thị Phương Nhung": "THCS Gia Sàng", "Đinh Thị Thanh Nam": "Trường chính", "Trần Thị Hương": "THCS Gia Sàng",
-   "Nguyễn Hải Yến": "Trường chính", "Dương Thị Hương": "THCS Gia Sàng", "Phan Thị Hà": "THCS Gia Sàng",
-   "Dương Thị Kiều Anh": "THCS Gia Sàng", "Dương Thị Uyên": "THCS Gia Sàng", "Lê Thị Thanh Thuỷ": "Trường chính",
-   "Nguyễn Lệ Quyên": "THCS Gia Sàng", "Phạm Hữu Phúc": "THCS Gia Sàng", "Nguyễn Ngọc Anh": "THCS Gia Sàng",
-   "Nguyễn Thị Hoàng Nguyên": "Trường chính", "Ngô Thị Thu Thuỷ": "Trường chính", "Lê Thị Hồng": "Trường chính",
-   "Bùi Ngọc Viễn": "Trường chính", "Nguyễn Thị Đoan Trang": "Trường chính", "Nguyễn Thị Thu": "THCS Gia Sàng",
-   "Thân Thị Hường": "THCS Gia Sàng", "Nguyễn Thị Thùy Linh": "THCS Gia Sàng", "Đỗ Thị Thu Hiền": "THCS Gia Sàng",
-   "Lê Minh Ngọc": "Trường chính", "Trịnh Ngọc Bích": "Trường chính", "Nguyễn Thị Minh Phượng": "THCS Gia Sàng",
-   "Ninh Thị Bích Lụa": "THCS Gia Sàng", "Trần Thị Anh": "THCS Gia Sàng", "Hoàng Anh Tuấn": "THCS Gia Sàng",
-   "Vũ Thị Tuyết Nhung": "THCS Gia Sàng", "Đào Thị Ngát": "THCS Gia Sàng", "Dương Ngọc Lan": "THCS Gia Sàng",
-   "Trần Thị Thanh Hải": "THCS Gia Sàng", "Ngô Thị Tân": "THCS Gia Sàng", "Phan Thị Hồng": "THCS Gia Sàng",
-   "Nguyễn Thị Liên Hương": "Trường chính", "Lê Quỳnh Anh": "Trường chính", "Trương Minh Quang": "Trường chính",
-   "Phạm Thị Loan": "Trường chính", "Trần Thảo My": "Trường chính", "Dương Thị Thái": "Trường chính",
-   "Phạm Thị Mơ": "Tiểu học Gia Sàng", "Dương Thị Vân": "Trường chính", "Trần Thị Thu Thảo": "THCS Gia Sàng",
-   "Lê Thị Phương": "THCS Gia Sàng", "Kim Thị Tâm": "Trường chính", "Hoàng Thị Huệ": "Trường chính",
-   "Nguyễn Thị Liễu": "Trường chính", "Hoàng Thị Hương": "Trường chính", "Bùi Thị Thanh Hoàn": "Trường chính",
-   "Trần Thu Hoài": "Tiểu học Gia Sàng", "Bùi Thị Nhíp": "Trường chính", "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
- };
+      "Hoàng Thị Thu Hằng": "Trường chính",
+      "Nguyễn Thùy Linh": "Trường chính",
+      "Đặng Thị Nguyệt": "Tiểu học Gia Sàng",
+      "Bùi Thị Hảo": "Tiểu học Gia Sàng",
+      "Hứa Thu Hiền": "Tiểu học Gia Sàng",
+      "Trần Lệ Thu": "Tiểu học Gia Sàng",
+      "Lý Thị Trang": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thu Hằng": "Tiểu học Gia Sàng",
+      "Dương Thu Hường": "Trường chính",
+      "Vi Thị Nga": "Trường chính",
+      "Luân Thị Hoài Thương": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Quỳnh": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Huyền Trang": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Chiên": "Tiểu học Gia Sàng",
+      "Tô Thị Đông": "Tiểu học Gia Sàng",
+      "Lý Thu Thảo": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Minh Huệ": "Trường chính",
+      "Nguyễn Thi Thu Hà": "Trường chính",
+      "Bạch Thị Kim Oanh": "Tiểu học Gia Sàng",
+      "Đặng Thị Xiêm": "Tiểu học Gia Sàng",
+      "Nguyễn Ngọc Bích": "Tiểu học Gia Sàng",
+      "Hà Thanh Huyền": "Tiểu học Gia Sàng",
+      "Trần Thị Hồng Anh": "Tiểu học Gia Sàng",
+      "Nguyễn Thu Hằng": "Tiểu học Gia Sàng",
+      "Lưu Vũ Huyền Nhung": "Trường chính",
+      "Lê Thanh Hương": "Tiểu học Gia Sàng",
+      "Chu Hải Anh": "Trường chính",
+      "Nguyễn Thị Thu Hà": "Tiểu học Gia Sàng",
+      "Trần Lan Phương": "Tiểu học Gia Sàng",
+      "Trần Xuân Quý": "Tiểu học Gia Sàng",
+      "Chu Yến Nhi": "Trường chính",
+      "Hoàng Hồng Thuý": "Trường chính",
+      "Dương Ngọc Mai": "Tiểu học Gia Sàng",
+      "Nguyễn Đàm Lâm": "Trường chính",
+      "Lê Thị Nhàn": "Trường chính",
+      "Trần Thu Trang": "Tiểu học Gia Sàng",
+      "Lưu Thị Huệ": "Tiểu học Gia Sàng",
+      "Dương Thị Lan": "Tiểu học Gia Sàng",
+      "Trương Thị Hồng Nhung": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thanh Xuân": "Trường chính",
+      "Nguyễn Thị Hà Giang": "Trường chính",
+      "Nguyễn Thị Huyền": "Tiểu học Gia Sàng",
+      "Vũ Thị Thi": "Tiểu học Gia Sàng",
+      "Ân Tiến Dũng": "Tiểu học Gia Sàng",
+      "Hứa Kim Chi": "Tiểu học Gia Sàng",
+      "Ngô Minh Thuỳ": "Tiểu học Gia Sàng",
+      "Nguyễn Hà Thu": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thơm": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thanh Thảo": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thu Trà": "Trường chính",
+      "Dương Ngọc Ánh": "Tiểu học Gia Sàng",
+      "Đoàn Thanh Tuấn": "Trường chính",
+      "Nguyễn Thị Nga": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Hiền": "Trường chính",
+      "Nguyễn Thị Kim Hoa": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thu Thương": "Trường chính",
+      "Nguyễn Thị Hải": "Tiểu học Gia Sàng",
+      "Nguyễn Quỳnh Anh": "Tiểu học Gia Sàng",
+      "Vũ Minh Hiếu": "Tiểu học Gia Sàng",
+      "Nguyễn Huy Hoàng": "Tiểu học Gia Sàng",
+      "Vũ Thị Loan": "Tiểu học Gia Sàng",
+      "Hà Thị Phương Loan": "THCS Gia Sàng",
+      "Vương Thị Thủy": "Trường chính",
+      "Trần Thị Thu Hoài": "THCS Gia Sàng",
+      "Nguyễn Thị Khánh Hiền": "THCS Gia Sàng",
+      "Nguyễn Thị Kiều": "THCS Gia Sàng",
+      "Mai Phương Thảo": "Trường chính",
+      "Ma Thị Uyên": "THCS Gia Sàng",
+      "Nguyễn Thị Anh Ngọc": "THCS Gia Sàng",
+      "Lê Khắc Phúc": "THCS Gia Sàng",
+      "Phạm Thị Bảo Yến": "Trường chính",
+      "Đào Thị Vân Anh": "Trường chính",
+      "Nguyễn Thị Thuỳ Linh": "THCS Gia Sàng",
+      "Nguyễn Thị Hạnh": "Trường chính",
+      "Trần Thị Thanh Xuyên": "THCS Gia Sàng",
+      "Đào Thị Phương Nhung": "THCS Gia Sàng",
+      "Đinh Thị Thanh Nam": "Trường chính",
+      "Trần Thị Hương": "THCS Gia Sàng",
+      "Nguyễn Hải Yến": "Trường chính",
+      "Dương Thị Hương": "THCS Gia Sàng",
+      "Phan Thị Hà": "THCS Gia Sàng",
+      "Dương Thị Kiều Anh": "THCS Gia Sàng",
+      "Dương Thị Uyên": "THCS Gia Sàng",
+      "Lê Thị Thanh Thuỷ": "Trường chính",
+      "Nguyễn Lệ Quyên": "THCS Gia Sàng",
+      "Phạm Hữu Phúc": "THCS Gia Sàng",
+      "Nguyễn Ngọc Anh": "THCS Gia Sàng",
+      "Nguyễn Thị Hoàng Nguyên": "Trường chính",
+      "Ngô Thị Thu Thuỷ": "Trường chính",
+      "Lê Thị Hồng": "Trường chính",
+      "Bùi Ngọc Viễn": "Trường chính",
+      "Nguyễn Thị Đoan Trang": "Trường chính",
+      "Nguyễn Thị Thu": "THCS Gia Sàng",
+      "Thân Thị Hường": "THCS Gia Sàng",
+      "Nguyễn Thị Thùy Linh": "THCS Gia Sàng",
+      "Đỗ Thị Thu Hiền": "THCS Gia Sàng",
+      "Lê Minh Ngọc": "Trường chính",
+      "Trịnh Ngọc Bích": "Trường chính",
+      "Nguyễn Thị Minh Phượng": "THCS Gia Sàng",
+      "Ninh Thị Bích Lụa": "THCS Gia Sàng",
+      "Trần Thị Anh": "THCS Gia Sàng",
+      "Hoàng Anh Tuấn": "THCS Gia Sàng",
+      "Vũ Thị Tuyết Nhung": "THCS Gia Sàng",
+      "Đào Thị Ngát": "THCS Gia Sàng",
+      "Dương Ngọc Lan": "THCS Gia Sàng",
+      "Trần Thị Thanh Hải": "THCS Gia Sàng",
+      "Ngô Thị Tân": "THCS Gia Sàng",
+      "Phan Thị Hồng": "THCS Gia Sàng",
+      "Nguyễn Thị Liên Hương": "Trường chính",
+      "Lê Quỳnh Anh": "Trường chính",
+      "Trương Minh Quang": "Trường chính",
+      "Phạm Thị Loan": "Trường chính",
+      "Trần Thảo My": "Trường chính",
+      "Dương Thị Thái": "Trường chính",
+      "Phạm Thị Mơ": "Tiểu học Gia Sàng",
+      "Dương Thị Vân": "Trường chính",
+      "Trần Thị Thu Thảo": "THCS Gia Sàng",
+      "Lê Thị Phương": "THCS Gia Sàng",
+      "Kim Thị Tâm": "Trường chính",
+      "Hoàng Thị Huệ": "Trường chính",
+      "Nguyễn Thị Liễu": "Trường chính",
+      "Hoàng Thị Hương": "Trường chính",
+      "Bùi Thị Thanh Hoàn": "Trường chính",
+      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Bùi Thị Nhíp": "Trường chính",
+      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
+};
 
- const BGH_CAMPUS_SCOPE = {
-   "Bùi Thị Nhíp": "Trường chính",
-   "Trần Thu Hoài": "Tiểu học Gia Sàng",
-   "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
- };
+    const BGH_CAMPUS_SCOPE = {
+      "Bùi Thị Nhíp": "Trường chính",
+      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
+    };
 
- function getStaffCampus(empName) {
-   return STAFF_CAMPUS_MAP[(empName || "").trim()] || "Trường chính";
- }
-```[cite: 1, 2]
+    function getStaffCampus(empName) {
+      const cleanName = (empName || "").trim();
+      return STAFF_CAMPUS_MAP[cleanName] || "Trường chính";
+    }
+
 
     const STAFF_NAMES = [
       "Hoàng Thị Thu Hằng",
@@ -2310,9 +2399,9 @@
       const isEditingOwnSelf = (currentAuthRole === "vc" || currentAuthRole === "tt" || currentAuthRole === "tk") && (!loggedUser || loggedUser === currentEmpName);
       const canEditSelf = isEditingOwnSelf || currentAuthRole === "bgh";
       const canEditLead = showLeadCol && (currentAuthRole === "tt" || currentAuthRole === "bgh");
-     const assignedBghCampus = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUser.trim()] : null;
-   const isInBghScope = !assignedBghCampus || (getStaffCampus(currentEmpName) === assignedBghCampus && currentEmpName.trim() !== loggedUser.trim());
-   const canEditBgh = showBghCol && (currentAuthRole === "bgh") && isInBghScope;
+      const assignedBghCampus = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUser.trim()] : null;
+      const isInBghScope = !assignedBghCampus || (getStaffCampus(currentEmpName) === assignedBghCampus && currentEmpName.trim() !== loggedUser.trim());
+      const canEditBgh = showBghCol && (currentAuthRole === "bgh") && isInBghScope;
 
       cfg.items.forEach(item => {
         if (item.pillar !== currentPillar) {
@@ -3292,10 +3381,19 @@ function doPost(e) {
       const rec = cloudUnitRecords.find(r => r.empName === empName && r.evalPeriod === evalPeriod);
       const badge = document.getElementById("recordWorkflowBadge");
 
+      const loggedUserBadge = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+      const phtScope = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUserBadge] : null;
+      const empCampus = getStaffCampus(empName);
+
       if (rec) {
         if (badge) {
-          badge.className = "rank-badge rank-a";
-          badge.innerHTML = `<i class="fa-solid fa-check"></i> ${rec.status || "Đã gửi lên Sheets"} (${rec.updatedAt || ""})`;
+          if (phtScope && empName !== loggedUserBadge && empCampus !== phtScope) {
+            badge.className = "rank-badge rank-d";
+            badge.innerHTML = `<i class="fa-solid fa-ban"></i> Thuộc ${empCampus} (Ngoài phạm vi duyệt của ${loggedUserBadge})`;
+          } else {
+            badge.className = "rank-badge rank-a";
+            badge.innerHTML = `<i class="fa-solid fa-check"></i> ${rec.status || "Đã gửi lên Sheets"} (${rec.updatedAt || ""})`;
+          }
         }
         if (rec.payloadJson) {
           try {
@@ -3321,49 +3419,19 @@ function doPost(e) {
       }
     }
 
-   function populateReviewQueueDropdown() {
-   const banner = document.getElementById("reviewQueueBanner");
-   const sel = document.getElementById("reviewQueueSelect");
-   const title = document.getElementById("reviewQueueTitle");
-   if (!banner || !sel) return;
+    function populateReviewQueueDropdown() {
+      const banner = document.getElementById("reviewQueueBanner");
+      const sel = document.getElementById("reviewQueueSelect");
+      const title = document.getElementById("reviewQueueTitle");
+      if (!banner || !sel) return;
 
-   const evalPeriod = document.getElementById("evalPeriod")?.value || "Tháng 11/2026";
-   const myDept = document.getElementById("empDepartment")?.value || "";
+      const evalPeriod = document.getElementById("evalPeriod")?.value || "Tháng 11/2026";
+      const myDept = document.getElementById("empDepartment")?.value || "";
 
-   if (currentAuthRole === "vc" || currentAuthRole === "tk") {
-     banner.style.display = "none";
-     return;
-   }
-
-   let filtered = cloudUnitRecords.filter(r => r.evalPeriod === evalPeriod);
-   if (currentAuthRole === "tt") {
-     const loggedUser = localStorage.getItem("KPI_915_LOGGED_USER") || "";
-     filtered = filtered.filter(r => r.empDepartment === myDept && r.empName !== loggedUser);
-     title.textContent = `Hồ sơ thuộc ${myDept} đã nộp (${filtered.length} phiếu) — Chọn để Tổ trưởng thẩm định:`;
-   } else {
-     const loggedUser = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
-     const assignedCampus = BGH_CAMPUS_SCOPE[loggedUser];
-     if (assignedCampus) {
-       filtered = filtered.filter(r =>
-         getStaffCampus(r.empName) === assignedCampus &&
-         (r.empName || "").trim() !== loggedUser &&
-         (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn"
-       );
-       title.textContent = `Hồ sơ thuộc điểm trường ${assignedCampus} đã nộp (${filtered.length} phiếu) — Chọn để PHT ${loggedUser} phê duyệt:`;
-     } else {
-       filtered = filtered.filter(r => (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn");
-       title.textContent = `Hồ sơ toàn trường đã nộp (${filtered.length} phiếu) — Chọn để Ban Giám hiệu duyệt:`;
-     }
-   }
-
-   banner.style.display = "block";
-   if (filtered.length === 0) {
-     sel.innerHTML = `<option value="">-- Chưa có giáo viên nào gửi phiếu trong ${evalPeriod} --</option>`;
-     return;
-   }
-   sel.innerHTML = `<option value="">-- Chọn nhân sự cần chấm / duyệt (${filtered.length} phiếu) --</option>` +
-     filtered.map(r => `<option value="${r.empName}">${r.empName} (${r.empDepartment}) — [${r.status || "Đã tự chấm"}]</option>`).join("");
- }
+      if (currentAuthRole === "vc") {
+        banner.style.display = "none";
+        return;
+      }
 
       if (currentAuthRole === "tk") {
         banner.style.display = "none";
@@ -3375,7 +3443,19 @@ function doPost(e) {
         filtered = filtered.filter(r => r.empDepartment === myDept && r.empName !== loggedUser);
         title.textContent = `Hồ sơ thuộc ${myDept} đã nộp (${filtered.length} phiếu) — Chọn để Tổ trưởng thẩm định:`;
       } else {
-        title.textContent = `Hồ sơ toàn trường đã nộp (${filtered.length} phiếu) — Chọn để Ban Giám hiệu duyệt:`;
+        const loggedUser = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+        const assignedCampus = BGH_CAMPUS_SCOPE[loggedUser];
+        if (assignedCampus) {
+          filtered = filtered.filter(r =>
+            getStaffCampus(r.empName) === assignedCampus &&
+            (r.empName || "").trim() !== loggedUser &&
+            (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn"
+          );
+          title.textContent = `Hồ sơ thuộc điểm trường ${assignedCampus} đã nộp (${filtered.length} phiếu) — Chọn để PHT ${loggedUser} phê duyệt:`;
+        } else {
+          filtered = filtered.filter(r => (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn");
+          title.textContent = `Hồ sơ toàn trường đã nộp (${filtered.length} phiếu) — Chọn để Ban Giám hiệu duyệt:`;
+        }
       }
 
       banner.style.display = "block";
@@ -3398,14 +3478,14 @@ function doPost(e) {
     async function submitKpiToCloud() {
       const empName = document.getElementById("empName").value;
       const loggedUserSubmit = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
-   if (currentAuthRole === "bgh" && BGH_CAMPUS_SCOPE[loggedUserSubmit]) {
-     const reqCampus = BGH_CAMPUS_SCOPE[loggedUserSubmit];
-     const staffCampus = getStaffCampus(empName);
-     if (empName.trim() !== loggedUserSubmit && staffCampus !== reqCampus) {
-       showCustomModal(`⚠️ <strong>Không thuộc phạm vi phê duyệt!</strong><br><br>Phó Hiệu trưởng <strong>${loggedUserSubmit}</strong> chỉ phụ trách phê duyệt phiếu của CBGVNV thuộc <strong>${reqCampus}</strong>.<br>Đ/c <strong>${empName}</strong> hiện thuộc điểm trường <strong>${staffCampus}</strong>.`);
-       return;
-     }
-   }
+      if (currentAuthRole === "bgh" && BGH_CAMPUS_SCOPE[loggedUserSubmit]) {
+        const reqCampus = BGH_CAMPUS_SCOPE[loggedUserSubmit];
+        const staffCampus = getStaffCampus(empName);
+        if (empName.trim() !== loggedUserSubmit && staffCampus !== reqCampus) {
+          showCustomModal(`⚠️ <strong>Không thuộc phạm vi phê duyệt!</strong><br><br>Phó Hiệu trưởng <strong>${loggedUserSubmit}</strong> chỉ phụ trách phê duyệt phiếu của CBGVNV thuộc <strong>${reqCampus}</strong>.<br>Đ/c <strong>${empName}</strong> hiện thuộc điểm trường <strong>${staffCampus}</strong>.`);
+          return;
+        }
+      }
       const empPosition = document.getElementById("empPosition").value;
       const empDepartment = document.getElementById("empDepartment").value;
       const evalPeriod = document.getElementById("evalPeriod").value;
@@ -3680,9 +3760,12 @@ function doPost(e) {
             <td style="text-align: center; font-weight: 700; color: var(--orange-main);">${lPt}</td>
             <td style="text-align: center; font-weight: 800; color: var(--green-dark);">${bPt}</td>
             <td style="text-align: center;"><span class="rank-badge ${badgeCls}">${r.rank}</span></td>
-            <td style="text-align: center;">
+            <td style="text-align: center; white-space: nowrap;">
               <button class="btn btn-green-primary" style="padding:4px 8px; font-size:0.75rem;" onclick="openStaffFromReport('${r.empName}')">
                 <i class="fa-solid fa-eye"></i> Mở phiếu
+              </button>
+              <button class="btn btn-danger-outline" style="padding:4px 8px; font-size:0.75rem; margin-left:4px;" title="Xóa phiếu nháp (Yêu cầu mật khẩu quản trị)" onclick="promptDeleteDraftRecord('${r.empName.replace(/'/g, "\'")}', '${(r.evalPeriod || '').replace(/'/g, "\'")}')">
+                <i class="fa-solid fa-trash-can"></i> Xóa
               </button>
             </td>
           `;
@@ -3727,6 +3810,101 @@ function doPost(e) {
       document.getElementById("sigSelfName").textContent = empName;
       document.getElementById("headerCurrentUserDisplay").textContent = empName;
       loadSelectedStaffFromCloud();
+    }
+
+    const ADMIN_DELETE_PWD = "admin9152026";
+    let adminDeleteUnlocked = false;
+
+    function requireAdminDeleteAuth(onSuccess) {
+      if (adminDeleteUnlocked) {
+        onSuccess();
+        return;
+      }
+      document.getElementById("customModalHeader").innerHTML = `<i class="fa-solid fa-shield-halved"></i> XÁC THỰC QUYỀN XÓA DỮ LIỆU NHÁP`;
+      const bodyHtml = `
+        <p style="margin-bottom:10px;">Vui lòng nhập mật khẩu quản trị để mở khóa chức năng xóa phiếu đánh giá trên Google Sheets:</p>
+        <input type="password" id="adminDeletePwdInput" class="form-control" placeholder="Nhập mật khẩu quản trị..." onkeydown="if(event.key==='Enter') verifyAdminDeletePwd()">
+        <div id="adminDeletePwdErr" style="color:#dc2626; font-size:0.82rem; font-weight:700; margin-top:8px; display:none;">
+          <i class="fa-solid fa-circle-exclamation"></i> Mật khẩu không chính xác!
+        </div>
+      `;
+      const footerHtml = `
+        <button class="btn btn-danger-outline" style="background:#dc2626; color:white;" id="btnVerifyAdminDelete">Xác nhận mở khóa</button>
+        <button class="btn btn-orange-outline" style="color:var(--gray-700); background:white;" onclick="closeCustomModal()">Hủy</button>
+      `;
+      showCustomModal(bodyHtml, footerHtml);
+      setTimeout(() => document.getElementById("adminDeletePwdInput")?.focus(), 100);
+
+      window.verifyAdminDeletePwd = () => {
+        const val = (document.getElementById("adminDeletePwdInput")?.value || "").trim();
+        if (val === ADMIN_DELETE_PWD) {
+          adminDeleteUnlocked = true;
+          closeCustomModal();
+          onSuccess();
+        } else {
+          const err = document.getElementById("adminDeletePwdErr");
+          if (err) err.style.display = "block";
+        }
+      };
+      document.getElementById("btnVerifyAdminDelete").onclick = window.verifyAdminDeletePwd;
+    }
+
+    function promptDeleteDraftRecord(empName, evalPeriod) {
+      requireAdminDeleteAuth(() => {
+        showCustomConfirm(`Chị có chắc chắn muốn <strong>XÓA VĨNH VIỄN</strong> phiếu đánh giá nháp của đ/c <strong>${empName}</strong> (${evalPeriod}) khỏi Google Sheets không?`, async () => {
+          const recId = getRecordId(evalPeriod, empName);
+          cloudUnitRecords = cloudUnitRecords.filter(r => !(r.empName === empName && (r.evalPeriod || "").trim() === evalPeriod.trim()));
+          localStorage.setItem("KPI_915_VTVL_UNIT_RECORDS", JSON.stringify(cloudUnitRecords));
+          renderReportModule();
+          populateReviewQueueDropdown();
+
+          if (KPI_GAS_URL) {
+            try {
+              await fetch(KPI_GAS_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "delete_one", id: recId })
+              });
+              setTimeout(() => syncFromGoogleSheets(false), 1200);
+            } catch (e) {}
+          }
+          showCustomModal(`✅ Đã xóa phiếu nháp của đ/c <strong>${empName}</strong> (${evalPeriod}) thành công!`);
+        });
+      });
+    }
+
+    function promptDeleteAllDraftsInPeriod() {
+      const { period, submittedInPeriod } = getFilteredRecordsAndMissing();
+      if (submittedInPeriod.length === 0) {
+        showCustomModal(`Hiện không có phiếu đánh giá nào trong kỳ <strong>${period}</strong> để xóa.`);
+        return;
+      }
+      requireAdminDeleteAuth(() => {
+        showCustomConfirm(`⚠️ Chị có chắc chắn muốn <strong>XÓA TOÀN BỘ ${submittedInPeriod.length} PHIẾU NHÁP</strong> trong kỳ <strong>${period}</strong> khỏi Google Sheets không?`, async () => {
+          const toDelete = [...submittedInPeriod];
+          const deleteNames = new Set(toDelete.map(r => r.empName));
+          cloudUnitRecords = cloudUnitRecords.filter(r => !((r.evalPeriod || "").trim() === period && deleteNames.has(r.empName)));
+          localStorage.setItem("KPI_915_VTVL_UNIT_RECORDS", JSON.stringify(cloudUnitRecords));
+          renderReportModule();
+          populateReviewQueueDropdown();
+
+          if (KPI_GAS_URL) {
+            for (const r of toDelete) {
+              try {
+                await fetch(KPI_GAS_URL, {
+                  method: "POST",
+                  mode: "no-cors",
+                  headers: { "Content-Type": "text/plain;charset=utf-8" },
+                  body: JSON.stringify({ action: "delete_one", id: r.id || getRecordId(period, r.empName) })
+                });
+              } catch (e) {}
+            }
+            setTimeout(() => syncFromGoogleSheets(false), 1500);
+          }
+          showCustomModal(`✅ Đã xóa sạch toàn bộ <strong>${toDelete.length}</strong> phiếu nháp trong kỳ <strong>${period}</strong>!`);
+        });
+      });
     }
 
     function exportMissingStaffToCSV() {
