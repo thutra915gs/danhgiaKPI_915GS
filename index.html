@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.01.v19";
+      var APP_VERSION = "2026.12.01.v20";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "19") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "20") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "19") {
-            url.searchParams.set("v", "19");
+          if (url.searchParams.get("v") !== "20") {
+            url.searchParams.set("v", "20");
             window.location.replace(url.toString());
           }
         }
@@ -3540,7 +3540,7 @@ function doPost(e) {
   }
 }
 `;
-    const DEFAULT_KPI_GAS_URL = "https://script.google.com/macros/s/AKfycbyd_QMau9ZcL6yTO_c07ZBmIIwY9afps79MXUW6rG0AkJwkFtYEuV_IysZk0sJLgx-moQ/exec";
+    const DEFAULT_KPI_GAS_URL = "https://script.google.com/macros/s/AKfycbwvjmc0oldHEkqTL1gmSWu2yqaj_iWcPvOIfW2o0It8a8giH-33ToPZDlHRjJI5NBbZTw/exec";
 
     const kpiUrlParams = new URLSearchParams(window.location.search);
     if (kpiUrlParams.get("gas")) {
