@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.01.v20";
+      var APP_VERSION = "2026.12.01.v21";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "20") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "21") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "20") {
-            url.searchParams.set("v", "20");
+          if (url.searchParams.get("v") !== "21") {
+            url.searchParams.set("v", "21");
             window.location.replace(url.toString());
           }
         }
@@ -4289,7 +4289,371 @@ function doPost(e) {
       URL.revokeObjectURL(url);
     };
 
-    function closeCustomModal() {
+
+    // =========================================================================
+    // BẢN VÁ ĐỒNG BỘ TRẠNG THÁI ĐÃ NỘP, KHÓA SỬA, KHÔI PHỤC PHIẾU & HÀNG ĐỢI TỔ TRƯỞNG (v21)
+    // =========================================================================
+    const KPI_LOCK_MAP_KEY = "KPI_915_SUBMITTED_LOCKS_V2";
+    const KPI_SNAPSHOT_MAP_KEY = "KPI_915_STAFF_SNAPSHOTS_V2";
+
+    function makeStaffPeriodKey(empName, evalPeriod) {
+      return `${(empName || "").trim()}__${(evalPeriod || "").trim()}`;
+    }
+
+    function readJsonStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function writeJsonStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {}
+    }
+
+    function saveStaffSnapshot(empName, evalPeriod, payloadObj) {
+      const k = makeStaffPeriodKey(empName, evalPeriod);
+      if (!k || k === "__") return;
+      const snaps = readJsonStorage(KPI_SNAPSHOT_MAP_KEY, {});
+      // Giữ bản sao nhẹ (bỏ blob/base64 lớn) để khôi phục ổn định khi đăng nhập lại
+      const cleanScores = {};
+      for (const [code, sc] of Object.entries(payloadObj.scores || {})) {
+        cleanScores[code] = {
+          qty: sc.qty || "",
+          self: sc.self,
+          lead: sc.lead,
+          bgh: sc.bgh,
+          note: sc.note || "",
+          files: (sc.files || []).map(f => ({
+            name: f.name,
+            size: f.size,
+            type: f.type,
+            driveUrl: f.driveUrl || (f.url && !f.url.startsWith("blob:") ? f.url : ""),
+            url: f.driveUrl || (f.url && !f.url.startsWith("blob:") ? f.url : "")
+          }))
+        };
+      }
+      snaps[k] = {
+        ...payloadObj,
+        scores: cleanScores,
+        savedAt: new Date().toLocaleString("vi-VN")
+      };
+      writeJsonStorage(KPI_SNAPSHOT_MAP_KEY, snaps);
+    }
+
+    function getStaffSnapshot(empName, evalPeriod) {
+      const snaps = readJsonStorage(KPI_SNAPSHOT_MAP_KEY, {});
+      return snaps[makeStaffPeriodKey(empName, evalPeriod)] || null;
+    }
+
+    function isLocallyLockedForSelf(empName, evalPeriod) {
+      const locks = readJsonStorage(KPI_LOCK_MAP_KEY, {});
+      return Boolean(locks[makeStaffPeriodKey(empName, evalPeriod)]);
+    }
+
+    function setLocallyLockedForSelf(empName, evalPeriod, meta) {
+      const locks = readJsonStorage(KPI_LOCK_MAP_KEY, {});
+      locks[makeStaffPeriodKey(empName, evalPeriod)] = {
+        locked: true,
+        updatedAt: (meta && meta.updatedAt) || new Date().toLocaleString("vi-VN"),
+        status: (meta && meta.status) || "1. Cá nhân đã tự chấm"
+      };
+      writeJsonStorage(KPI_LOCK_MAP_KEY, locks);
+    }
+
+    function hasSubmittedRecord(empName, evalPeriod) {
+      const nameClean = (empName || "").trim();
+      const periodClean = (evalPeriod || "").trim();
+      const cloudRec = (Array.isArray(cloudUnitRecords) ? cloudUnitRecords : []).find(
+        r => (r.empName || "").trim() === nameClean && (r.evalPeriod || "").trim() === periodClean && String(r.status || "").trim() !== ""
+      );
+      if (cloudRec) return true;
+      return isLocallyLockedForSelf(nameClean, periodClean);
+    }
+
+    function syncWorkflowBadgeAndLockUI() {
+      const empName = (document.getElementById("empName")?.value || "").trim();
+      const evalPeriod = (document.getElementById("evalPeriod")?.value || "").trim();
+      const badge = document.getElementById("recordWorkflowBadge");
+      const loggedUser = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+      const isOwnSheet = (currentAuthRole === "vc" || currentAuthRole === "tt" || currentAuthRole === "tk") && (!loggedUser || loggedUser === empName);
+
+      const cloudRec = (Array.isArray(cloudUnitRecords) ? cloudUnitRecords : []).find(
+        r => (r.empName || "").trim() === empName && (r.evalPeriod || "").trim() === evalPeriod
+      );
+      const localLock = readJsonStorage(KPI_LOCK_MAP_KEY, {})[makeStaffPeriodKey(empName, evalPeriod)];
+
+      if (badge) {
+        if (cloudRec && String(cloudRec.status || "").trim() !== "") {
+          badge.className = "rank-badge rank-a";
+          badge.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${cloudRec.status} (${cloudRec.updatedAt || "Đã gửi"})`;
+        } else if (localLock && localLock.locked) {
+          badge.className = "rank-badge rank-a";
+          badge.innerHTML = `<i class="fa-solid fa-lock"></i> ${localLock.status || "Đã gửi phiếu"} (${localLock.updatedAt || ""})`;
+        } else {
+          badge.className = "rank-badge rank-c";
+          badge.textContent = "Chưa nộp kỳ này";
+        }
+      }
+
+      const shouldLockSelf = isOwnSheet && ((cloudRec && String(cloudRec.status || "").trim() !== "") || Boolean(localLock && localLock.locked));
+
+      // Khóa tuyệt đối các ô điểm tự chấm, ô minh chứng, nút đính kèm tệp và điểm thưởng khi đã nộp
+      document.querySelectorAll("#kpiTableBody tr").forEach(tr => {
+        const inputs = tr.querySelectorAll("input.input-score");
+        if (inputs.length > 0 && shouldLockSelf) {
+          const selfInp = inputs[0];
+          selfInp.disabled = true;
+          selfInp.readOnly = true;
+          selfInp.classList.add("locked-score");
+        }
+        const noteInp = tr.querySelector("input.input-text-sm");
+        if (noteInp && shouldLockSelf) {
+          noteInp.disabled = true;
+          noteInp.readOnly = true;
+          noteInp.style.backgroundColor = "#f8fafc";
+        }
+        const attachLbl = tr.querySelector("label.btn-attach-file");
+        if (attachLbl && shouldLockSelf) {
+          attachLbl.style.pointerEvents = "none";
+          attachLbl.style.opacity = "0.5";
+        }
+      });
+
+      document.querySelectorAll("#bonusListContainer input[type='checkbox']").forEach(chk => {
+        if (shouldLockSelf) {
+          chk.disabled = true;
+          chk.style.pointerEvents = "none";
+        }
+      });
+
+      const btnMainSubmit = document.querySelector("#module-eval button[onclick='submitKpiToCloud()']");
+      const btnHeaderSubmit = document.getElementById("btnShareLead");
+      if (shouldLockSelf) {
+        if (btnMainSubmit) {
+          btnMainSubmit.disabled = true;
+          btnMainSubmit.style.opacity = "0.65";
+          btnMainSubmit.style.cursor = "not-allowed";
+          btnMainSubmit.innerHTML = `<i class="fa-solid fa-lock"></i> Đã gửi phiếu & Khóa chỉnh sửa`;
+        }
+        if (btnHeaderSubmit) {
+          btnHeaderSubmit.disabled = true;
+          btnHeaderSubmit.style.opacity = "0.65";
+          btnHeaderSubmit.style.cursor = "not-allowed";
+          btnHeaderSubmit.innerHTML = `<i class="fa-solid fa-lock"></i> Đã gửi & Khóa`;
+        }
+      } else {
+        if (btnMainSubmit) {
+          btnMainSubmit.disabled = false;
+          btnMainSubmit.style.opacity = "1";
+          btnMainSubmit.style.cursor = "pointer";
+        }
+        if (btnHeaderSubmit) {
+          btnHeaderSubmit.disabled = false;
+          btnHeaderSubmit.style.opacity = "1";
+          btnHeaderSubmit.style.cursor = "pointer";
+        }
+      }
+    }
+
+    // Lưu snapshot tự động mỗi khi autoSave chạy
+    const _origAutoSaveV21 = autoSave;
+    autoSave = function() {
+      _origAutoSaveV21();
+      const empName = document.getElementById("empName")?.value;
+      const evalPeriod = document.getElementById("evalPeriod")?.value;
+      if (empName && evalPeriod) {
+        saveStaffSnapshot(empName, evalPeriod, {
+          role: currentRoleKey,
+          empName,
+          empPosition: document.getElementById("empPosition")?.value || "",
+          empDepartment: document.getElementById("empDepartment")?.value || "",
+          evalPeriod,
+          scores: currentScores,
+          bonuses: Array.from(activeBonuses),
+          leadComment: document.getElementById("leadCommentInput")?.value || "",
+          bghComment: document.getElementById("bghCommentInput")?.value || ""
+        });
+      }
+    };
+
+    // Khôi phục dữ liệu từ Google Sheets hoặc snapshot cục bộ khi đổi người/kỳ
+    const _origLoadSelectedV21 = loadSelectedStaffFromCloud;
+    loadSelectedStaffFromCloud = function() {
+      const empName = (document.getElementById("empName")?.value || "").trim();
+      const evalPeriod = (document.getElementById("evalPeriod")?.value || "").trim();
+      const rec = (Array.isArray(cloudUnitRecords) ? cloudUnitRecords : []).find(
+        r => (r.empName || "").trim() === empName && (r.evalPeriod || "").trim() === evalPeriod
+      );
+
+      if (rec && rec.payloadJson) {
+        try {
+          const parsed = JSON.parse(rec.payloadJson);
+          if (parsed.role && KPI_ROLES[parsed.role]) {
+            currentRoleKey = parsed.role;
+            syncCategoryFromRoleKey(currentRoleKey);
+          }
+          if (parsed.empPosition) document.getElementById("empPosition").value = parsed.empPosition;
+          if (parsed.empDepartment) document.getElementById("empDepartment").value = parsed.empDepartment;
+          if (parsed.scores) currentScores = parsed.scores;
+          if (parsed.bonuses) activeBonuses = new Set(parsed.bonuses);
+          if (parsed.leadComment !== undefined) document.getElementById("leadCommentInput").value = parsed.leadComment;
+          if (parsed.bghComment !== undefined) document.getElementById("bghCommentInput").value = parsed.bghComment;
+          saveStaffSnapshot(empName, evalPeriod, parsed);
+          renderApp();
+          syncWorkflowBadgeAndLockUI();
+          return;
+        } catch (e) {}
+      }
+
+      const snap = getStaffSnapshot(empName, evalPeriod);
+      if (snap) {
+        if (snap.role && KPI_ROLES[snap.role]) {
+          currentRoleKey = snap.role;
+          syncCategoryFromRoleKey(currentRoleKey);
+        }
+        if (snap.empPosition) document.getElementById("empPosition").value = snap.empPosition;
+        if (snap.empDepartment) document.getElementById("empDepartment").value = snap.empDepartment;
+        if (snap.scores) currentScores = snap.scores;
+        if (snap.bonuses) activeBonuses = new Set(snap.bonuses);
+        if (snap.leadComment !== undefined) document.getElementById("leadCommentInput").value = snap.leadComment;
+        if (snap.bghComment !== undefined) document.getElementById("bghCommentInput").value = snap.bghComment;
+        renderApp();
+        syncWorkflowBadgeAndLockUI();
+        return;
+      }
+
+      if (typeof _origLoadSelectedV21 === "function") {
+        _origLoadSelectedV21();
+      }
+      syncWorkflowBadgeAndLockUI();
+    };
+
+    // Sửa hàng đợi Tổ trưởng / BGH để so khớp chuẩn tên Tổ và kỳ đánh giá, không bỏ sót phiếu
+    populateReviewQueueDropdown = function() {
+      const banner = document.getElementById("reviewQueueBanner");
+      const sel = document.getElementById("reviewQueueSelect");
+      const title = document.getElementById("reviewQueueTitle");
+      if (!banner || !sel) return;
+
+      const evalPeriod = (document.getElementById("evalPeriod")?.value || "Tháng 11/2026").trim();
+      const loggedUser = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+      const myDept = normalizeDeptName(document.getElementById("empDepartment")?.value || "", loggedUser);
+
+      if (currentAuthRole === "vc" || currentAuthRole === "tk") {
+        banner.style.display = "none";
+        return;
+      }
+
+      const allRecs = Array.isArray(cloudUnitRecords) ? cloudUnitRecords : [];
+      // Ưu tiên lọc theo kỳ đánh giá hiện tại; nếu kỳ hiện tại chưa có thì hiển thị các phiếu trong tổ để Tổ trưởng dễ kiểm tra
+      let periodMatched = allRecs.filter(r => (r.evalPeriod || "").trim() === evalPeriod);
+      let usingAllPeriods = false;
+      if (periodMatched.length === 0 && allRecs.length > 0) {
+        periodMatched = allRecs;
+        usingAllPeriods = true;
+      }
+
+      let filtered = periodMatched;
+      if (currentAuthRole === "tt") {
+        filtered = periodMatched.filter(r => {
+          const rDept = normalizeDeptName(r.empDepartment, r.empName);
+          const rName = (r.empName || "").trim();
+          return rDept === myDept && rName !== loggedUser && !rName.startsWith("[BIÊN BẢN TỔ]");
+        });
+        title.textContent = `Hồ sơ thuộc ${myDept} đã gửi (${filtered.length} phiếu)${usingAllPeriods ? " [tất cả kỳ]" : ""} — Chọn để Tổ trưởng thẩm định:`;
+      } else if (currentAuthRole === "bgh") {
+        const assignedCampus = BGH_CAMPUS_SCOPE[loggedUser];
+        if (assignedCampus) {
+          filtered = periodMatched.filter(r =>
+            getStaffCampus(r.empName) === assignedCampus &&
+            (r.empName || "").trim() !== loggedUser &&
+            (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn" &&
+            !(r.empName || "").trim().startsWith("[BIÊN BẢN TỔ]")
+          );
+          title.textContent = `Hồ sơ thuộc điểm trường ${assignedCampus} đã gửi (${filtered.length} phiếu) — Chọn để PHT ${loggedUser} phê duyệt:`;
+        } else {
+          filtered = periodMatched.filter(r =>
+            (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn" &&
+            !(r.empName || "").trim().startsWith("[BIÊN BẢN TỔ]")
+          );
+          title.textContent = `Hồ sơ toàn trường đã gửi (${filtered.length} phiếu) — Chọn để Ban Giám hiệu duyệt:`;
+        }
+      }
+
+      banner.style.display = "block";
+      if (filtered.length === 0) {
+        sel.innerHTML = `<option value="">-- Chưa có giáo viên nào gửi phiếu trong ${evalPeriod} --</option>`;
+        return;
+      }
+
+      sel.innerHTML = `<option value="">-- Chọn nhân sự cần chấm / duyệt (${filtered.length} phiếu) --</option>` +
+        filtered.map(r => `<option value="${(r.empName || '').replace(/"/g, '&quot;')}">${r.empName} (${normalizeDeptName(r.empDepartment, r.empName)}) — [${r.status || "Đã tự chấm"}]</option>`).join("");
+    };
+
+    // Bọc submitKpiToCloud để khóa ngay lập tức, lưu snapshot & cập nhật giao diện
+    const _origSubmitKpiV21 = submitKpiToCloud;
+    submitKpiToCloud = async function() {
+      const empName = (document.getElementById("empName")?.value || "").trim();
+      const evalPeriod = (document.getElementById("evalPeriod")?.value || "").trim();
+      const loggedUser = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+      const isSelfSubmit = (currentAuthRole === "vc" || currentAuthRole === "tk") ||
+        (currentAuthRole === "tt" && (!loggedUser || loggedUser === empName));
+
+      if (isSelfSubmit && hasSubmittedRecord(empName, evalPeriod)) {
+        showCustomModal(`🔒 <strong>Phiếu đánh giá đã được gửi và khóa!</strong><br><br>Đ/c <strong>${empName}</strong> đã gửi phiếu đánh giá kỳ <strong>${evalPeriod}</strong>. Cá nhân không thể tự vào sửa lại điểm sau khi đã gửi.`);
+        syncWorkflowBadgeAndLockUI();
+        return;
+      }
+
+      saveStaffSnapshot(empName, evalPeriod, {
+        role: currentRoleKey,
+        empName,
+        empPosition: document.getElementById("empPosition")?.value || "",
+        empDepartment: document.getElementById("empDepartment")?.value || "",
+        evalPeriod,
+        scores: currentScores,
+        bonuses: Array.from(activeBonuses),
+        leadComment: document.getElementById("leadCommentInput")?.value || "",
+        bghComment: document.getElementById("bghCommentInput")?.value || ""
+      });
+
+      if (isSelfSubmit) {
+        setLocallyLockedForSelf(empName, evalPeriod, {
+          status: "1. Cá nhân đã tự chấm",
+          updatedAt: new Date().toLocaleString("vi-VN")
+        });
+      }
+
+      await _origSubmitKpiV21();
+      syncWorkflowBadgeAndLockUI();
+      populateReviewQueueDropdown();
+    };
+
+    // Bọc renderApp để luôn đồng bộ trạng thái badge & khóa sau khi render bảng
+    const _origRenderAppV21 = renderApp;
+    renderApp = function() {
+      _origRenderAppV21();
+      syncWorkflowBadgeAndLockUI();
+    };
+
+    // Bọc submitPortalLogin để sau khi đăng nhập luôn tải dữ liệu & cập nhật hàng đợi Tổ trưởng / trạng thái cá nhân
+    const _origSubmitLoginV21 = submitPortalLogin;
+    submitPortalLogin = function() {
+      _origSubmitLoginV21();
+      loadSelectedStaffFromCloud();
+      populateReviewQueueDropdown();
+      syncWorkflowBadgeAndLockUI();
+      if (KPI_GAS_URL && (!Array.isArray(cloudUnitRecords) || cloudUnitRecords.length === 0)) {
+        syncFromGoogleSheets(false);
+      }
+    };
+
+        function closeCustomModal() {
       document.getElementById("customModal").style.display = "none";
       document.getElementById("customModalBox").classList.remove("wide-modal");
       document.getElementById("customModalHeader").innerHTML = `<i class="fa-solid fa-circle-check"></i> THÔNG BÁO`;
