@@ -712,1233 +712,1031 @@
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-title">Phần I (Tiêu chí chung)</div>
-    
-    // --- SAFE FALLBACK STUBS (bổ sung do file gốc bị cắt mất phần dữ liệu & DOM) ---
-    const EMBEDDED_SCHOOL_LOGO = "LOGO.jpg";
-    const ROLE_PASSWORDS = window.ROLE_PASSWORDS || { vc: "9152026", tt: "tt9152026", tk: "tk9152026", bgh: "bgh9152026" };
-    const STAFF_NAMES = window.STAFF_NAMES || ["Nguyễn Thị Thu Trà", "Bùi Thị Thanh Hoàn", "Lê Thị Thanh Thuỷ"];
-    const THU_KY_NAMES = window.THU_KY_NAMES || ["Lê Thị Thanh Thuỷ"];
-    const BGH_NAMES = window.BGH_NAMES || ["Bùi Thị Thanh Hoàn", "Bùi Thị Nhíp", "Trần Thu Hoài", "Nguyễn Thị Hồng Vân"];
-    const PHT_NAMES = window.PHT_NAMES || ["Bùi Thị Nhíp", "Trần Thu Hoài", "Nguyễn Thị Hồng Vân"];
-    const DEPT_LEADERS = window.DEPT_LEADERS || { "Tổ 4, 5": "Nguyễn Thị Thu Trà", "Ban Giám hiệu": "Bùi Thị Thanh Hoàn" };
-    const DEPT_MEMBERS = window.DEPT_MEMBERS || { "Tổ 4, 5": STAFF_NAMES };
-    const STAFF_DEPT_MAP = window.STAFF_DEPT_MAP || { "Nguyễn Thị Thu Trà": "Tổ 4, 5", "Bùi Thị Thanh Hoàn": "Ban Giám hiệu" };
-    const DEPT_EMAILS = window.DEPT_EMAILS || { "Tổ 4, 5": "thutratrungvuongtn@gmail.com" };
-    const THU_KY_EMAIL = window.THU_KY_EMAIL || "thutratrungvuongtn@gmail.com";
-    const BGH_CAMPUS_SCOPE = window.BGH_CAMPUS_SCOPE || {};
-    const BIEU_C1_LIST = window.BIEU_C1_LIST || [
-      { stt: 1, code: "CSGD.CMNV.01.GS", name: "Giáo viên Tiểu học", group: "Chuyên môn nghiệp vụ", category: "chuyenmon", roleKey: "gv_tieuhoc", totalHours: 1904, demand: 1, actual: 1, note: "Chuẩn hóa theo Biểu C1" },
-      { stt: 2, code: "CSGD.CMNV.02.GS", name: "Giáo viên THCS", group: "Chuyên môn nghiệp vụ", category: "chuyenmon", roleKey: "gv_thcs", totalHours: 1904, demand: 1, actual: 1, note: "Chuẩn hóa theo Biểu C1" },
-      { stt: 3, code: "CSGD.HTPV.01.GS", name: "Nhân viên Thiết bị", group: "Hỗ trợ, phục vụ", category: "hotro", roleKey: "nv_thietbi", totalHours: 1904, demand: 1, actual: 1, note: "Chuẩn hóa theo Biểu C1" },
-      { stt: 4, code: "CSGD.LDQL.01.GS", name: "Hiệu trưởng", group: "Lãnh đạo, quản lý", category: "lanhdao", roleKey: "bgh_ht", totalHours: 1904, demand: 1, actual: 1, note: "Chuẩn hóa theo Biểu C1" },
-      { stt: 5, code: "CSGD.LDQL.02.GS", name: "Phó Hiệu trưởng", group: "Lãnh đạo, quản lý", category: "lanhdao", roleKey: "bgh_pht", totalHours: 1904, demand: 3, actual: 3, note: "Chuẩn hóa theo Biểu C1" }
-    ];
-    const DEFAULT_KPI_ROLES = {
-      gv_tieuhoc: { title: "BẢNG ĐÁNH GIÁ KPI - GIÁO VIÊN TIỂU HỌC", vtvlCode: "CSGD.CMNV.01.GS", items: [{ pillar: 1, pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)", code: "TC.01", title: "Chấp hành chủ trương, kỷ luật lao động", max: 30, note: "Đầy đủ hồ sơ, đúng quy định." }, { pillar: 2, pillarName: "PHẦN II: NHIỆM VỤ CHUYÊN MÔN THEO VTVL (70 ĐIỂM)", code: "NV.01", title: "Giảng dạy & chuyển đổi số", max: 70, note: "Hoàn thành kế hoạch dạy học." }] },
-      gv_thcs: { title: "BẢNG ĐÁNH GIÁ KPI - GIÁO VIÊN THCS", vtvlCode: "CSGD.CMNV.02.GS", items: [{ pillar: 1, pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)", code: "TC.01", title: "Chấp hành chủ trương, kỷ luật lao động", max: 30, note: "Đầy đủ hồ sơ, đúng quy định." }, { pillar: 2, pillarName: "PHẦN II: NHIỆM VỤ CHUYÊN MÔN THEO VTVL (70 ĐIỂM)", code: "NV.01", title: "Giảng dạy & chuyển đổi số", max: 70, note: "Hoàn thành kế hoạch dạy học." }] },
-      nv_thietbi: { title: "BẢNG ĐÁNH GIÁ KPI - NHÂN VIÊN THIẾT BỊ", vtvlCode: "CSGD.HTPV.01.GS", items: [{ pillar: 1, pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)", code: "TC.01", title: "Chấp hành kỷ luật", max: 30, note: "" }, { pillar: 2, pillarName: "PHẦN II: NHIỆM VỤ (70 ĐIỂM)", code: "NV.01", title: "Quản lý thiết bị", max: 70, note: "" }] },
-      bgh_ht: { title: "BẢNG ĐÁNH GIÁ KPI - HIỆU TRƯỞNG", vtvlCode: "CSGD.LDQL.01.GS", items: [{ pillar: 1, pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)", code: "TC.01", title: "Điều hành chung", max: 30, note: "" }, { pillar: 2, pillarName: "PHẦN II: NHIỆM VỤ (70 ĐIỂM)", code: "NV.01", title: "Quản trị nhà trường", max: 70, note: "" }] },
-      bgh_pht: { title: "BẢNG ĐÁNH GIÁ KPI - PHÓ HIỆU TRƯỞNG", vtvlCode: "CSGD.LDQL.02.GS", items: [{ pillar: 1, pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)", code: "TC.01", title: "Phối hợp điều hành", max: 30, note: "" }, { pillar: 2, pillarName: "PHẦN II: NHIỆM VỤ (70 ĐIỂM)", code: "NV.01", title: "Phụ trách mảng được giao", max: 70, note: "" }] }
+          <div class="metric-value"><span id="val-col1">30.0</span> / <span id="max-col1">30</span></div>
+          <div class="metric-desc">Đạo đức, kỷ luật & Nguyên tắc 6 rõ</div>
+        </div>
+        <div class="metric-card blue-bar">
+          <div class="metric-title">Phần II (Nhiệm vụ VTVL)</div>
+          <div class="metric-value"><span id="val-col2">70.0</span> / <span id="max-col2">70</span></div>
+          <div class="metric-desc">Theo danh mục công việc Biểu A1-A2</div>
+        </div>
+        <div class="metric-card orange-bar">
+          <div class="metric-title">Điểm Thưởng (Bonus)</div>
+          <div class="metric-value" style="color: var(--orange-main);">+<span id="val-bonus">0.0</span> <span>/ 10</span></div>
+          <div class="metric-desc">Thành tích vượt chỉ tiêu / giải thưởng</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">TỔNG ĐIỂM & XẾP LOẠI</div>
+          <div class="metric-value"><span id="val-total" style="color: var(--green-dark);">100.0</span> <span>/ <span id="max-total-base">100</span>+10</span></div>
+          <div>
+            <span id="badge-rank" class="rank-badge rank-a">Mức 1 (Xuất sắc)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BẢNG CHẤM ĐIỂM CHI TIẾT -->
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-list-check"></i> <span id="tableHeaderTitle">BẢNG TIÊU CHÍ CHẤM ĐIỂM KPI CHI TIẾT</span></div>
+          <span style="font-size: 0.78rem; color: #64748b; font-weight: 600;">* Nhập điểm đạt được & đính kèm link/tệp minh chứng theo từng nhiệm vụ</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 115px; text-align: center;">Mã NV / KPI</th>
+                <th style="min-width: 290px;">Nhiệm vụ, Công việc chi tiết & Sản phẩm đầu ra (Biểu A1-A2)</th>
+                <th style="width: 75px; text-align: center;">Điểm chuẩn</th>
+                <th style="width: 85px; text-align: center;" id="th-self">1. Tự chấm</th>
+                <th style="width: 85px; text-align: center;" id="th-lead">2. Tổ thẩm định</th>
+                <th style="width: 85px; text-align: center;" id="th-bgh">3. BGH duyệt</th>
+                <th style="min-width: 210px;">Minh chứng & Đính kèm tệp</th>
+              </tr>
+            </thead>
+            <tbody id="kpiTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Ý KIẾN NHẬN XÉT CỦA TỔ TRƯỞNG & BGH -->
+        <div class="comment-box-grid" id="commentBoxGrid">
+          <div class="comment-panel" id="leadCommentPanel">
+            <label><i class="fa-solid fa-comment-dots" style="color: var(--orange-main);"></i> Ý kiến nhận xét của Tổ trưởng chuyên môn:</label>
+            <textarea id="leadCommentInput" placeholder="Tổ trưởng chuyên môn ghi nhận xét, thẩm định ưu/khuyết điểm..." oninput="autoSave()"></textarea>
+          </div>
+          <div class="comment-panel" id="bghCommentPanel">
+            <label><i class="fa-solid fa-stamp" style="color: var(--green-main);"></i> Ý kiến phê duyệt của Ban Giám hiệu:</label>
+            <textarea id="bghCommentInput" placeholder="Ban Giám hiệu ghi ý kiến phê duyệt kết quả xếp loại..." oninput="autoSave()"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐIỂM THƯỞNG BONUS -->
+      <section class="card">
+        <div class="bonus-box">
+          <div class="bonus-header">
+            <div><i class="fa-solid fa-medal"></i> PHẦN III: TIÊU CHÍ ĐIỂM THƯỞNG CỐNG HIẾN VƯỢT MỨC (BONUS KPI - TỐI ĐA +10 ĐIỂM)</div>
+            <div>Điểm thưởng đạt: <span id="bonusScoreText" style="font-size: 1.15rem; color: var(--orange-main);">0</span>/10 đ</div>
+          </div>
+          <div class="bonus-list" id="bonusListContainer"></div>
+        </div>
+      </section>
+
+      <!-- CHỮ KÝ -->
+      <section class="card">
+        <div class="signature-grid" id="signatureGrid">
+          <div>
+            <div class="sig-role">Người Tự Đánh Giá</div>
+            <div class="sig-sub">(Ký số / Ký và ghi rõ họ tên)</div>
+            <div class="sig-name" id="sigSelfName">Nguyễn Thị Thu Trà</div>
+          </div>
+          <div id="sigColLead">
+            <div class="sig-role">Tổ Trưởng Thẩm Định</div>
+            <div class="sig-sub">(Ký số / Ký nhận xét và đánh giá)</div>
+            <div><input type="text" id="leadApproverName" class="sig-input-name" placeholder="Nhập tên Tổ trưởng..." value="Nguyễn Hải Yến" oninput="autoSave()"></div>
+          </div>
+          <div id="sigColBgh">
+            <div class="sig-role">Hiệu Trưởng Phê Duyệt</div>
+            <div class="sig-sub">(Ký số và đóng dấu điện tử)</div>
+            <div class="sig-name">Bùi Thị Thanh Hoàn</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PHÂN HỆ 2: DANH MỤC 14 VTVL & ĐỊNH MỨC GIỜ (BIỂU C1)
+         ========================================================= -->
+    <div id="module-vtvl" style="display: none;">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-sitemap"></i> BẢNG TỔNG HỢP DANH MỤC VỊ TRÍ VIỆC LÀM & ĐỊNH BIÊN NHÂN LỰC (BIỂU C1)</div>
+          <span class="vtvl-meta-pill">Định mức chuẩn: 1.904 giờ/người/năm | Quy mô: 64 lớp - 2.200 HS</span>
+        </div>
+        <p style="font-size: 0.86rem; color: #475569; margin-bottom: 14px;">
+          Dữ liệu trích xuất trực tiếp từ <strong>Biểu tổng hợp (A1, A2, C1)</strong> của Trường Tiểu học và THCS 915 Gia Sàng. Nhấn vào nút <strong>"Chấm KPI VTVL này"</strong> ở từng dòng để mở ngay phiếu đánh giá tương ứng.
+        </p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 45px; text-align: center;">STT</th>
+                <th style="width: 145px;">Mã VTVL (C1)</th>
+                <th>Tên Vị Trí Việc Làm</th>
+                <th style="width: 150px;">Nhóm Chức Danh</th>
+                <th style="width: 110px; text-align: right;">Tổng Giờ/Năm</th>
+                <th style="width: 90px; text-align: center;">Nhu Cầu (C3)</th>
+                <th style="width: 90px; text-align: center;">Hiện Có (D1)</th>
+                <th>Ghi Chú Cơ Cấu</th>
+                <th style="width: 135px; text-align: center;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="vtvlSummaryTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PHÂN HỆ 3: THIẾT LẬP DANH MỤC & TIÊU CHÍ KPI
+         ========================================================= -->
+    <div id="module-config" style="display: none;">
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-sliders"></i> THIẾT LẬP DANH MỤC, TIÊU CHÍ & TỶ LỆ TRỌNG SỐ KPI THEO VTVL</div>
+          <div id="configPermissionBadge"></div>
+        </div>
+
+        <div class="subrole-box" style="background: #fff7ed; border-color: var(--orange-light);">
+          <label style="font-weight: 700; color: #9a3412;"><i class="fa-solid fa-briefcase"></i> Chọn Vị trí việc làm cần cấu hình:</label>
+          <select id="configRoleSelect" class="form-control" style="flex: 1; min-width: 260px; font-weight: 700;" onchange="renderConfigTable()"></select>
+          <button class="btn btn-green-primary" id="btnAddCriteria" onclick="addNewCriteria()">
+            <i class="fa-solid fa-plus"></i> Thêm tiêu chí mới
+          </button>
+          <button class="btn btn-danger-outline" id="btnResetCriteria" onclick="resetCriteriaToDefault()">
+            <i class="fa-solid fa-rotate-left"></i> Khôi phục mặc định
+          </button>
+        </div>
+
+        <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div style="font-size: 0.88rem; color: #475569;">
+            Tổng trọng số / điểm chuẩn hiện tại: <strong id="configTotalWeight" style="font-size: 1.05rem; color: var(--green-dark);">100</strong> điểm (Chuẩn khuyến nghị: 100 điểm)
+          </div>
+          <button class="btn btn-orange-primary" id="btnSaveCriteria" onclick="saveCriteriaConfig()">
+            <i class="fa-solid fa-check"></i> Lưu cấu hình & Áp dụng ngay
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 140px;">Mã NV / KPI</th>
+                <th style="width: 170px;">Nhóm tiêu chuẩn</th>
+                <th style="min-width: 220px;">Tên nhiệm vụ / tiêu chí</th>
+                <th style="min-width: 260px;">Danh mục công việc & Sản phẩm đầu ra</th>
+                <th style="width: 100px; text-align: center;">Điểm chuẩn</th>
+                <th style="width: 65px; text-align: center;">Xóa</th>
+              </tr>
+            </thead>
+            <tbody id="configTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PHÂN HỆ 4: BÁO CÁO & KẾT XUẤT THỐNG KÊ
+         ========================================================= -->
+    <div id="module-report" style="display: none;">
+      <div class="metrics-grid" id="reportMetricsGrid">
+        <div class="metric-card">
+          <div class="metric-title">Tiến độ nộp KPI</div>
+          <div class="metric-value" id="stat-progress" style="color: var(--green-dark);">0 / 126</div>
+          <div class="metric-desc" id="stat-progress-desc">Chưa có nhân sự nộp</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-title">Mức 1 (Xuất sắc)</div>
+          <div class="metric-value" id="stat-xs" style="color: #15803d;">0 <span>(0%)</span></div>
+          <div class="metric-desc">Điểm ≥ 90 & không tiêu chí &lt; 70%</div>
+        </div>
+        <div class="metric-card blue-bar">
+          <div class="metric-title">Mức 2 (Tốt)</div>
+          <div class="metric-value" id="stat-tot" style="color: #1d4ed8;">0 <span>(0%)</span></div>
+          <div class="metric-desc">70 - 89.9đ (hoặc hạ bậc từ XS)</div>
+        </div>
+        <div class="metric-card orange-bar">
+          <div class="metric-title">Mức 3 & Mức 4</div>
+          <div class="metric-value" id="stat-ht" style="color: #a16207;">0 <span>(0%)</span></div>
+          <div class="metric-desc" id="stat-kht-sub">Đạt yêu cầu: 0 | Cần cố gắng: 0</div>
+        </div>
+      </div>
+
+      <!-- BỘ LỌC BÁO CÁO & ĐỒNG BỘ SHEETS -->
+      <section class="card">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-table-list"></i> TỔNG HỢP KẾT QUẢ ĐÁNH GIÁ KPI 3 CẤP & THEO DÕI TIẾN ĐỘ</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn btn-orange-outline" style="background:white; color:var(--green-dark); border-color:var(--green-main);" onclick="syncFromGoogleSheets(true).then(() => renderReportModule())">
+              <i class="fa-solid fa-rotate"></i> Cập nhật từ Google Sheets
+            </button>
+            <button class="btn btn-green-primary" onclick="exportReportToCSV()">
+              <i class="fa-solid fa-file-excel"></i> Xuất Excel Kết quả KPI
+            </button>
+            <button class="btn btn-orange-primary" onclick="openMinutesModal()">
+              <i class="fa-solid fa-file-signature"></i> In Biên bản họp bình xét
+            </button>
+            <button class="btn btn-danger-outline" onclick="promptDeleteAllDraftsInPeriod()">
+              <i class="fa-solid fa-trash-can"></i> Xóa dữ liệu nháp kỳ này
+            </button>
+          </div>
+        </div>
+
+        <div class="subrole-box" style="margin-bottom: 16px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:700; font-size:0.84rem;">Kỳ đánh giá:</label>
+            <input type="text" id="reportFilterPeriod" class="form-control" value="Tháng 11/2026" style="width:160px; font-weight:700;" oninput="renderReportModule()">
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <label style="font-weight:700; font-size:0.84rem;">Lọc Tổ chuyên môn:</label>
+            <select id="reportFilterDept" class="form-control" style="width:225px; font-weight:700;" onchange="renderReportModule()">
+              <option value="ALL">Tất cả các Tổ (Toàn trường)</option>
+              <option value="Tổ 1, 2, 3">Tổ 1, 2, 3</option>
+              <option value="Tổ 4, 5">Tổ 4, 5</option>
+              <option value="Tổ KHXH">Tổ KHXH</option>
+              <option value="Tổ KHTN">Tổ KHTN</option>
+              <option value="Tổ Ngoại ngữ - GDTC - NT">Tổ Ngoại ngữ - GDTC - NT</option>
+              <option value="Tổ Văn phòng">Tổ Văn phòng</option>
+              <option value="Ban Giám hiệu">Ban Giám hiệu</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:6px; margin-left:auto;">
+            <button class="btn btn-green-primary" id="btnSubReportSubmitted" onclick="switchReportSubTab('submitted')">
+              <i class="fa-solid fa-check-circle"></i> Đã nhập đánh giá (<span id="cntSubmittedTab">0</span>)
+            </button>
+            <button class="btn btn-danger-outline" id="btnSubReportMissing" onclick="switchReportSubTab('missing')">
+              <i class="fa-solid fa-user-clock"></i> Nhân sự chưa nhập (<span id="cntMissingTab">126</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- BẢNG 1: NHÂN SỰ ĐÃ NHẬP ĐÁNH GIÁ -->
+        <div id="subtab-submitted">
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 45px; text-align: center;">STT</th>
+                  <th>Họ và tên viên chức</th>
+                  <th>Vị trí việc làm</th>
+                  <th>Tổ chuyên môn</th>
+                  <th style="text-align: center;">Trạng thái 3 cấp</th>
+                  <th style="text-align: center;">1. Tự chấm</th>
+                  <th style="text-align: center;">2. Tổ trưởng</th>
+                  <th style="text-align: center;">3. BGH duyệt</th>
+                  <th style="text-align: center;">Xếp loại KPI</th>
+                  <th style="text-align: center;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- BẢNG 2: BÁO CÁO NHÂN SỰ CHƯA NHẬP ĐÁNH GIÁ -->
+        <div id="subtab-missing" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px; padding:10px 14px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px;">
+            <div style="color:#991b1b; font-size:0.86rem; font-weight:700;">
+              <i class="fa-solid fa-triangle-exclamation"></i> Danh sách CBGVNV chưa thực hiện tự đánh giá KPI trong kỳ <span id="missingPeriodLabel">Tháng 11/2026</span> (để Tổ trưởng & Thư ký đôn đốc):
+            </div>
+            <button class="btn btn-danger-outline" style="background:#dc2626; color:white;" onclick="exportMissingStaffToCSV()">
+              <i class="fa-solid fa-file-excel"></i> Xuất Excel DS Nhân sự chưa nhập
+            </button>
+          </div>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 55px; text-align: center;">STT</th>
+                  <th>Họ và tên viên chức</th>
+                  <th>Tổ chuyên môn (ghi nhận gần nhất)</th>
+                  <th style="text-align: center;">Trạng thái</th>
+                  <th style="width: 160px; text-align: center;">Thao tác nhanh</th>
+                </tr>
+              </thead>
+              <tbody id="missingStaffTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PHÂN HỆ 5: KẾT NỐI GOOGLE SHEETS TRỰC TUYẾN
+         ========================================================= -->
+    <div id="module-cloud" style="display: none;">
+      <section class="card" style="border-top: 4px solid var(--green-main);">
+        <div class="card-title">
+          <div class="card-title-left"><i class="fa-solid fa-cloud-arrow-up"></i> KẾT NỐI HỆ THỐNG KPI 3 CẤP VỚI GOOGLE SHEETS (trantt.915giasang.tn@gmail.com)</div>
+          <span class="vtvl-meta-pill">Đồng bộ tự động 3 cấp: Viên chức &rarr; Tổ trưởng &rarr; Ban Giám hiệu &rarr; Thư ký</span>
+        </div>
+
+        <div style="background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:12px; padding:18px; margin-bottom:20px;">
+          <label style="display:block; font-weight:800; color:var(--green-dark); margin-bottom:8px;">
+            <i class="fa-solid fa-link"></i> Đường dẫn Google Apps Script Web App URL (tài khoản trantt.915giasang.tn@gmail.com):
+          </label>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <input type="url" id="kpiGasUrlInput" class="form-control" style="flex:1; min-width:280px; font-weight:600;" placeholder="https://script.google.com/macros/s/AKfycb.../exec">
+            <button class="btn btn-green-primary" onclick="saveKpiGasUrl()">
+              <i class="fa-solid fa-check-circle"></i> Lưu & Kiểm tra kết nối
+            </button>
+            <button class="btn btn-orange-primary" onclick="copyKpiShareUrl()">
+              <i class="fa-solid fa-share-nodes"></i> Copy Link gửi toàn trường
+            </button>
+          </div>
+          <p id="kpiGasStatusMsg" style="font-size:0.82rem; font-weight:700; margin-top:8px; color:#065f46;"></p>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap:20px;">
+          <div style="background:#f8fafc; border:1px solid var(--gray-200); border-radius:12px; padding:18px; font-size:0.86rem; line-height:1.6;">
+            <h3 style="color:var(--green-dark); margin-bottom:10px; font-size:0.98rem;"><i class="fa-solid fa-list-ol" style="color:var(--orange-main);"></i> Quy trình vận hành không cần gửi Zalo/Email từng người:</h3>
+            <ol style="padding-left:20px; display:flex; flex-direction:column; gap:8px;">
+              <li>Mở Google Drive của tài khoản <strong>trantt.915giasang.tn@gmail.com</strong>, tạo 1 file <strong>Google Trang tính (Google Sheets)</strong> mới (VD: <em>TongHop_KPI_915GS_2026</em>).</li>
+              <li>Vào menu <strong>Tiện ích mở rộng (Extensions) &rarr; Apps Script</strong>, dán toàn bộ đoạn mã bên phải vào và bấm <strong>Lưu (Save)</strong>.</li>
+              <li>Bấm <strong>Triển khai (Deploy) &rarr; Tùy chọn triển khai mới (New deployment)</strong> &rarr; Chọn loại <strong>Ứng dụng web (Web app)</strong> &rarr; Quyền truy cập: <strong>Bất kỳ ai (Anyone)</strong> &rarr; Copy URL dán vào ô bên trên.</li>
+              <li><strong>Cách chấm 3 cấp tự động:</strong>
+                <ul style="padding-left:18px; margin-top:4px; color:#334155;">
+                  <li><strong>Bước 1 (Viên chức):</strong> Chọn tên mình, chấm điểm và bấm <em>"Gửi kết quả lên Google Sheets"</em>.</li>
+                  <li><strong>Bước 2 (Tổ trưởng CM):</strong> Đăng nhập vai trò <em>Tổ trưởng CM</em>, chọn tên giáo viên trong hộp <em>"Hồ sơ chờ thẩm định"</em> ngay đầu trang, chấm cột 2 và bấm <em>"Lưu thẩm định lên Sheets"</em>.</li>
+                  <li><strong>Bước 3 (Ban Giám hiệu):</strong> Đăng nhập vai trò <em>Ban Giám hiệu</em>, duyệt cột 3 và bấm <em>"Phê duyệt lên Sheets"</em>. Thư ký mở <strong>Tab 4</strong> là có sẵn bảng tổng hợp & danh sách nhân sự chưa nhập!</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <div style="background:#0f172a; color:#f8fafc; border-radius:12px; padding:16px; display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:0.78rem; font-weight:800; color:#34d399; text-transform:uppercase;">Mã Google Apps Script (Backend KPI 3 Cấp)</span>
+              <button class="btn btn-orange-primary" style="padding:5px 10px; font-size:0.76rem;" onclick="copyKpiGasCode()">
+                <i class="fa-solid fa-copy"></i> Copy mã Apps Script
+              </button>
+            </div>
+            <textarea id="kpiGasCodeBox" readonly style="width:100%; flex:1; min-height:260px; background:#020617; color:#6ee7b7; font-family:monospace; font-size:0.76rem; padding:10px; border-radius:8px; border:1px solid #334155; outline:none;"></textarea>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-heading"><i class="fa-solid fa-graduation-cap"></i> BẢN QUYỀN SẢN PHẨM THUỘC VỀ:</div>
+        <p class="footer-author">Tác giả:<br><strong style="display: inline-block; margin-top: 4px; font-size: 0.98rem; color: var(--orange-bright);">BÙI THỊ THANH HOÀN - NGUYỄN THỊ THU TRÀ</strong></p>
+        <p class="footer-school">Trường Tiểu học và THCS 915 Gia Sàng, Tỉnh Thái Nguyên</p>
+      </div>
+      <div class="footer-right-box">
+        <div class="contact-heading"><i class="fa-solid fa-address-book"></i> KÊNH HỖ TRỢ &amp; LIÊN HỆ:</div>
+        <p class="contact-item"><i class="fa-solid fa-phone"></i> Điện thoại: <strong class="phone-val"><a href="tel:0971785999">0971.785.999</a></strong></p>
+        <p class="contact-item"><i class="fa-solid fa-envelope"></i> Email: <a href="mailto:trantt.915giasang.tn@gmail.com">trantt.915giasang.tn@gmail.com</a></p>
+        <p class="contact-desc">Hệ thống chuẩn hóa theo Cổng KPI Thái Nguyên & Đề án VTVL nhà trường.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DÙNG CHUNG -->
+  <div id="customModal" class="custom-modal-overlay" style="display: none;">
+    <div class="custom-modal-box" id="customModalBox">
+      <div class="custom-modal-header" id="customModalHeader"><i class="fa-solid fa-circle-check"></i> THÔNG BÁO</div>
+      <div class="custom-modal-body" id="customModalMessage"></div>
+      <div class="custom-modal-footer" id="customModalFooter">
+        <button class="btn btn-orange-primary" onclick="closeCustomModal()">Đã hiểu</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const EMBEDDED_SCHOOL_LOGO = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23064e3b' stroke='%23ea580c' stroke-width='6'/><text x='50' y='57' font-size='28' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>915</text></svg>";
+
+    const DEPT_MEMBERS = {
+      "Tổ 1, 2, 3": [
+            "Hoàng Thị Thu Hằng",
+            "Nguyễn Thùy Linh",
+            "Đặng Thị Nguyệt",
+            "Bùi Thị Hảo",
+            "Hứa Thu Hiền",
+            "Trần Lệ Thu",
+            "Lý Thị Trang",
+            "Nguyễn Thị Thu Hằng",
+            "Dương Thu Hường",
+            "Vi Thị Nga",
+            "Luân Thị Hoài Thương",
+            "Nguyễn Thị Quỳnh",
+            "Nguyễn Thị Huyền Trang",
+            "Nguyễn Thị Chiên",
+            "Tô Thị Đông",
+            "Lý Thu Thảo",
+            "Nguyễn Thị Minh Huệ",
+            "Nguyễn Thị Thu Hà (TC)",
+            "Bạch Thị Kim Oanh",
+            "Đặng Thị Xiêm",
+            "Nguyễn Ngọc Bích",
+            "Hà Thanh Huyền",
+            "Trần Thị Hồng Anh",
+            "Nguyễn Thu Hằng",
+            "Lưu Vũ Huyền Nhung",
+            "Lê Thanh Hương",
+            "Chu Hải Anh",
+            "Nguyễn Thị Thu Hà (PH2)",
+            "Trần Lan Phương",
+            "Trần Xuân Quý",
+            "Chu Yến Nhi",
+            "Hoàng Hồng Thuý",
+            "Dương Ngọc Mai"
+      ],
+      "Tổ 4, 5": [
+            "Nguyễn Đàm Lâm",
+            "Lê Thị Nhàn",
+            "Trần Thu Trang",
+            "Lưu Thị Huệ",
+            "Dương Thị Lan",
+            "Trương Thị Hồng Nhung",
+            "Nguyễn Thị Thanh Xuân",
+            "Nguyễn Thị Hà Giang",
+            "Nguyễn Thị Huyền",
+            "Vũ Thị Thi",
+            "Ân Tiến Dũng",
+            "Hứa Kim Chi",
+            "Ngô Minh Thuỳ",
+            "Nguyễn Hà Thu",
+            "Nguyễn Thị Thơm",
+            "Nguyễn Thị Thanh Thảo",
+            "Nguyễn Thị Thu Trà",
+            "Dương Ngọc Ánh",
+            "Đoàn Thanh Tuấn",
+            "Nguyễn Thị Nga",
+            "Nguyễn Thị Hiền",
+            "Nguyễn Thị Kim Hoa",
+            "Nguyễn Thị Thu Thương",
+            "Nguyễn Thị Hải",
+            "Nguyễn Quỳnh Anh",
+            "Vũ Minh Hiếu",
+            "Nguyễn Huy Hoàng",
+            "Vũ Thị Loan"
+      ],
+      "Tổ KHXH": [
+            "Hà Thị Phương Loan",
+            "Vương Thị Thủy",
+            "Trần Thị Thu Hoài",
+            "Nguyễn Thị Khánh Hiền",
+            "Nguyễn Thị Kiều",
+            "Mai Phương Thảo",
+            "Ma Thị Uyên",
+            "Nguyễn Thị Anh Ngọc",
+            "Lê Khắc Phúc",
+            "Phạm Thị Bảo Yến",
+            "Đào Thị Vân Anh",
+            "Nguyễn Thị Thuỳ Linh (Văn)",
+            "Nguyễn Thị Hạnh",
+            "Trần Thị Thanh Xuyên",
+            "Đào Thị Phương Nhung",
+            "Đinh Thị Thanh Nam",
+            "Trần Thị Hương"
+      ],
+      "Tổ KHTN": [
+            "Nguyễn Hải Yến",
+            "Dương Thị Hương",
+            "Phan Thị Hà",
+            "Dương Thị Kiều Anh",
+            "Dương Thị Uyên",
+            "Lê Thị Thanh Thuỷ",
+            "Nguyễn Lệ Quyên",
+            "Phạm Hữu Phúc",
+            "Nguyễn Ngọc Anh",
+            "Nguyễn Thị Hoàng Nguyên",
+            "Ngô Thị Thu Thuỷ",
+            "Lê Thị Hồng",
+            "Bùi Ngọc Viễn",
+            "Nguyễn Thị Đoan Trang",
+            "Nguyễn Thị Thu",
+            "Thân Thị Hường",
+            "Nguyễn Thị Thuỳ Linh (Tin)",
+            "Đỗ Thị Thu Hiền",
+            "Lê Minh Ngọc",
+            "Trịnh Ngọc Bích",
+            "Nguyễn Thị Minh Phượng"
+      ],
+      "Tổ Ngoại ngữ - GDTC - NT": [
+            "Ninh Thị Bích Lụa",
+            "Trần Thị Anh",
+            "Hoàng Anh Tuấn",
+            "Vũ Thị Tuyết Nhung",
+            "Đào Thị Ngát",
+            "Dương Ngọc Lan",
+            "Trần Thị Thanh Hải",
+            "Ngô Thị Tân",
+            "Phan Thị Hồng",
+            "Nguyễn Thị Liên Hương",
+            "Lê Quỳnh Anh",
+            "Trương Minh Quang",
+            "Phạm Thị Loan",
+            "Trần Thảo My"
+      ],
+      "Tổ Văn phòng": [
+            "Dương Thị Thái",
+            "Phạm Thị Mơ",
+            "Dương Thị Vân",
+            "Trần Thị Thu Thảo",
+            "Lê Thị Phương",
+            "Kim Thị Tâm",
+            "Hoàng Thị Huệ",
+            "Nguyễn Thị Liễu",
+            "Hoàng Thị Hương"
+      ],
+      "Ban Giám hiệu": [
+            "Bùi Thị Thanh Hoàn",
+            "Trần Thu Hoài",
+            "Bùi Thị Nhíp",
+            "Nguyễn Thị Hồng Vân"
+      ]
+};
+
+    const STAFF_DEPT_MAP = {
+      "Hoàng Thị Thu Hằng": "Tổ 1, 2, 3",
+      "Nguyễn Thùy Linh": "Tổ 1, 2, 3",
+      "Đặng Thị Nguyệt": "Tổ 1, 2, 3",
+      "Bùi Thị Hảo": "Tổ 1, 2, 3",
+      "Hứa Thu Hiền": "Tổ 1, 2, 3",
+      "Trần Lệ Thu": "Tổ 1, 2, 3",
+      "Lý Thị Trang": "Tổ 1, 2, 3",
+      "Nguyễn Thị Thu Hằng": "Tổ 1, 2, 3",
+      "Dương Thu Hường": "Tổ 1, 2, 3",
+      "Vi Thị Nga": "Tổ 1, 2, 3",
+      "Luân Thị Hoài Thương": "Tổ 1, 2, 3",
+      "Nguyễn Thị Quỳnh": "Tổ 1, 2, 3",
+      "Nguyễn Thị Huyền Trang": "Tổ 1, 2, 3",
+      "Nguyễn Thị Chiên": "Tổ 1, 2, 3",
+      "Tô Thị Đông": "Tổ 1, 2, 3",
+      "Lý Thu Thảo": "Tổ 1, 2, 3",
+      "Nguyễn Thị Minh Huệ": "Tổ 1, 2, 3",
+      "Nguyễn Thị Thu Hà (TC)": "Tổ 1, 2, 3",
+      "Bạch Thị Kim Oanh": "Tổ 1, 2, 3",
+      "Đặng Thị Xiêm": "Tổ 1, 2, 3",
+      "Nguyễn Ngọc Bích": "Tổ 1, 2, 3",
+      "Hà Thanh Huyền": "Tổ 1, 2, 3",
+      "Trần Thị Hồng Anh": "Tổ 1, 2, 3",
+      "Nguyễn Thu Hằng": "Tổ 1, 2, 3",
+      "Lưu Vũ Huyền Nhung": "Tổ 1, 2, 3",
+      "Lê Thanh Hương": "Tổ 1, 2, 3",
+      "Chu Hải Anh": "Tổ 1, 2, 3",
+      "Nguyễn Thị Thu Hà (PH2)": "Tổ 1, 2, 3",
+      "Trần Lan Phương": "Tổ 1, 2, 3",
+      "Trần Xuân Quý": "Tổ 1, 2, 3",
+      "Chu Yến Nhi": "Tổ 1, 2, 3",
+      "Hoàng Hồng Thuý": "Tổ 1, 2, 3",
+      "Dương Ngọc Mai": "Tổ 1, 2, 3",
+      "Nguyễn Đàm Lâm": "Tổ 4, 5",
+      "Lê Thị Nhàn": "Tổ 4, 5",
+      "Trần Thu Trang": "Tổ 4, 5",
+      "Lưu Thị Huệ": "Tổ 4, 5",
+      "Dương Thị Lan": "Tổ 4, 5",
+      "Trương Thị Hồng Nhung": "Tổ 4, 5",
+      "Nguyễn Thị Thanh Xuân": "Tổ 4, 5",
+      "Nguyễn Thị Hà Giang": "Tổ 4, 5",
+      "Nguyễn Thị Huyền": "Tổ 4, 5",
+      "Vũ Thị Thi": "Tổ 4, 5",
+      "Ân Tiến Dũng": "Tổ 4, 5",
+      "Hứa Kim Chi": "Tổ 4, 5",
+      "Ngô Minh Thuỳ": "Tổ 4, 5",
+      "Nguyễn Hà Thu": "Tổ 4, 5",
+      "Nguyễn Thị Thơm": "Tổ 4, 5",
+      "Nguyễn Thị Thanh Thảo": "Tổ 4, 5",
+      "Nguyễn Thị Thu Trà": "Tổ 4, 5",
+      "Dương Ngọc Ánh": "Tổ 4, 5",
+      "Đoàn Thanh Tuấn": "Tổ 4, 5",
+      "Nguyễn Thị Nga": "Tổ 4, 5",
+      "Nguyễn Thị Hiền": "Tổ 4, 5",
+      "Nguyễn Thị Kim Hoa": "Tổ 4, 5",
+      "Nguyễn Thị Thu Thương": "Tổ 4, 5",
+      "Nguyễn Thị Hải": "Tổ 4, 5",
+      "Nguyễn Quỳnh Anh": "Tổ 4, 5",
+      "Vũ Minh Hiếu": "Tổ 4, 5",
+      "Nguyễn Huy Hoàng": "Tổ 4, 5",
+      "Vũ Thị Loan": "Tổ 4, 5",
+      "Hà Thị Phương Loan": "Tổ KHXH",
+      "Vương Thị Thủy": "Tổ KHXH",
+      "Trần Thị Thu Hoài": "Tổ KHXH",
+      "Nguyễn Thị Khánh Hiền": "Tổ KHXH",
+      "Nguyễn Thị Kiều": "Tổ KHXH",
+      "Mai Phương Thảo": "Tổ KHXH",
+      "Ma Thị Uyên": "Tổ KHXH",
+      "Nguyễn Thị Anh Ngọc": "Tổ KHXH",
+      "Lê Khắc Phúc": "Tổ KHXH",
+      "Phạm Thị Bảo Yến": "Tổ KHXH",
+      "Đào Thị Vân Anh": "Tổ KHXH",
+      "Nguyễn Thị Thuỳ Linh (Văn)": "Tổ KHXH",
+      "Nguyễn Thị Hạnh": "Tổ KHXH",
+      "Trần Thị Thanh Xuyên": "Tổ KHXH",
+      "Đào Thị Phương Nhung": "Tổ KHXH",
+      "Đinh Thị Thanh Nam": "Tổ KHXH",
+      "Trần Thị Hương": "Tổ KHXH",
+      "Nguyễn Hải Yến": "Tổ KHTN",
+      "Dương Thị Hương": "Tổ KHTN",
+      "Phan Thị Hà": "Tổ KHTN",
+      "Dương Thị Kiều Anh": "Tổ KHTN",
+      "Dương Thị Uyên": "Tổ KHTN",
+      "Lê Thị Thanh Thuỷ": "Tổ KHTN",
+      "Nguyễn Lệ Quyên": "Tổ KHTN",
+      "Phạm Hữu Phúc": "Tổ KHTN",
+      "Nguyễn Ngọc Anh": "Tổ KHTN",
+      "Nguyễn Thị Hoàng Nguyên": "Tổ KHTN",
+      "Ngô Thị Thu Thuỷ": "Tổ KHTN",
+      "Lê Thị Hồng": "Tổ KHTN",
+      "Bùi Ngọc Viễn": "Tổ KHTN",
+      "Nguyễn Thị Đoan Trang": "Tổ KHTN",
+      "Nguyễn Thị Thu": "Tổ KHTN",
+      "Thân Thị Hường": "Tổ KHTN",
+      "Nguyễn Thị Thuỳ Linh (Tin)": "Tổ KHTN",
+      "Đỗ Thị Thu Hiền": "Tổ KHTN",
+      "Lê Minh Ngọc": "Tổ KHTN",
+      "Trịnh Ngọc Bích": "Tổ KHTN",
+      "Nguyễn Thị Minh Phượng": "Tổ KHTN",
+      "Ninh Thị Bích Lụa": "Tổ Ngoại ngữ - GDTC - NT",
+      "Trần Thị Anh": "Tổ Ngoại ngữ - GDTC - NT",
+      "Hoàng Anh Tuấn": "Tổ Ngoại ngữ - GDTC - NT",
+      "Vũ Thị Tuyết Nhung": "Tổ Ngoại ngữ - GDTC - NT",
+      "Đào Thị Ngát": "Tổ Ngoại ngữ - GDTC - NT",
+      "Dương Ngọc Lan": "Tổ Ngoại ngữ - GDTC - NT",
+      "Trần Thị Thanh Hải": "Tổ Ngoại ngữ - GDTC - NT",
+      "Ngô Thị Tân": "Tổ Ngoại ngữ - GDTC - NT",
+      "Phan Thị Hồng": "Tổ Ngoại ngữ - GDTC - NT",
+      "Nguyễn Thị Liên Hương": "Tổ Ngoại ngữ - GDTC - NT",
+      "Lê Quỳnh Anh": "Tổ Ngoại ngữ - GDTC - NT",
+      "Trương Minh Quang": "Tổ Ngoại ngữ - GDTC - NT",
+      "Phạm Thị Loan": "Tổ Ngoại ngữ - GDTC - NT",
+      "Trần Thảo My": "Tổ Ngoại ngữ - GDTC - NT",
+      "Dương Thị Thái": "Tổ Văn phòng",
+      "Phạm Thị Mơ": "Tổ Văn phòng",
+      "Dương Thị Vân": "Tổ Văn phòng",
+      "Trần Thị Thu Thảo": "Tổ Văn phòng",
+      "Lê Thị Phương": "Tổ Văn phòng",
+      "Kim Thị Tâm": "Tổ Văn phòng",
+      "Hoàng Thị Huệ": "Tổ Văn phòng",
+      "Nguyễn Thị Liễu": "Tổ Văn phòng",
+      "Hoàng Thị Hương": "Tổ Văn phòng",
+      "Bùi Thị Thanh Hoàn": "Ban Giám hiệu",
+      "Trần Thu Hoài": "Ban Giám hiệu",
+      "Bùi Thị Nhíp": "Ban Giám hiệu",
+      "Nguyễn Thị Hồng Vân": "Ban Giám hiệu"
+};
+
+    const STAFF_CAMPUS_MAP = {
+      "Hoàng Thị Thu Hằng": "Trường chính",
+      "Nguyễn Thùy Linh": "Trường chính",
+      "Đặng Thị Nguyệt": "Tiểu học Gia Sàng",
+      "Bùi Thị Hảo": "Tiểu học Gia Sàng",
+      "Hứa Thu Hiền": "Tiểu học Gia Sàng",
+      "Trần Lệ Thu": "Tiểu học Gia Sàng",
+      "Lý Thị Trang": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thu Hằng": "Tiểu học Gia Sàng",
+      "Dương Thu Hường": "Trường chính",
+      "Vi Thị Nga": "Trường chính",
+      "Luân Thị Hoài Thương": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Quỳnh": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Huyền Trang": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Chiên": "Tiểu học Gia Sàng",
+      "Tô Thị Đông": "Tiểu học Gia Sàng",
+      "Lý Thu Thảo": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Minh Huệ": "Trường chính",
+      "Bạch Thị Kim Oanh": "Tiểu học Gia Sàng",
+      "Đặng Thị Xiêm": "Tiểu học Gia Sàng",
+      "Nguyễn Ngọc Bích": "Tiểu học Gia Sàng",
+      "Hà Thanh Huyền": "Tiểu học Gia Sàng",
+      "Trần Thị Hồng Anh": "Tiểu học Gia Sàng",
+      "Nguyễn Thu Hằng": "Tiểu học Gia Sàng",
+      "Lưu Vũ Huyền Nhung": "Trường chính",
+      "Lê Thanh Hương": "Tiểu học Gia Sàng",
+      "Chu Hải Anh": "Trường chính",
+      "Trần Lan Phương": "Tiểu học Gia Sàng",
+      "Trần Xuân Quý": "Tiểu học Gia Sàng",
+      "Chu Yến Nhi": "Trường chính",
+      "Hoàng Hồng Thuý": "Trường chính",
+      "Dương Ngọc Mai": "Tiểu học Gia Sàng",
+      "Nguyễn Đàm Lâm": "Trường chính",
+      "Lê Thị Nhàn": "Trường chính",
+      "Trần Thu Trang": "Tiểu học Gia Sàng",
+      "Lưu Thị Huệ": "Tiểu học Gia Sàng",
+      "Dương Thị Lan": "Tiểu học Gia Sàng",
+      "Trương Thị Hồng Nhung": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thanh Xuân": "Trường chính",
+      "Nguyễn Thị Hà Giang": "Trường chính",
+      "Nguyễn Thị Huyền": "Tiểu học Gia Sàng",
+      "Vũ Thị Thi": "Tiểu học Gia Sàng",
+      "Ân Tiến Dũng": "Tiểu học Gia Sàng",
+      "Hứa Kim Chi": "Tiểu học Gia Sàng",
+      "Ngô Minh Thuỳ": "Tiểu học Gia Sàng",
+      "Nguyễn Hà Thu": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thơm": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thanh Thảo": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thu Trà": "Trường chính",
+      "Dương Ngọc Ánh": "Tiểu học Gia Sàng",
+      "Đoàn Thanh Tuấn": "Trường chính",
+      "Nguyễn Thị Nga": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Hiền": "Trường chính",
+      "Nguyễn Thị Kim Hoa": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thu Thương": "Trường chính",
+      "Nguyễn Thị Hải": "Tiểu học Gia Sàng",
+      "Nguyễn Quỳnh Anh": "Tiểu học Gia Sàng",
+      "Vũ Minh Hiếu": "Tiểu học Gia Sàng",
+      "Nguyễn Huy Hoàng": "Tiểu học Gia Sàng",
+      "Vũ Thị Loan": "Tiểu học Gia Sàng",
+      "Hà Thị Phương Loan": "THCS Gia Sàng",
+      "Vương Thị Thủy": "Trường chính",
+      "Trần Thị Thu Hoài": "THCS Gia Sàng",
+      "Nguyễn Thị Khánh Hiền": "THCS Gia Sàng",
+      "Nguyễn Thị Kiều": "THCS Gia Sàng",
+      "Mai Phương Thảo": "Trường chính",
+      "Ma Thị Uyên": "THCS Gia Sàng",
+      "Nguyễn Thị Anh Ngọc": "THCS Gia Sàng",
+      "Lê Khắc Phúc": "THCS Gia Sàng",
+      "Phạm Thị Bảo Yến": "Trường chính",
+      "Đào Thị Vân Anh": "Trường chính",
+      "Nguyễn Thị Hạnh": "Trường chính",
+      "Trần Thị Thanh Xuyên": "THCS Gia Sàng",
+      "Đào Thị Phương Nhung": "THCS Gia Sàng",
+      "Đinh Thị Thanh Nam": "Trường chính",
+      "Trần Thị Hương": "THCS Gia Sàng",
+      "Nguyễn Hải Yến": "Trường chính",
+      "Dương Thị Hương": "THCS Gia Sàng",
+      "Phan Thị Hà": "THCS Gia Sàng",
+      "Dương Thị Kiều Anh": "THCS Gia Sàng",
+      "Dương Thị Uyên": "THCS Gia Sàng",
+      "Lê Thị Thanh Thuỷ": "THCS Gia Sàng",
+      "Nguyễn Lệ Quyên": "THCS Gia Sàng",
+      "Phạm Hữu Phúc": "THCS Gia Sàng",
+      "Nguyễn Ngọc Anh": "THCS Gia Sàng",
+      "Nguyễn Thị Hoàng Nguyên": "Trường chính",
+      "Ngô Thị Thu Thuỷ": "Trường chính",
+      "Lê Thị Hồng": "Trường chính",
+      "Bùi Ngọc Viễn": "Trường chính",
+      "Nguyễn Thị Đoan Trang": "Trường chính",
+      "Nguyễn Thị Thu": "THCS Gia Sàng",
+      "Thân Thị Hường": "THCS Gia Sàng",
+      "Đỗ Thị Thu Hiền": "THCS Gia Sàng",
+      "Lê Minh Ngọc": "Trường chính",
+      "Trịnh Ngọc Bích": "Trường chính",
+      "Nguyễn Thị Minh Phượng": "THCS Gia Sàng",
+      "Ninh Thị Bích Lụa": "THCS Gia Sàng",
+      "Trần Thị Anh": "THCS Gia Sàng",
+      "Hoàng Anh Tuấn": "THCS Gia Sàng",
+      "Vũ Thị Tuyết Nhung": "THCS Gia Sàng",
+      "Đào Thị Ngát": "THCS Gia Sàng",
+      "Dương Ngọc Lan": "THCS Gia Sàng",
+      "Trần Thị Thanh Hải": "THCS Gia Sàng",
+      "Ngô Thị Tân": "THCS Gia Sàng",
+      "Phan Thị Hồng": "THCS Gia Sàng",
+      "Nguyễn Thị Liên Hương": "Trường chính",
+      "Lê Quỳnh Anh": "Trường chính",
+      "Trương Minh Quang": "Trường chính",
+      "Phạm Thị Loan": "Trường chính",
+      "Trần Thảo My": "Trường chính",
+      "Dương Thị Thái": "Trường chính",
+      "Phạm Thị Mơ": "Tiểu học Gia Sàng",
+      "Dương Thị Vân": "Trường chính",
+      "Trần Thị Thu Thảo": "Trường chính",
+      "Lê Thị Phương": "THCS Gia Sàng",
+      "Kim Thị Tâm": "Trường chính",
+      "Hoàng Thị Huệ": "Trường chính",
+      "Nguyễn Thị Liễu": "Trường chính",
+      "Hoàng Thị Hương": "Trường chính",
+      "Bùi Thị Thanh Hoàn": "Trường chính",
+      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Bùi Thị Nhíp": "Trường chính",
+      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng",
+      "Nguyễn Thị Thu Hà (TC)": "Trường chính",
+      "Nguyễn Thị Thu Hà (PH2)": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Thuỳ Linh (Văn)": "THCS Gia Sàng",
+      "Nguyễn Thị Thuỳ Linh (Tin)": "THCS Gia Sàng"
+};
+
+    const BGH_CAMPUS_SCOPE = {
+      "Bùi Thị Nhíp": "Trường chính",
+      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
     };
-    let KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-    function getEvaluationFlowType() {
-      if (currentRoleKey === "bgh_ht") return "ht_only";
-      if (currentRoleKey === "bgh_pht") return "bgh_direct";
+
+    function getStaffCampus(empName) {
+      const cleanName = (empName || "").trim();
+      return STAFF_CAMPUS_MAP[cleanName] || "Trường chính";
+    }
+
+
+    const STAFF_NAMES = [
+      "Hoàng Thị Thu Hằng",
+      "Nguyễn Thùy Linh",
+      "Đặng Thị Nguyệt",
+      "Bùi Thị Hảo",
+      "Hứa Thu Hiền",
+      "Trần Lệ Thu",
+      "Lý Thị Trang",
+      "Nguyễn Thị Thu Hằng",
+      "Dương Thu Hường",
+      "Vi Thị Nga",
+      "Luân Thị Hoài Thương",
+      "Nguyễn Thị Quỳnh",
+      "Nguyễn Thị Huyền Trang",
+      "Nguyễn Thị Chiên",
+      "Tô Thị Đông",
+      "Lý Thu Thảo",
+      "Nguyễn Thị Minh Huệ",
+      "Nguyễn Thị Thu Hà (TC)",
+      "Bạch Thị Kim Oanh",
+      "Đặng Thị Xiêm",
+      "Nguyễn Ngọc Bích",
+      "Hà Thanh Huyền",
+      "Trần Thị Hồng Anh",
+      "Nguyễn Thu Hằng",
+      "Lưu Vũ Huyền Nhung",
+      "Lê Thanh Hương",
+      "Chu Hải Anh",
+      "Nguyễn Thị Thu Hà (PH2)",
+      "Trần Lan Phương",
+      "Trần Xuân Quý",
+      "Chu Yến Nhi",
+      "Hoàng Hồng Thuý",
+      "Dương Ngọc Mai",
+      "Nguyễn Đàm Lâm",
+      "Lê Thị Nhàn",
+      "Trần Thu Trang",
+      "Lưu Thị Huệ",
+      "Dương Thị Lan",
+      "Trương Thị Hồng Nhung",
+      "Nguyễn Thị Thanh Xuân",
+      "Nguyễn Thị Hà Giang",
+      "Nguyễn Thị Huyền",
+      "Vũ Thị Thi",
+      "Ân Tiến Dũng",
+      "Hứa Kim Chi",
+      "Ngô Minh Thuỳ",
+      "Nguyễn Hà Thu",
+      "Nguyễn Thị Thơm",
+      "Nguyễn Thị Thanh Thảo",
+      "Nguyễn Thị Thu Trà",
+      "Dương Ngọc Ánh",
+      "Đoàn Thanh Tuấn",
+      "Nguyễn Thị Nga",
+      "Nguyễn Thị Hiền",
+      "Nguyễn Thị Kim Hoa",
+      "Nguyễn Thị Thu Thương",
+      "Nguyễn Thị Hải",
+      "Nguyễn Quỳnh Anh",
+      "Vũ Minh Hiếu",
+      "Nguyễn Huy Hoàng",
+      "Vũ Thị Loan",
+      "Hà Thị Phương Loan",
+      "Vương Thị Thủy",
+      "Trần Thị Thu Hoài",
+      "Nguyễn Thị Khánh Hiền",
+      "Nguyễn Thị Kiều",
+      "Mai Phương Thảo",
+      "Ma Thị Uyên",
+      "Nguyễn Thị Anh Ngọc",
+      "Lê Khắc Phúc",
+      "Phạm Thị Bảo Yến",
+      "Đào Thị Vân Anh",
+      "Nguyễn Thị Thuỳ Linh (Văn)",
+      "Nguyễn Thị Hạnh",
+      "Trần Thị Thanh Xuyên",
+      "Đào Thị Phương Nhung",
+      "Đinh Thị Thanh Nam",
+      "Trần Thị Hương",
+      "Nguyễn Hải Yến",
+      "Dương Thị Hương",
+      "Phan Thị Hà",
+      "Dương Thị Kiều Anh",
+      "Dương Thị Uyên",
+      "Lê Thị Thanh Thuỷ",
+      "Nguyễn Lệ Quyên",
+      "Phạm Hữu Phúc",
+      "Nguyễn Ngọc Anh",
+      "Nguyễn Thị Hoàng Nguyên",
+      "Ngô Thị Thu Thuỷ",
+      "Lê Thị Hồng",
+      "Bùi Ngọc Viễn",
+      "Nguyễn Thị Đoan Trang",
+      "Nguyễn Thị Thu",
+      "Thân Thị Hường",
+      "Nguyễn Thị Thuỳ Linh (Tin)",
+      "Đỗ Thị Thu Hiền",
+      "Lê Minh Ngọc",
+      "Trịnh Ngọc Bích",
+      "Nguyễn Thị Minh Phượng",
+      "Ninh Thị Bích Lụa",
+      "Trần Thị Anh",
+      "Hoàng Anh Tuấn",
+      "Vũ Thị Tuyết Nhung",
+      "Đào Thị Ngát",
+      "Dương Ngọc Lan",
+      "Trần Thị Thanh Hải",
+      "Ngô Thị Tân",
+      "Phan Thị Hồng",
+      "Nguyễn Thị Liên Hương",
+      "Lê Quỳnh Anh",
+      "Trương Minh Quang",
+      "Phạm Thị Loan",
+      "Trần Thảo My",
+      "Dương Thị Thái",
+      "Phạm Thị Mơ",
+      "Dương Thị Vân",
+      "Trần Thị Thu Thảo",
+      "Lê Thị Phương",
+      "Kim Thị Tâm",
+      "Hoàng Thị Huệ",
+      "Nguyễn Thị Liễu",
+      "Hoàng Thị Hương",
+      "Bùi Thị Thanh Hoàn",
+      "Trần Thu Hoài",
+      "Bùi Thị Nhíp",
+      "Nguyễn Thị Hồng Vân"
+];
+
+    const DEPT_LEADERS = {
+      "Tổ 1, 2, 3": "Nguyễn Ngọc Bích",
+      "Tổ 4, 5": "Nguyễn Thị Huyền",
+      "Tổ KHXH": "Đào Thị Vân Anh",
+      "Tổ KHTN": "Nguyễn Hải Yến",
+      "Tổ Ngoại ngữ - GDTC - NT": "Ninh Thị Bích Lụa",
+      "Tổ Văn phòng": "Dương Thị Thái",
+      "Ban Giám hiệu": "Bùi Thị Thanh Hoàn"
+    };
+
+    const DEPT_EMAILS = {
+      "Tổ 1, 2, 3": "ngocbichgstn@gmail.com",
+      "Tổ 4, 5": "haihuyendinhhoa@gmail.com",
+      "Tổ KHXH": "daovananhcvatn@gmail.com",
+      "Tổ KHTN": "haiyenxinh86@gmail.com",
+      "Tổ Ngoại ngữ - GDTC - NT": "ninhthithulua@gmail.com",
+      "Tổ Văn phòng": "duongthaihuyentt2@gmail.com"
+    };
+
+    const THU_KY_EMAIL = "lethuyk44a@gmail.com";
+
+    // MẬT KHẨU RIÊNG CHO TỪNG VAI TRÒ (Thầy/cô có thể chỉnh sửa lại trực tiếp tại đây)
+    const ROLE_PASSWORDS = {
+      vc: "vc9152026",     // Mật khẩu chung cho Viên chức / NLĐ
+      tt: "tt9152026",    // Mật khẩu riêng cho Tổ trưởng chuyên môn
+      tk: "tk9152026",    // Mật khẩu riêng cho Thư ký Hội đồng
+      bgh: "bgh9152026"   // Mật khẩu riêng cho Ban Giám hiệu
+    };
+
+    const BGH_NAMES = ["Bùi Thị Thanh Hoàn", "Trần Thu Hoài", "Bùi Thị Nhíp", "Nguyễn Thị Hồng Vân"];
+    const PHT_NAMES = ["Trần Thu Hoài", "Bùi Thị Nhíp", "Nguyễn Thị Hồng Vân"];
+    const THU_KY_NAMES = ["Lê Thị Thanh Thuỷ"];
+
+    /**
+     * Xác định luồng đánh giá của người đang được chấm trên phiếu:
+     * - "ht_only": Hiệu trưởng -> Chỉ có cột 1 (Tự chấm)
+     * - "bgh_direct": Tổ trưởng CM hoặc Phó Hiệu trưởng -> Có cột 1 (Tự chấm) + cột 3 (BGH duyệt), KHÔNG có cột 2 (Tổ thẩm định)
+     * - "full_3": Giáo viên, nhân viên thường -> Có đủ 3 cột (Tự chấm -> Tổ thẩm định -> BGH duyệt)
+     */
+    function getEvaluationFlowType(empNameArg, empPosArg, roleKeyArg) {
+      const name = (empNameArg !== undefined ? empNameArg : (document.getElementById("empName")?.value || "")).trim();
+      const pos = (empPosArg !== undefined ? empPosArg : (document.getElementById("empPosition")?.value || "")).toLowerCase();
+      const rKey = roleKeyArg !== undefined ? roleKeyArg : currentRoleKey;
+
+      // 1. Hiệu trưởng: chỉ có tự chấm
+      if (rKey === "bgh_ht" || name === "Bùi Thị Thanh Hoàn" || (pos.includes("hiệu trưởng") && !pos.includes("phó"))) {
+        return "ht_only";
+      }
+      // 2. Phó Hiệu trưởng (3 đ/c): chỉ có tự chấm + BGH chấm
+      if (rKey === "bgh_pht" || PHT_NAMES.includes(name) || pos.includes("phó hiệu trưởng")) {
+        return "bgh_direct";
+      }
+      // 3. Tổ trưởng chuyên môn: chỉ có tự chấm + BGH chấm
+      const deptLeaderNames = Object.values(DEPT_LEADERS).filter(n => n !== "Bùi Thị Thanh Hoàn");
+      if (deptLeaderNames.includes(name) || pos.includes("tổ trưởng") || pos.includes("to truong")) {
+        return "bgh_direct";
+      }
+      // 4. Giáo viên, nhân viên thường: đủ 3 cấp
       return "full_3";
     }
-    function getStaffCampus(name) {
-      return "Trường chính";
-    }
 
-    const BONUS_KPI_LIST = [
-      { id: "BONUS-01", text: "Giải Nhất (hoặc Huy chương Vàng / Công nhận Đạt cấp Tỉnh/Bộ)", pts: 4 },
-      { id: "BONUS-02", text: "Giải Nhì (hoặc Huy chương Bạc)", pts: 3 },
-      { id: "BONUS-03", text: "Giải Ba (hoặc Huy chương Đồng hoặc Sáng kiến kinh nghiệm được công nhận cấp tỉnh)", pts: 2 },
-      { id: "BONUS-04", text: "Giải Khuyến khích / Sáng kiến kinh nghiệm được công nhận cấp cơ sở", pts: 1 },
-      { id: "XS-01", text: "Tạo chuyển biến đo được so với mặt bằng (chuyên cần, kiểm tra, ClassDojo/tiếng Anh, giảm tồn đọng hồ sơ)", pts: 2 },
-      { id: "XS-02", text: "Chủ động đề xuất giải pháp / học liệu / quy trình mới được ≥ 01 tổ hoặc phân hiệu áp dụng lại", pts: 2 },
-      { id: "XS-03", text: "Gánh việc khó / liên điểm trường (hỗ trợ phân hiệu, xử lý sự cố đột xuất, kèm cặp HS yếu/HSKT vượt kế hoạch)", pts: 2 },
-      { id: "XS-04", text: "Chuẩn mực lan tỏa & \"6 rõ\" (0 lỗi dữ liệu, 0 trễ hạn, hỗ trợ đồng nghiệp sau sáp nhập)", pts: 1 }
+    // BẢNG TỔNG HỢP DANH MỤC VỊ TRÍ VIỆC LÀM (BIỂU C1 - FILE EXCEL)
+    const BIEU_C1_LIST = [
+      { stt: 1, code: "CSGD.LĐQL.01.GS", name: "Hiệu trưởng (Người đứng đầu đơn vị sự nghiệp)", group: "Lãnh đạo, quản lý", category: "lanhdao", roleKey: "bgh_ht", totalHours: "1.904,0", demand: "1", actual: "1", note: "Đủ theo biên chế được giao" },
+      { stt: 2, code: "CSGD.LĐQL.02.GS", name: "Phó Hiệu trưởng (Cấp phó người đứng đầu)", group: "Lãnh đạo, quản lý", category: "lanhdao", roleKey: "bgh_pht", totalHours: "5.712,0", demand: "3", actual: "3", note: "Đủ theo biên chế được giao" },
+      { stt: 3, code: "CSGD.CMNV.01.GS", name: "Giáo viên Tiểu học", group: "Chuyên môn", category: "chuyenmon", roleKey: "gv_tieuhoc", totalHours: "107.531,7", demand: "56,48", actual: "57", note: "Nhu cầu 57 GV, hiện có 52 GV biên chế, HĐ: 5 GV" },
+      { stt: 4, code: "CSGD.CMNV.02.GS", name: "Giáo viên THCS", group: "Chuyên môn", category: "chuyenmon", roleKey: "gv_thcs", totalHours: "94.663,0", demand: "49,72", actual: "50", note: "Nhu cầu 50 GV, hiện có 39 GV biên chế, HĐ: 11 GV" },
+      { stt: 5, code: "CSGD.CMNV.02.TPT", name: "Giáo viên kiêm nhiệm Tổng phụ trách Đội", group: "Chuyên môn", category: "chuyenmon", roleKey: "gv_tpt", totalHours: "3.036,0", demand: "1,59", actual: "0", note: "Thực dạy 03 tiết/tuần + Công tác Đội 16 tiết/tuần" },
+      { stt: 6, code: "CSGD.HT.01.GS", name: "Kế toán", group: "Hỗ trợ", category: "hotro", roleKey: "nv_ketoan", totalHours: "2.163,0", demand: "1,14", actual: "1", note: "Đủ theo biên chế được giao" },
+      { stt: 7, code: "CSGD.HT.02.GS", name: "Thủ quỹ", group: "Hỗ trợ", category: "hotro", roleKey: "nv_thuquy", totalHours: "1.712,0", demand: "0,90", actual: "0", note: "Hiện GV đang kiêm nhiệm" },
+      { stt: 8, code: "CSGD.HT.03.GS", name: "Văn thư", group: "Hỗ trợ", category: "hotro", roleKey: "nv_vanthu", totalHours: "2.295,0", demand: "1,21", actual: "1", note: "Đủ theo biên chế được giao" },
+      { stt: 9, code: "CSGD.HT.04.GS", name: "Y tế trường học", group: "Hỗ trợ", category: "hotro", roleKey: "nv_yte", totalHours: "5.676,0", demand: "2,98", actual: "3", note: "Đủ theo biên chế được giao" },
+      { stt: 10, code: "CSGD.HT.05.GS", name: "Tư vấn học sinh", group: "Hỗ trợ", category: "hotro", roleKey: "nv_tuvan", totalHours: "1.927,0", demand: "1,01", actual: "0", note: "01 HĐ" },
+      { stt: 11, code: "CSGD.HT.05.GS", name: "Giáo vụ", group: "Hỗ trợ", category: "hotro", roleKey: "nv_giaovu", totalHours: "1.985,0", demand: "1,04", actual: "0", note: "01 HĐ" },
+      { stt: 12, code: "CSGD.HT.06.GS", name: "Thư viện", group: "Hỗ trợ", category: "hotro", roleKey: "nv_thuvien", totalHours: "5.531,0", demand: "2,90", actual: "3", note: "Đủ theo biên chế được giao" },
+      { stt: 13, code: "CSGD.HT.07.GS", name: "Thiết bị, thí nghiệm", group: "Hỗ trợ", category: "hotro", roleKey: "nv_thietbi", totalHours: "3.946,0", demand: "2,07", actual: "2", note: "01 biên chế, 01 HĐ" },
+      { stt: 14, code: "CSGD.HT.08.GS", name: "Quản trị công sở", group: "Hỗ trợ", category: "hotro", roleKey: "nv_quantri", totalHours: "1.836,0", demand: "0,96", actual: "1", note: "Đủ theo biên chế được giao" },
+      { stt: 15, code: "CSGD.HT.09.GS", name: "Hỗ trợ giáo dục người khuyết tật", group: "Hỗ trợ", category: "hotro", roleKey: "nv_htkt", totalHours: "1.520,5", demand: "0,80", actual: "0", note: "Theo định mức Thông tư 15/2026/TT-BGDĐT" },
+      { stt: 16, code: "CSGD.HT.06_07.GS", name: "Thư viện – Thiết bị (Gộp chức danh / Thiết bị đơn lẻ tại điểm trường)", group: "Hỗ trợ", category: "hotro", roleKey: "nv_thuvien_thietbi", totalHours: "9.477,0", demand: "4,97", actual: "5", note: "Áp dụng cả NV kiêm nhiệm TV-TB và điểm trường chỉ có 1 NV Thiết bị (miễn trừ phần thư viện)" }
     ];
 
-    let currentGroupCategory = "chuyenmon";
-    let currentRoleKey = "gv_tieuhoc";
-    let currentScores = {};
-    let activeBonuses = new Set();
-    let currentAuthRole = "vc"; // 'vc' | 'tt' | 'bgh'
-
-    window.addEventListener("DOMContentLoaded", () => {
-      populateStaffDropdowns();
-      loadCustomCriteriaConfig();
-      populateVTVLDropdowns();
-      renderVTVLSummaryTable();
-      updatePrintDate();
-      const isFromUrl = checkUrlWorkflow();
-      if (!isFromUrl) {
-        loadSavedData();
+    const COMMON_PILLAR_ITEMS = [
+      { 
+        pillar: 1, 
+        pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30.0 ĐIỂM – ÁP DỤNG CHO 100% CBGVNV & NLĐ)", 
+        code: "TC-01", 
+        title: "Tư tưởng chính trị, đạo đức nhà giáo, lối sống", 
+        max: 15, 
+        note: "Chấp hành đường lối của Đảng, pháp luật Nhà nước; tác phong sư phạm chuẩn mực.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Phát ngôn lệch chuẩn, vi phạm kỷ luật phát ngôn: Trừ 5 – 10 điểm.<br>• Gây mất đoàn kết nội bộ, biểu hiện tiêu cực: Trừ 5 – 10 điểm.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Bản cam kết tu dưỡng, rèn luyện đạo đức nghề nghiệp; Kết quả theo dõi thi đua, nề nếp hàng tháng của nhà trường.</div>" 
+      },
+      { 
+        pillar: 1, 
+        pillarName: "PHẦN I: TIÊU CHÍ CHUNG (30.0 ĐIỂM – ÁP DỤNG CHO 100% CBGVNV & NLĐ)", 
+        code: "TC-02", 
+        title: "Kỷ luật kỷ cương công vụ, văn hóa công sở và Nguyên tắc \"6 rõ\"", 
+        max: 15, 
+        note: "Tuân thủ ngày giờ công, TKB, lịch trực, họp hành; thực hiện nghiêm nguyên tắc \"6 rõ\" (Rõ người, rõ việc, rõ thời gian, rõ trách nhiệm, rõ sản phẩm, rõ thẩm quyền).<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Đi muộn, về sớm không phép: Trừ 3 điểm/lần.<br>• Bỏ giờ dạy, bỏ ca trực không phép (bao gồm trực cổng trường chung toàn thể CBGVNV), không thực hiện nhiệm vụ được phân công: Trừ 10 điểm/lần (tính tại TC-02, chống trừ trùng Phần II).<br>• Nộp báo cáo chuyên môn chậm hạn: Trừ 2 điểm/ngày muộn.<br>• Nộp báo cáo qua link trực tuyến chậm hạn: Trừ 1.0 – 2.0 điểm/lần.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Bảng chấm công, sổ theo dõi nề nếp ngày giờ công; Lịch báo giảng, biên bản họp, nhật ký nộp báo cáo và link trực tuyến đúng hạn.</div>" 
       }
-      syncCategoryFromRoleKey(currentRoleKey);
-      checkPortalAuthOnLoad();
-      handleNameChange(document.getElementById("empName").value);
-      updateAuthUI();
-      renderApp();
-    });
+    ];
 
-    function compareVietnameseFullName(fullA, fullB) {
-      const cleanA = (fullA || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
-      const cleanB = (fullB || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
-      const partsA = cleanA.split(/\s+/);
-      const partsB = cleanB.split(/\s+/);
-      const firstA = partsA.pop() || "";
-      const firstB = partsB.pop() || "";
-      const cmpFirst = firstA.localeCompare(firstB, 'vi', { sensitivity: 'base' });
-      if (cmpFirst !== 0) return cmpFirst;
-      return (fullA || "").trim().localeCompare((fullB || "").trim(), 'vi', { sensitivity: 'base' });
-    }
-
-    function sortVietnameseNames(list) {
-      return [...list].sort(compareVietnameseFullName);
-    }
-
-    function populateStaffDropdowns() {
-      const portalSel = document.getElementById("portalUserSelect");
-      const appSel = document.getElementById("empName");
-      const sortedNames = sortVietnameseNames(STAFF_NAMES);
-      const opts = sortedNames.map(n => `<option value="${n}" ${n === "Nguyễn Thị Thu Trà" ? "selected" : ""}>${n}</option>`).join("");
-      if (portalSel) portalSel.innerHTML = opts;
-      if (appSel) appSel.innerHTML = opts;
-    }
-
-    function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V4");
-      if (saved) {
-        try {
-          KPI_ROLES = JSON.parse(saved);
-        } catch (e) {
-          KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        }
-      }
-    }
-
-    function populateVTVLDropdowns() {
-      // Dropdown cấu hình
-      const cfgSel = document.getElementById("configRoleSelect");
-      if (cfgSel) {
-        cfgSel.innerHTML = BIEU_C1_LIST.map((item, idx) =>
-          `<option value="${item.roleKey}">${idx + 1}. [${item.code}] ${item.name}</option>`
-        ).join("");
-      }
-      updateVTVLPositionSelect();
-    }
-
-    function updateVTVLPositionSelect() {
-      const posSel = document.getElementById("vtvlPositionSelect");
-      if (!posSel) return;
-      const filtered = BIEU_C1_LIST.filter(x => x.category === currentGroupCategory);
-      posSel.innerHTML = filtered.map(item =>
-        `<option value="${item.roleKey}" ${item.roleKey === currentRoleKey ? "selected" : ""}>[${item.code}] ${item.name} (Nhu cầu: ${item.demand} | Hiện có: ${item.actual})</option>`
-      ).join("");
-      updateVTVLMetaPill();
-    }
-
-    function updateVTVLMetaPill() {
-      const found = BIEU_C1_LIST.find(x => x.roleKey === currentRoleKey);
-      const pill = document.getElementById("vtvlMetaDisplay");
-      if (found && pill) {
-        pill.innerHTML = `<i class="fa-solid fa-barcode"></i> Mã VTVL: ${found.code} | Tổng giờ/năm: ${found.totalHours}h | Định mức: 1.904h/năm`;
-      }
-    }
-
-    function syncCategoryFromRoleKey(rKey) {
-      const found = BIEU_C1_LIST.find(x => x.roleKey === rKey);
-      if (found) {
-        currentGroupCategory = found.category;
-        document.querySelectorAll(".object-pill").forEach(el => el.classList.remove("active"));
-        const tab = document.getElementById(`tab-${currentGroupCategory}`);
-        if (tab) tab.classList.add("active");
-        updateVTVLPositionSelect();
-      }
-    }
-
-    function switchGroupCategory(cat) {
-      currentGroupCategory = cat;
-      document.querySelectorAll(".object-pill").forEach(el => el.classList.remove("active"));
-      document.getElementById(`tab-${cat}`).classList.add("active");
-
-      const firstInCat = BIEU_C1_LIST.find(x => x.category === cat);
-      if (firstInCat) {
-        currentRoleKey = firstInCat.roleKey;
-        document.getElementById("empPosition").value = `${firstInCat.name} (${firstInCat.code})`;
-        if (cat === "lanhdao") {
-          document.getElementById("empDepartment").value = "Ban Giám hiệu";
-          handleDepartmentChange("Ban Giám hiệu");
-        } else if (cat === "hotro") {
-          document.getElementById("empDepartment").value = "Tổ Văn phòng";
-          handleDepartmentChange("Tổ Văn phòng");
-        }
-      }
-      updateVTVLPositionSelect();
-      initDefaultScores();
-      renderApp();
-      autoSave();
-    }
-
-    function switchSpecificVTVL(roleKey) {
-      currentRoleKey = roleKey;
-      const found = BIEU_C1_LIST.find(x => x.roleKey === roleKey);
-      if (found) {
-        document.getElementById("empPosition").value = `${found.name} (${found.code})`;
-      }
-      updateVTVLMetaPill();
-      initDefaultScores();
-      renderApp();
-      autoSave();
-    }
-
-    function renderVTVLSummaryTable() {
-      const tbody = document.getElementById("vtvlSummaryTableBody");
-      if (!tbody) return;
-      tbody.innerHTML = BIEU_C1_LIST.map(item => `
-        <tr>
-          <td style="text-align:center; font-weight:700;">${item.stt}</td>
-          <td><span class="badge-code">${item.code}</span></td>
-          <td><strong style="color:#0f172a;">${item.name}</strong></td>
-          <td>${item.group}</td>
-          <td style="text-align:right; font-weight:700; color:var(--green-dark);">${item.totalHours}</td>
-          <td style="text-align:center; font-weight:700;">${item.demand}</td>
-          <td style="text-align:center; font-weight:700; color:var(--orange-main);">${item.actual}</td>
-          <td style="font-size:0.82rem; color:#475569;">${item.note}</td>
-          <td style="text-align:center;">
-            <button class="btn btn-green-primary" style="padding:5px 10px; font-size:0.78rem;" onclick="jumpToVTVLEval('${item.roleKey}')">
-              <i class="fa-solid fa-pen-to-square"></i> Chấm KPI
-            </button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function jumpToVTVLEval(roleKey) {
-      syncCategoryFromRoleKey(roleKey);
-      switchSpecificVTVL(roleKey);
-      switchMainModule("eval");
-    }
-
-    // ============================================================
-    // QUẢN TRỊ & XÁC THỰC NGƯỜI DÙNG (3 VAI TRÒ)
-    // ============================================================
-    function selectPortalAuthRole(role) {
-      currentAuthRole = role;
-      document.querySelectorAll(".portal-auth-btn").forEach(b => b.classList.remove("active"));
-      const btn = document.getElementById(`authrole-${role}`);
-      if (btn) btn.classList.add("active");
-
-      const portalSel = document.getElementById("portalUserSelect");
-      if (!portalSel) return;
-
-      let allowedList = STAFF_NAMES;
-      if (role === "tt") {
-        allowedList = Object.values(DEPT_LEADERS).filter(n => n !== "Bùi Thị Thanh Hoàn");
-      } else if (role === "tk") {
-        allowedList = THU_KY_NAMES;
-      } else if (role === "bgh") {
-        allowedList = BGH_NAMES;
-      }
-
-      const sortedAllowed = sortVietnameseNames(allowedList);
-      portalSel.innerHTML = sortedAllowed.map(n => `<option value="${n}">${n}</option>`).join("");
-      if (sortedAllowed.length > 0) {
-        const defaultName = (role === "vc" && sortedAllowed.includes("Nguyễn Thị Thu Trà")) ? "Nguyễn Thị Thu Trà" : sortedAllowed[0];
-        portalSel.value = defaultName;
-        syncPortalUserToApp(defaultName);
-      }
-    }
-
-    function togglePortalPwdVisibility() {
-      const pwdInput = document.getElementById("portalPasswordInput");
-      const toggleIcon = document.getElementById("portalPwdToggle");
-      if (!pwdInput) return;
-      if (pwdInput.type === "password") {
-        pwdInput.type = "text";
-        toggleIcon.className = "fa-solid fa-eye-slash portal-toggle-pwd";
-      } else {
-        pwdInput.type = "password";
-        toggleIcon.className = "fa-solid fa-eye portal-toggle-pwd";
-      }
-    }
-
-    function syncPortalUserToApp(name) {
-      const appEmpSelect = document.getElementById("empName");
-      if (appEmpSelect) {
-        appEmpSelect.value = name;
-        handleNameChange(name);
-      }
-    }
-
-    function submitPortalLogin() {
-      const pwdInput = document.getElementById("portalPasswordInput");
-      const errBox = document.getElementById("portalErrorBox");
-      const errText = document.getElementById("portalErrorText");
-      const pwd = pwdInput ? pwdInput.value.trim() : "";
-
-      const expectedPwd = ROLE_PASSWORDS[currentAuthRole];
-      if (pwd !== expectedPwd) {
-        errBox.style.display = "flex";
-        errText.textContent = "MẬT KHẨU KHÔNG ĐÚNG với vai trò đã chọn! Vui lòng kiểm tra lại.";
-        pwdInput.focus();
-        return;
-      }
-      errBox.style.display = "none";
-      localStorage.setItem("KPI_915_AUTH", "LOGGED_IN");
-      localStorage.setItem("KPI_915_AUTH_ROLE", currentAuthRole);
-
-      const chosenUser = document.getElementById("portalUserSelect")?.value;
-      if (chosenUser) {
-        localStorage.setItem("KPI_915_LOGGED_USER", chosenUser);
-        document.getElementById("empName").value = chosenUser;
-        handleNameChange(chosenUser);
-        document.getElementById("headerCurrentUserDisplay").textContent = chosenUser;
-
-        if (currentAuthRole === "tt") {
-          const foundDept = Object.keys(DEPT_LEADERS).find(d => DEPT_LEADERS[d] === chosenUser);
-          if (foundDept) {
-            document.getElementById("empDepartment").value = foundDept;
-            handleDepartmentChange(foundDept);
-          }
-        }
-      }
-
-      updateAuthUI();
-      document.getElementById("portalLoginOverlay").classList.add("hidden");
-      renderApp();
-    }
-
-    function updateAuthUI() {
-      const badge = document.getElementById("headerAuthRoleBadge");
-      const btnShareText = document.getElementById("btnShareLeadText");
-      const leadComment = document.getElementById("leadCommentInput");
-      const bghComment = document.getElementById("bghCommentInput");
-
-      const s1 = document.getElementById("step-ind-1");
-      const s2 = document.getElementById("step-ind-2");
-      const s3 = document.getElementById("step-ind-3");
-
-      const posVal = (document.getElementById("empPosition")?.value || "").toLowerCase();
-      const isLeadPos = posVal.includes("tổ trưởng") || posVal.includes("to truong");
-
-      if (currentAuthRole === "vc") {
-        badge.textContent = "Viên chức / NLĐ";
-        badge.style.background = "#0284c7";
-        btnShareText.textContent = isLeadPos ? "Gửi link cho BGH" : "Gửi link cho Tổ trưởng";
-        if (leadComment) leadComment.setAttribute("readonly", true);
-        if (bghComment) bghComment.setAttribute("readonly", true);
-        if (s1 && s2 && s3) { s1.className = "tn-step active"; s2.className = "tn-step"; s3.className = "tn-step"; }
-      } else if (currentAuthRole === "tt") {
-        badge.textContent = "Tổ trưởng CM";
-        badge.style.background = "#ea580c";
-        btnShareText.textContent = "Gửi link cho BGH";
-        if (leadComment) leadComment.removeAttribute("readonly");
-        if (bghComment) bghComment.setAttribute("readonly", true);
-        if (s1 && s2 && s3) { s1.className = "tn-step done"; s2.className = "tn-step active"; s3.className = "tn-step"; }
-      } else {
-        badge.textContent = "Ban Giám hiệu";
-        badge.style.background = "#15803d";
-        btnShareText.textContent = "Gửi kết quả cho Thư ký";
-        if (leadComment) leadComment.removeAttribute("readonly");
-        if (bghComment) bghComment.removeAttribute("readonly");
-        if (s1 && s2 && s3) { s1.className = "tn-step done"; s2.className = "tn-step done"; s3.className = "tn-step active"; }
-      }
-    }
-
-    function checkPortalAuthOnLoad() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const isWorkflowLink = urlParams.get("mode") && urlParams.get("d");
-      const isAuthed = localStorage.getItem("KPI_915_AUTH") === "LOGGED_IN";
-      const savedRole = localStorage.getItem("KPI_915_AUTH_ROLE");
-      const savedUser = localStorage.getItem("KPI_915_LOGGED_USER");
-
-      if (savedRole && !isWorkflowLink) {
-        currentAuthRole = savedRole;
-        selectPortalAuthRole(savedRole);
-        if (savedUser) {
-          const portalSel = document.getElementById("portalUserSelect");
-          if (portalSel && Array.from(portalSel.options).some(o => o.value === savedUser)) {
-            portalSel.value = savedUser;
-          }
-          const appEmpSel = document.getElementById("empName");
-          if (appEmpSel) {
-            appEmpSel.value = savedUser;
-          }
-          if (savedRole === "tt") {
-            const foundDept = Object.keys(DEPT_LEADERS).find(d => DEPT_LEADERS[d] === savedUser);
-            if (foundDept) {
-              document.getElementById("empDepartment").value = foundDept;
-              handleDepartmentChange(foundDept);
-            }
-          }
-        }
-        updateAuthUI();
-      }
-
-      const overlay = document.getElementById("portalLoginOverlay");
-      if (isWorkflowLink || isAuthed) {
-        overlay.classList.add("hidden");
-        const activeUser = savedUser || document.getElementById("empName").value;
-        document.getElementById("headerCurrentUserDisplay").textContent = activeUser;
-      } else {
-        overlay.classList.remove("hidden");
-      }
-    }
-
-    function logoutPortal() {
-      showCustomConfirm("Chị có chắc chắn muốn đăng xuất và quay lại Màn hình Đăng nhập?", () => {
-        localStorage.removeItem("KPI_915_AUTH");
-        document.getElementById("portalLoginOverlay").classList.remove("hidden");
-        document.getElementById("portalPasswordInput").value = "";
-      });
-    }
-
-    // ============================================================
-    // ĐIỀU HƯỚNG 4 PHÂN HỆ CHỨC NĂNG
-    // ============================================================
-    function switchMainModule(mod) {
-      // Kiểm tra phân quyền khi bấm các chức năng quản lý trên thanh công cụ
-      if (currentAuthRole === "vc" && (mod === "config" || mod === "report" || mod === "cloud")) {
-        showCustomModal(`<div style="text-align:center; padding:8px 0;">
-          <i class="fa-solid fa-lock" style="font-size:2.2rem; color:#dc2626; margin-bottom:10px;"></i><br>
-          <strong style="font-size:1.02rem; color:#991b1b;">Bạn chưa được cấp quyền hoặc không phải đối tượng sử dụng chức năng này</strong>
-        </div>`);
-        return;
-      }
-      if ((currentAuthRole === "tt" || currentAuthRole === "tk") && (mod === "config" || mod === "cloud")) {
-        showCustomModal(`<div style="text-align:center; padding:8px 0;">
-          <i class="fa-solid fa-lock" style="font-size:2.2rem; color:#dc2626; margin-bottom:10px;"></i><br>
-          <strong style="font-size:1.02rem; color:#991b1b;">Bạn chưa được cấp quyền hoặc không phải đối tượng sử dụng chức năng này</strong>
-        </div>`);
-        return;
-      }
-
-      document.querySelectorAll(".nav-module-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById(`nav-${mod}`).classList.add("active");
-
-      document.getElementById("module-eval").style.display = mod === "eval" ? "block" : "none";
-      document.getElementById("module-vtvl").style.display = mod === "vtvl" ? "block" : "none";
-      document.getElementById("module-config").style.display = mod === "config" ? "block" : "none";
-      document.getElementById("module-report").style.display = mod === "report" ? "block" : "none";
-      document.getElementById("module-cloud").style.display = mod === "cloud" ? "block" : "none";
-
-      if (mod === "config") renderConfigTable();
-      if (mod === "report") renderReportModule();
-    }
-
-    // ============================================================
-    // CẤU HÌNH DANH MỤC & TIÊU CHÍ KPI
-    // ============================================================
-    function renderConfigTable() {
-      const roleKey = document.getElementById("configRoleSelect").value;
-      const cfg = KPI_ROLES[roleKey];
-      const isBGH = currentAuthRole === "bgh";
-
-      const permBadge = document.getElementById("configPermissionBadge");
-      permBadge.innerHTML = isBGH
-        ? `<span class="rank-badge rank-a"><i class="fa-solid fa-unlock"></i> Quyền Ban Giám hiệu: Được phép chỉnh sửa</span>`
-        : `<span class="rank-badge rank-c"><i class="fa-solid fa-lock"></i> Chế độ Chỉ xem (Chỉ BGH mới được sửa)</span>`;
-
-      document.getElementById("btnAddCriteria").style.display = isBGH ? "inline-flex" : "none";
-      document.getElementById("btnResetCriteria").style.display = isBGH ? "inline-flex" : "none";
-      document.getElementById("btnSaveCriteria").style.display = isBGH ? "inline-flex" : "none";
-
-      const tbody = document.getElementById("configTableBody");
-      tbody.innerHTML = "";
-      let totalW = 0;
-
-      cfg.items.forEach((item, idx) => {
-        totalW += Number(item.max) || 0;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><input type="text" class="form-control" style="padding:6px; font-weight:700; width:100%; font-size:0.78rem;" value="${item.code}" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaField('${roleKey}', ${idx}, 'code', this.value)"></td>
-          <td>
-            <select class="form-control" style="padding:6px; font-size:0.8rem; width:100%;" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaPillar('${roleKey}', ${idx}, this.value)">
-              <option value="1" ${item.pillar === 1 ? 'selected' : ''}>Phần I: Tiêu chí chung</option>
-              <option value="2" ${item.pillar === 2 ? 'selected' : ''}>Phần II: Nhiệm vụ VTVL</option>
-            </select>
-          </td>
-          <td>
-            <textarea rows="3" class="form-control" style="padding:6px; width:100%; resize:vertical; line-height:1.4;" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaField('${roleKey}', ${idx}, 'title', this.value)">${item.title}</textarea>
-          </td>
-          <td>
-            <textarea rows="3" class="form-control" style="padding:6px; font-size:0.8rem; width:100%; resize:vertical; line-height:1.4;" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaField('${roleKey}', ${idx}, 'note', this.value)">${item.note.replace(/<br>/g, '\n').replace(/<[^>]*>?/gm, '')}</textarea>
-          </td>
-          <td style="text-align:center; vertical-align:middle;"><input type="number" step="0.5" min="1" max="100" class="input-score" value="${item.max}" ${!isBGH ? 'disabled' : ''} oninput="updateCriteriaWeight('${roleKey}', ${idx}, this.value)"></td>
-          <td style="text-align:center; vertical-align:middle;">
-            ${isBGH ? `<button class="btn btn-danger-outline" style="padding:5px 8px;" onclick="deleteCriteria('${roleKey}', ${idx})"><i class="fa-solid fa-trash"></i></button>` : '-'}
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById("configTotalWeight").textContent = totalW.toFixed(1);
-    }
-
-    function updateCriteriaField(roleKey, idx, field, val) {
-      KPI_ROLES[roleKey].items[idx][field] = val;
-    }
-
-    function updateCriteriaPillar(roleKey, idx, val) {
-      const p = parseInt(val);
-      KPI_ROLES[roleKey].items[idx].pillar = p;
-      KPI_ROLES[roleKey].items[idx].pillarName = p === 1
-        ? "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)"
-        : `PHẦN II: NHIỆM VỤ CHUYÊN MÔN THEO VTVL (${KPI_ROLES[roleKey].vtvlCode} - 70 ĐIỂM)`;
-    }
-
-    function updateCriteriaWeight(roleKey, idx, val) {
-      KPI_ROLES[roleKey].items[idx].max = parseFloat(val) || 0;
-      let totalW = 0;
-      KPI_ROLES[roleKey].items.forEach(it => totalW += Number(it.max) || 0);
-      document.getElementById("configTotalWeight").textContent = totalW.toFixed(1);
-    }
-
-    function addNewCriteria() {
-      const roleKey = document.getElementById("configRoleSelect").value;
-      const count = KPI_ROLES[roleKey].items.length + 1;
-      KPI_ROLES[roleKey].items.push({
-        pillar: 2,
-        pillarName: `PHẦN II: NHIỆM VỤ CHUYÊN MÔN THEO VTVL (${KPI_ROLES[roleKey].vtvlCode} - 70 ĐIỂM)`,
-        code: `NV.BS.${count < 10 ? '0' + count : count}`,
-        title: "Nhiệm vụ bổ sung theo phân công của Hiệu trưởng",
-        max: 5,
-        note: "Mô tả công việc và sản phẩm đầu ra cần đạt."
-      });
-      renderConfigTable();
-    }
-
-    function deleteCriteria(roleKey, idx) {
-      KPI_ROLES[roleKey].items.splice(idx, 1);
-      renderConfigTable();
-    }
-
-    function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V4", JSON.stringify(KPI_ROLES));
-      renderApp();
-      showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
-    }
-
-    function resetCriteriaToDefault() {
-      showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
-        KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V4");
-        renderConfigTable();
-        renderApp();
-        showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
-      });
-    }
-
-    // ============================================================
-    // CHẤM ĐIỂM, KÊ KHAI SẢN PHẨM & TỰ ĐỘNG XẾP LOẠI 4 MỨC
-    // ============================================================
-    function handleNameChange(selectedName) {
-      document.getElementById("sigSelfName").textContent = selectedName || "...";
-      const _lu1 = localStorage.getItem("KPI_915_LOGGED_USER"); document.getElementById("headerCurrentUserDisplay").textContent = _lu1 || selectedName || "...";
-
-      // Tự động gắn đúng Tổ chuyên môn / Bộ phận theo danh sách chuẩn
-      const mappedDept = STAFF_DEPT_MAP[(selectedName || "").trim()];
-      const deptSel = document.getElementById("empDepartment");
-      if (mappedDept && deptSel && deptSel.value !== mappedDept) {
-        deptSel.value = mappedDept;
-        const leadInput = document.getElementById("leadApproverName");
-        if (leadInput && DEPT_LEADERS[mappedDept]) {
-          leadInput.value = DEPT_LEADERS[mappedDept];
-        }
-      }
-
-      if (selectedName === "Bùi Thị Thanh Hoàn" && currentRoleKey !== "bgh_ht") {
-        syncCategoryFromRoleKey("bgh_ht");
-        switchSpecificVTVL("bgh_ht");
-        return;
-      }
-      if (PHT_NAMES.includes(selectedName) && currentRoleKey !== "bgh_pht") {
-        syncCategoryFromRoleKey("bgh_pht");
-        switchSpecificVTVL("bgh_pht");
-        return;
-      }
-      if (selectedName === "Trịnh Ngọc Bích" && currentRoleKey !== "nv_thietbi") {
-        syncCategoryFromRoleKey("nv_thietbi");
-        switchSpecificVTVL("nv_thietbi");
-        return;
-      }
-      if (selectedName === "Nguyễn Thị Minh Phượng" && currentRoleKey !== "gv_thcs") {
-        syncCategoryFromRoleKey("gv_thcs");
-        switchSpecificVTVL("gv_thcs");
-        return;
-      }
-
-      updateAuthUI();
-      renderApp();
-      autoSave();
-    }
-
-    function handleDepartmentChange(deptName) {
-      const leadInput = document.getElementById("leadApproverName");
-      if (leadInput && DEPT_LEADERS[deptName]) {
-        leadInput.value = DEPT_LEADERS[deptName];
-      }
-      autoSave();
-    }
-
-    function handlePositionInputChange() {
-      updateAuthUI();
-      autoSave();
-    }
-
-    function initDefaultScores() {
-      currentScores = {};
-      activeBonuses.clear();
-      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
-      cfg.items.forEach(item => {
-        currentScores[item.code] = { qty: "", self: item.max, lead: '', bgh: '', note: "", files: [] };
-      });
-    }
-
-    function renderApp() {
-      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
-      document.getElementById("tableHeaderTitle").textContent = cfg.title;
-
-      const flowType = getEvaluationFlowType();
-      const showLeadCol = flowType === "full_3";
-      const showBghCol = flowType === "full_3" || flowType === "bgh_direct";
-      const totalCols = 5 + (showLeadCol ? 1 : 0) + (showBghCol ? 1 : 0);
-
-      // Ẩn/hiện tiêu đề cột bảng điểm
-      const thLead = document.getElementById("th-lead");
-      const thBgh = document.getElementById("th-bgh");
-      if (thLead) thLead.style.display = showLeadCol ? "" : "none";
-      if (thBgh) {
-        thBgh.style.display = showBghCol ? "" : "none";
-        thBgh.textContent = showLeadCol ? "3. BGH duyệt" : "2. BGH duyệt";
-      }
-
-      // Ẩn/hiện khung nhận xét & chữ ký tương ứng
-      const leadCommentPanel = document.getElementById("leadCommentPanel");
-      const bghCommentPanel = document.getElementById("bghCommentPanel");
-      const commentGrid = document.getElementById("commentBoxGrid");
-      if (leadCommentPanel) leadCommentPanel.style.display = showLeadCol ? "block" : "none";
-      if (bghCommentPanel) bghCommentPanel.style.display = showBghCol ? "block" : "none";
-      if (commentGrid) commentGrid.style.display = (showLeadCol || showBghCol) ? "grid" : "none";
-
-      const sigColLead = document.getElementById("sigColLead");
-      const sigColBgh = document.getElementById("sigColBgh");
-      const sigGrid = document.getElementById("signatureGrid");
-      if (sigColLead) sigColLead.style.display = showLeadCol ? "block" : "none";
-      if (sigColBgh) sigColBgh.style.display = showBghCol ? "block" : "none";
-      if (sigGrid) {
-        const sigCount = 1 + (showLeadCol ? 1 : 0) + (showBghCol ? 1 : 0);
-        sigGrid.style.gridTemplateColumns = `repeat(${sigCount}, 1fr)`;
-      }
-
-      // Ẩn/hiện các bước trên thanh quy trình
-      const step2 = document.getElementById("step-ind-2");
-      const step3 = document.getElementById("step-ind-3");
-      if (step2) step2.style.display = showLeadCol ? "flex" : "none";
-      if (step3) {
-        step3.style.display = showBghCol ? "flex" : "none";
-        const num3 = step3.querySelector(".tn-step-num");
-        if (num3) num3.textContent = showLeadCol ? "3" : "2";
-      }
-
-      const tbody = document.getElementById("kpiTableBody");
-      tbody.innerHTML = "";
-      let currentPillar = null;
-
-      // Quyền chỉnh sửa từng cột
-      const currentEmpName = document.getElementById("empName")?.value || "";
-      const loggedUser = localStorage.getItem("KPI_915_LOGGED_USER") || "";
-      const isEditingOwnSelf = (currentAuthRole === "vc" || currentAuthRole === "tt" || currentAuthRole === "tk") && (!loggedUser || loggedUser === currentEmpName);
-      const canEditSelf = isEditingOwnSelf || currentAuthRole === "bgh";
-      const canEditLead = showLeadCol && (currentAuthRole === "tt" || currentAuthRole === "bgh");
-      const assignedBghCampus = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUser.trim()] : null;
-      const isInBghScope = !assignedBghCampus || (getStaffCampus(currentEmpName) === assignedBghCampus && currentEmpName.trim() !== loggedUser.trim());
-      const canEditBgh = showBghCol && (currentAuthRole === "bgh") && isInBghScope;
-
-      cfg.items.forEach(item => {
-        if (item.pillar !== currentPillar) {
-          currentPillar = item.pillar;
-          const headerTr = document.createElement("tr");
-          headerTr.innerHTML = `
-            <td colspan="${totalCols}" style="background: #f8fafc; font-weight: 800; color: var(--green-dark); padding: 9px 12px; text-transform: uppercase; border-left: 4px solid var(--orange-main);">
-              <i class="fa-solid fa-bookmark" style="color: var(--orange-main); margin-right: 6px;"></i> ${item.pillarName}
-            </td>
-          `;
-          tbody.appendChild(headerTr);
-        }
-
-        if (!currentScores[item.code]) {
-          currentScores[item.code] = { qty: "", self: item.max, lead: '', bgh: '', note: "", files: [] };
-        }
-        const scoreObj = currentScores[item.code];
-        const tr = document.createElement("tr");
-
-        let filesHtml = "";
-        if (scoreObj.files && scoreObj.files.length > 0) {
-          filesHtml = scoreObj.files.map((f, fIdx) => {
-            if (f.uploading) {
-              return `
-                <span class="file-tag" style="background:#fef3c7; border-color:#fcd34d; color:#92400e;">
-                  <i class="fa-solid fa-spinner fa-spin"></i>
-                  <span class="file-tag-name" title="Đang tải lên Google Drive...">${f.name} (đang tải...)</span>
-                </span>
-              `;
-            }
-            const hasCloudLink = !!(f.driveUrl || (f.url && !f.url.startsWith("blob:")));
-            const tagStyle = hasCloudLink
-              ? "background:#dcfce7; border-color:#86efac; color:#166534;"
-              : "background:#fee2e2; border-color:#fca5a5; color:#991b1b;";
-            const iconCls = hasCloudLink ? "fa-brands fa-google-drive" : "fa-solid fa-triangle-exclamation";
-            const statusTitle = hasCloudLink
-              ? `${f.name} (Đã lưu trên Google Drive - Bấm để mở xem)`
-              : `${f.name} (Chưa lên Drive - Vui lòng đính kèm lại sau khi cập nhật Apps Script)`;
-            return `
-              <span class="file-tag" style="${tagStyle}">
-                <i class="${iconCls}"></i>
-                <span class="file-tag-name" title="${statusTitle}" onclick="previewFile('${item.code}', ${fIdx})">${f.name}</span>
-                ${canEditSelf ? `<span class="file-tag-remove" onclick="removeFile('${item.code}',${fIdx})">✕</span>` : ''}
-              </span>
-            `;
-          }).join("");
-        }
-
-        const qtyVal = scoreObj.qty || "";
-        const selfVal = (scoreObj.self !== undefined && scoreObj.self !== '') ? scoreObj.self : item.max;
-        const leadVal = (scoreObj.lead !== undefined) ? scoreObj.lead : '';
-        const bghVal = (scoreObj.bgh !== undefined) ? scoreObj.bgh : '';
-
-        const leadTdHtml = showLeadCol ? `
-          <td style="text-align: center; vertical-align: middle;">
-            <input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${canEditLead ? 'highlight-lead' : 'locked-score'}"
-              value="${leadVal}" placeholder="-" ${!canEditLead ? 'readonly' : ''}
-              oninput="handleScoreChange('${item.code}', 'lead', this.value, ${item.max})" />
-          </td>
-        ` : '';
-
-        const bghTdHtml = showBghCol ? `
-          <td style="text-align: center; vertical-align: middle;">
-            <input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${canEditBgh ? 'highlight-bgh' : 'locked-score'}"
-              value="${bghVal}" placeholder="-" ${!canEditBgh ? 'readonly' : ''}
-              oninput="handleScoreChange('${item.code}', 'bgh', this.value, ${item.max})" />
-          </td>
-        ` : '';
-
-        tr.innerHTML = `
-          <td style="text-align: center; vertical-align: middle;"><span class="badge-code">${item.code}</span></td>
-          <td>
-            <strong style="color: #0f172a; font-size: 0.9rem;">${item.title}</strong>
-            <div class="rule-note">${item.note}</div>
-          </td>
-          <td style="text-align: center; vertical-align: middle; font-weight: 800; color: #475569;">${item.max}</td>
-          <td style="text-align: center; vertical-align: middle;">
-            <input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${!canEditSelf ? 'locked-score' : ''}"
-              value="${selfVal}" ${!canEditSelf ? 'readonly' : ''}
-              oninput="handleScoreChange('${item.code}', 'self', this.value, ${item.max})" />
-          </td>
-          ${leadTdHtml}
-          ${bghTdHtml}
-          <td style="vertical-align: middle;">
-            <div class="evidence-cell">
-              <input type="text" class="input-text-sm" placeholder="Link / Tên sản phẩm minh chứng..." value="${(scoreObj.note || '').replace(/"/g, '&quot;')}" ${!canEditSelf ? 'readonly style="background:#f8fafc;"' : ''} oninput="handleNoteChange('${item.code}', this.value)" />
-              <div class="file-attach-wrapper">
-                ${canEditSelf ? `
-                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    <label class="btn-attach-file" title="Có thể chọn nhiều tệp cùng lúc hoặc bấm thêm nhiều lần">
-                      <i class="fa-solid fa-paperclip"></i> Đính kèm nhiều tệp
-                      <input type="file" multiple onchange="handleFileAttachment('${item.code}', this.files); this.value='';" />
-                    </label>
-                    ${(scoreObj.files && scoreObj.files.length > 0) ? `<span style="font-size:0.72rem; color:#047857; font-weight:700;">(${scoreObj.files.length} tệp)</span>` : ''}
-                  </div>
-                ` : ''}
-                <div class="file-badge-list">${filesHtml}</div>
-              </div>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      const bonusContainer = document.getElementById("bonusListContainer");
-      bonusContainer.innerHTML = "";
-      BONUS_KPI_LIST.forEach(b => {
-        const isChecked = activeBonuses.has(b.id);
-        const itemDiv = document.createElement("div");
-        itemDiv.className = "bonus-item";
-        itemDiv.innerHTML = `
-          <input type="checkbox" id="chk-${b.id}" ${isChecked ? 'checked' : ''} onchange="toggleBonus('${b.id}')">
-          <label for="chk-${b.id}" style="cursor: pointer; flex: 1;">
-            <div class="bonus-item-desc">${b.text}</div>
-          </label>
-          <div class="bonus-pts">+${b.pts}đ</div>
-        `;
-        bonusContainer.appendChild(itemDiv);
-      });
-
-      calculateTotals();
-    }
-
-    function handleQtyChange(code, val) {
-      if (!currentScores[code]) currentScores[code] = { qty: "", self: 0, lead: '', bgh: '', note: "", files: [] };
-      currentScores[code].qty = val;
-      autoSave();
-    }
-
-    function handleScoreChange(code, roleKey, val, maxVal) {
-      let num = val === '' ? '' : parseFloat(val);
-      if (num !== '' && isNaN(num)) num = 0;
-      if (num !== '' && num > maxVal) num = maxVal;
-      if (num !== '' && num < 0) num = 0;
-      if (!currentScores[code]) currentScores[code] = { qty: "", self: maxVal, lead: '', bgh: '', note: "", files: [] };
-      currentScores[code][roleKey] = num;
-      calculateTotals();
-      autoSave();
-    }
-
-    function handleNoteChange(code, val) {
-      if (!currentScores[code]) currentScores[code] = { qty: "", self: 0, lead: '', bgh: '', note: "", files: [] };
-      currentScores[code].note = val;
-      autoSave();
-    }
-
-    function toggleBonus(bonusId) {
-      if (activeBonuses.has(bonusId)) activeBonuses.delete(bonusId);
-      else activeBonuses.add(bonusId);
-      calculateTotals();
-      autoSave();
-    }
-
-    function compressImageIfNeeded(file) {
-      return new Promise((resolve) => {
-        if (!file.type || !file.type.startsWith("image/") || file.size <= 600 * 1024) {
-          const reader = new FileReader();
-          reader.onload = (ev) => resolve({ base64Data: ev.target.result, mimeType: file.type || "application/octet-stream" });
-          reader.onerror = () => resolve(null);
-          reader.readAsDataURL(file);
-          return;
-        }
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          const maxDim = 1400;
-          let w = img.width, h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-            else { w = Math.round(w * maxDim / h); h = maxDim; }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          resolve({ base64Data: compressedDataUrl, mimeType: "image/jpeg" });
-        };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          const reader = new FileReader();
-          reader.onload = (ev) => resolve({ base64Data: ev.target.result, mimeType: file.type });
-          reader.readAsDataURL(file);
-        };
-        img.src = url;
-      });
-    }
-
-    async function handleFileAttachment(code, fileList) {
-      if (!fileList || fileList.length === 0) return;
-      if (!currentScores[code]) currentScores[code] = { qty: "", self: '', lead: '', bgh: '', note: "", files: [] };
-      if (!currentScores[code].files) currentScores[code].files = [];
-      const filesArr = Array.from(fileList);
-
-      const empName = document.getElementById("empName")?.value || "Can_Bo_GV";
-      const evalPeriod = document.getElementById("evalPeriod")?.value || "Ky_Danh_Gia";
-
-      for (const file of filesArr) {
-        if (file.size > 15 * 1024 * 1024) {
-          showCustomModal(`⚠️ Tệp <strong>${file.name}</strong> vượt quá 15MB. Vui lòng nén nhỏ lại hoặc tải lên Google Drive cá nhân rồi dán link vào ô bên trên.`);
-          continue;
-        }
-
-        const blobUrl = URL.createObjectURL(file);
-        const fileEntry = {
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          localUrl: blobUrl,
-          driveUrl: "",
-          uploading: true
-        };
-        currentScores[code].files.push(fileEntry);
-        renderApp();
-
-        try {
-          const encoded = await compressImageIfNeeded(file);
-          if (encoded && encoded.base64Data && KPI_GAS_URL) {
-            const resp = await fetch(KPI_GAS_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                action: "upload_file",
-                empName: empName,
-                evalPeriod: evalPeriod,
-                criteriaCode: code,
-                fileName: file.name,
-                mimeType: encoded.mimeType,
-                base64Data: encoded.base64Data
-              })
-            });
-            const resJson = await resp.json();
-            if (resJson && resJson.status === "ok" && resJson.driveUrl) {
-              fileEntry.driveUrl = resJson.driveUrl;
-              fileEntry.fileId = resJson.fileId;
-              fileEntry.uploading = false;
-            } else {
-              fileEntry.uploading = false;
-              fileEntry.uploadError = (resJson && resJson.message) ? resJson.message : "Chưa cập nhật Apps Script mới";
-            }
-          } else {
-            fileEntry.uploading = false;
-          }
-        } catch (err) {
-          fileEntry.uploading = false;
-          fileEntry.uploadError = err.message;
-        }
-
-        renderApp();
-        autoSave();
-      }
-    }
-
-    function removeFile(code, fIdx) {
-      currentScores[code].files.splice(fIdx, 1);
-      renderApp();
-      autoSave();
-    }
-
-    function previewFile(code, fIdx) {
-      const f = currentScores[code].files[fIdx];
-      if (!f) return;
-      if (f.driveUrl) {
-        window.open(f.driveUrl, "_blank");
-      } else if (f.localUrl) {
-        window.open(f.localUrl, "_blank");
-      } else if (f.url && !f.url.startsWith("blob:")) {
-        window.open(f.url, "_blank");
-      } else {
-        showCustomModal(`⚠️ Tệp <strong>${f.name}</strong> chưa được lưu lên Google Drive (do lúc đính kèm chưa cập nhật mã Apps Script hỗ trợ Drive hoặc mạng bị ngắt).<br><br>Vui lòng xóa tệp này đi (bấm dấu ✕) và đính kèm lại để hệ thống lưu link Google Drive vĩnh viễn cho Tổ trưởng & BGH cùng xem!`);
-      }
-    }
-
-    function calculateTotals() {
-      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
-      let p1 = 0, p2 = 0, maxP1 = 0, maxP2 = 0;
-      let hasUnder70 = false;
-
-      const flowType = getEvaluationFlowType();
-      let evalColKey = "self";
-      if (flowType === "ht_only") {
-        evalColKey = "self";
-      } else if (flowType === "bgh_direct") {
-        evalColKey = currentAuthRole === "bgh" ? "bgh" : "self";
-      } else {
-        evalColKey = currentAuthRole === "tt" ? "lead" : (currentAuthRole === "bgh" ? "bgh" : "self");
-      }
-
-      cfg.items.forEach(item => {
-        if (item.pillar === 1) maxP1 += item.max;
-        else maxP2 += item.max;
-
-        let sc = 0;
-        const val = currentScores[item.code]?.[evalColKey];
-        if (val !== undefined && val !== '') {
-          sc = parseFloat(val);
-        } else {
-          sc = currentScores[item.code]?.self !== '' ? parseFloat(currentScores[item.code].self || 0) : item.max;
-        }
-
-        if (sc < item.max * 0.7) hasUnder70 = true;
-        if (item.pillar === 1) p1 += sc;
-        else p2 += sc;
-      });
-
-      let bonusScore = 0;
-      BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonusScore += b.pts; });
-      if (bonusScore > 10) bonusScore = 10;
-
-      const finalTotal = Math.min(110, p1 + p2 + bonusScore);
-
-      document.getElementById("val-col1").textContent = p1.toFixed(1);
-      document.getElementById("max-col1").textContent = maxP1;
-      document.getElementById("val-col2").textContent = p2.toFixed(1);
-      document.getElementById("max-col2").textContent = maxP2;
-      document.getElementById("max-total-base").textContent = maxP1 + maxP2;
-      document.getElementById("val-bonus").textContent = bonusScore.toFixed(1);
-      document.getElementById("bonusScoreText").textContent = bonusScore.toFixed(1);
-      document.getElementById("val-total").textContent = finalTotal.toFixed(1);
-
-      const badge = document.getElementById("badge-rank");
-      let rank = "", badgeClass = "";
-
-      if (finalTotal >= 90) {
-        if (hasUnder70) {
-          rank = "Mức 2 (Hạ bậc do tiêu chí < 70%)";
-          badgeClass = "rank-b";
-        } else {
-          rank = "Mức 1 (Xuất sắc)";
-          badgeClass = "rank-a";
-        }
-      } else if (finalTotal >= 70) {
-        rank = "Mức 2 (Tốt)";
-        badgeClass = "rank-b";
-      } else if (finalTotal >= 50) {
-        rank = "Mức 3 (Đạt yêu cầu)";
-        badgeClass = "rank-c";
-      } else {
-        rank = "Mức 4 (Cần cố gắng)";
-        badgeClass = "rank-d";
-      }
-
-
-
-    function calculateAllRoleScores() {
-      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
-      let selfSum = 0, leadSum = 0, bghSum = 0;
-      let hasLeadInput = false, hasBghInput = false;
-      let selfUnder70 = false, leadUnder70 = false, bghUnder70 = false;
-
-      cfg.items.forEach(item => {
-        const scObj = currentScores[item.code] || {};
-        const sVal = (scObj.self !== undefined && scObj.self !== '') ? parseFloat(scObj.self) : item.max;
-        selfSum += sVal;
-        if (sVal < item.max * 0.7) selfUnder70 = true;
-
-        if (scObj.lead !== undefined && scObj.lead !== '') {
-          hasLeadInput = true;
-          const lVal = parseFloat(scObj.lead);
-          leadSum += lVal;
-          if (lVal < item.max * 0.7) leadUnder70 = true;
-        } else {
-          leadSum += sVal;
-          if (sVal < item.max * 0.7) leadUnder70 = true;
-        }
-
-        if (scObj.bgh !== undefined && scObj.bgh !== '') {
-          hasBghInput = true;
-          const bVal = parseFloat(scObj.bgh);
-          bghSum += bVal;
-          if (bVal < item.max * 0.7) bghUnder70 = true;
-        } else {
-          const fallbackVal = (scObj.lead !== undefined && scObj.lead !== '') ? parseFloat(scObj.lead) : sVal;
-          bghSum += fallbackVal;
-          if (fallbackVal < item.max * 0.7) bghUnder70 = true;
-        }
-      });
-
-      let bonusScore = 0;
-      BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonusScore += b.pts; });
-      if (bonusScore > 10) bonusScore = 10;
-
-      const getRank = (total, under70) => {
-        if (total >= 90) return under70 ? "Mức 2 (Tốt)" : "Mức 1 (Xuất sắc)";
-        if (total >= 70) return "Mức 2 (Tốt)";
-        if (total >= 50) return "Mức 3 (Đạt yêu cầu)";
-        return "Mức 4 (Cần cố gắng)";
-      };
-
-      const flowType = getEvaluationFlowType();
-      const selfTotal = Math.min(110, selfSum + bonusScore);
-      const leadTotal = (flowType === "full_3" && hasLeadInput) ? Math.min(110, leadSum + bonusScore) : null;
-      const bghTotal = (flowType !== "ht_only" && hasBghInput) ? Math.min(110, bghSum + bonusScore) : null;
-
-      const selfRank = getRank(selfTotal, selfUnder70);
-      const leadRank = leadTotal !== null ? getRank(leadTotal, leadUnder70) : selfRank;
-      const bghRank = bghTotal !== null ? getRank(bghTotal, bghUnder70) : (leadTotal !== null ? leadRank : selfRank);
-
-      let activeTotal = selfTotal;
-      let activeRank = selfRank;
-      if (flowType === "ht_only") {
-        activeTotal = selfTotal;
-        activeRank = selfRank;
-      } else if (flowType === "bgh_direct") {
-        if (currentAuthRole === "bgh") {
-          activeTotal = bghTotal !== null ? bghTotal : selfTotal;
-          activeRank = bghRank;
-        }
-      } else {
-        if (currentAuthRole === "tt" && leadTotal !== null) {
-          activeTotal = leadTotal;
-          activeRank = leadRank;
-        } else if (currentAuthRole === "bgh") {
-          activeTotal = bghTotal !== null ? bghTotal : (leadTotal !== null ? leadTotal : selfTotal);
-          activeRank = bghRank;
-        }
-      }
-
-      return { selfTotal, leadTotal, bghTotal, selfRank, leadRank, bghRank, activeTotal, activeRank };
-    }
-
-    function saveCurrentRecordToUnit(silent = false) {
-      const scores3 = calculateAllRoleScores();
-      const record = {
-        empName: document.getElementById("empName").value,
-        empPosition: document.getElementById("empPosition").value,
-        empDepartment: document.getElementById("empDepartment").value,
-        evalPeriod: document.getElementById("evalPeriod").value,
-        selfScore: scores3.selfTotal,
-        leadScore: scores3.leadTotal,
-        bghScore: scores3.bghTotal,
-        selfRank: scores3.selfRank,
-        leadRank: scores3.leadRank,
-        bghRank: scores3.bghRank,
-        totalScore: scores3.activeTotal,
-        rank: scores3.activeRank
-      };
-
-      let list = Array.isArray(cloudUnitRecords) ? cloudUnitRecords : [];
-      const existingIdx = list.findIndex(r => r.empName === record.empName && r.evalPeriod === record.evalPeriod);
-      if (existingIdx >= 0) list[existingIdx] = record;
-      else list.push(record);
-
-      /* Đã tắt lưu cache KPI_915_VTVL_UNIT_RECORDS vào localStorage để tránh lỗi tràn bộ nhớ 5MB */
-      if (!silent) {
-        showCustomModal(`✅ Đã lưu hồ sơ đánh giá theo VTVL của đ/c <strong>${record.empName}</strong> (${record.totalScore.toFixed(1)} điểm - ${record.rank}) vào danh sách tổng hợp đơn vị!`);
-      }
-    }
-
-    // ============================================================
-    // BÁO CÁO & KẾT XUẤT THỐNG KÊ
-    // ============================================================
-    function getCombinedUnitRecords() {
-      return Array.isArray(cloudUnitRecords) ? cloudUnitRecords : [];
-    }
-
-    function renderReportModule() {
-      const records = getCombinedUnitRecords();
-      const total = records.length || 1;
-      let xs = 0, tot = 0, ht = 0, kht = 0;
-
-      const tbody = document.getElementById("reportTableBody");
-      tbody.innerHTML = "";
-
-      records.forEach((r, idx) => {
-        let badgeCls = "rank-a";
-        if (r.rank.includes("Mức 1") || r.rank.includes("Xuất sắc")) xs++;
-        else if (r.rank.includes("Mức 2") || r.rank.includes("Tốt")) { tot++; badgeCls = "rank-b"; }
-        else if (r.rank.includes("Mức 4") || r.rank.includes("Cần cố gắng")) { kht++; badgeCls = "rank-d"; }
-        else { ht++; badgeCls = "rank-c"; }
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
-          <td><strong>${r.empName}</strong></td>
-          <td>${r.empPosition}</td>
-          <td>${r.empDepartment}</td>
-          <td style="text-align: center;">${r.evalPeriod}</td>
-          <td style="text-align: center; font-weight: 800; color: var(--green-dark);">${Number(r.totalScore).toFixed(1)}</td>
-          <td style="text-align: center;"><span class="rank-badge ${badgeCls}">${r.rank}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      document.getElementById("stat-xs").innerHTML = `${xs} <span>(${((xs / total) * 100).toFixed(1)}%)</span>`;
-      document.getElementById("stat-tot").innerHTML = `${tot} <span>(${((tot / total) * 100).toFixed(1)}%)</span>`;
-      document.getElementById("stat-ht").innerHTML = `${ht} <span>(${((ht / total) * 100).toFixed(1)}%)</span>`;
-      document.getElementById("stat-kht").innerHTML = `${kht} <span>(${((kht / total) * 100).toFixed(1)}%)</span>`;
-    }
-
-    function exportReportToCSV() {
-      const records = getCombinedUnitRecords();
-      let csv = "\uFEFFSTT,Họ và tên,Vị trí việc làm,Tổ chuyên môn,Kỳ đánh giá,Tổng điểm,Xếp loại KPI\n";
-      records.forEach((r, idx) => {
-        csv += `${idx + 1},"${r.empName}","${r.empPosition}","${r.empDepartment}","${r.evalPeriod}",${Number(r.totalScore).toFixed(1)},"${r.rank}"\n`;
-      });
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Bao_cao_KPI_VTVL_915_Gia_Sang_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function openMinutesModal() {
-      const currentDept = document.getElementById("empDepartment")?.value || "";
-      const allRecords = getCombinedUnitRecords();
-      const isTT = currentAuthRole === "tt";
-      const isBGH = currentAuthRole === "bgh";
-
-      let records = isBGH
-        ? [...allRecords]
-        : (currentDept ? allRecords.filter(r => r.empDepartment === currentDept) : [...allRecords]);
-
-      records.sort((a, b) => compareVietnameseFullName(a.empName, b.empName));
-
-      const dateStr = updatePrintDate();
-      let xs = 0, tot = 0, ht = 0, kht = 0;
-
-      const rowsHtml = records.map((r, i) => {
-        const selfPt = r.selfScore !== undefined && r.selfScore !== null ? Number(r.selfScore).toFixed(1) : Number(r.totalScore).toFixed(1);
-        const leadPt = r.leadScore !== undefined && r.leadScore !== null ? Number(r.leadScore).toFixed(1) : Number(r.totalScore).toFixed(1);
-        const bghPt  = r.bghScore  !== undefined && r.bghScore  !== null ? Number(r.bghScore).toFixed(1)  : Number(r.totalScore).toFixed(1);
-
-        let officialPt = selfPt;
-        let rankText = r.selfRank || "";
-        if (isTT) { officialPt = leadPt; rankText = r.leadRank || ""; }
-        else if (isBGH) { officialPt = bghPt; rankText = r.bghRank || ""; }
-
-        const ptNum = parseFloat(officialPt);
-        if (!rankText) {
-          if (ptNum >= 90) rankText = "Mức 1 (Xuất sắc)";
-          else if (ptNum >= 70) rankText = "Mức 2 (Tốt)";
-          else if (ptNum >= 50) rankText = "Mức 3 (Đạt yêu cầu)";
-          else rankText = "Mức 4 (Cần cố gắng)";
-        }
-
-        if (rankText.includes("Mức 1")) xs++;
-        else if (rankText.includes("Mức 2")) tot++;
-        else if (rankText.includes("Mức 3")) ht++;
-        else kht++;
-
-        let scoreColsHtml = `<td style="text-align:center; font-weight:bold;">${selfPt}</td>`;
-        if (isTT) {
-          scoreColsHtml = `<td style="text-align:center;">${selfPt}</td><td style="text-align:center; font-weight:bold;">${leadPt}</td>`;
-        } else if (isBGH) {
-          scoreColsHtml = `<td style="text-align:center;">${selfPt}</td><td style="text-align:center;">${leadPt}</td><td style="text-align:center; font-weight:bold;">${bghPt}</td>`;
-        }
-
-        return `
-          <tr>
-            <td style="text-align:center;">${i + 1}</td>
-            <td>${r.empName}</td>
-            <td>${r.empPosition}</td>
-            <td>${r.empDepartment}</td>
-            ${scoreColsHtml}
-            <td>${rankText}</td>
-          </tr>
-        `;
-      }).join("");
-
-      let headerScoreCols = `<th>Cá nhân tự chấm</th>`;
-      if (isTT) headerScoreCols = `<th>Cá nhân tự chấm</th><th>Tổ trưởng CM chấm</th>`;
-      if (isBGH) headerScoreCols = `<th>Cá nhân tự chấm</th><th>Tổ trưởng CM chấm</th><th>BGH chấm</th>`;
-
-      const minutesHtml = `
-        <div class="minutes-paper">
-          <table style="width:100%; border:none; margin-bottom:10px;">
-            <tr style="border:none;">
-              <td style="border:none; text-align:center; width:45%;">
-                <strong>UBND PHƯỜNG GIA SÀNG</strong><br>
-                <strong>TRƯỜNG TH & THCS 915 GIA SÀNG</strong>
-              </td>
-              <td style="border:none; text-align:center; width:55%;">
-                <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br>
-                <strong>Độc lập - Tự do - Hạnh phúc</strong><br>
-                <span style="font-style:italic; font-size:0.85em;">${dateStr}</span>
-              </td>
-            </tr>
-          </table>
-          <h3 style="text-align:center; text-transform:uppercase; margin:12px 0;">BIÊN BẢN HỌP BÌNH XÉT THI 
+    const EXCEL_VTVL_ROLES = {"gv_tieuhoc": {"vtvlCode": "CSGD.CMNV.01.GS", "vtvlName": "Giáo viên Tiểu học", "title": "BẢNG TIÊU CHÍ ĐÁNH GIÁ KPI - GIÁO VIÊN TIỂU HỌC (CSGD.CMNV.01.GS)", "items": [{"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.01", "title": "Xây dựng kế hoạch giáo dục và Tổ chức giảng dạy cấp Tiểu học", "max": 32.5, "note": "• <b>[01.001]</b> Xây dựng KHGD cá nhân, kế hoạch bài dạy (giáo án) theo đúng quy định.<br>• <b>[01.002]</b> Dạy học theo định mức được phân công (GVCN: 20 tiết/tuần; GVBM: 24 tiết/tuần).<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Thiếu hoặc nộp chậm KHGD cá nhân, giáo án theo quy định (sau 21h00 ngày thứ Bảy hằng tuần): Trừ 2.0 – 3.0 điểm/lần.<br>• Giáo án sơ sài, sao chép máy móc, không điều chỉnh phù hợp đối tượng HS: Trừ 1.5 – 2.5 điểm/lần.<br>• Dạy thiếu định mức tiết/tuần được phân công (không có lý do chính đáng/không dạy bù): Trừ 1.5 điểm/tiết thiếu.<br>• Thực hiện sai phân phối chương trình: Trừ 3.0 – 5.0 điểm/lần.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> KHGD cá nhân, Giáo án; Hoàn thành 100% định mức tiết dạy theo TKB (GVCN: 20 tiết/tuần, GVBM: 24 tiết/tuần).</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.02", "title": "Đổi mới phương pháp dạy học và Ứng dụng CNTT", "max": 3.0, "note": "• <b>[02.001]</b> Áp dụng phương pháp kỹ thuật dạy học tích cực, dạy học tích hợp, phân hóa.<br>• <b>[02.002]</b> Ứng dụng CNTT, phần mềm OLM, học liệu số và AI trong thiết kế bài giảng, giao bài và quản lý học tập trực tuyến.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Không ứng dụng CNTT, học liệu số trong thiết kế bài giảng theo kế hoạch: Trừ 1.0 điểm.<br>• Không giao bài, không quản lý học tập hoặc bỏ trống dữ liệu trên phần mềm OLM: Trừ 1.0 điểm/tháng.<br>• Không có chuyên đề/tiết dạy thể hiện đổi mới phương pháp dạy học tích cực: Trừ 1.0 điểm.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Báo cáo chuyên đề, kế hoạch bài dạy tích hợp; Bài giảng điện tử, kho bài tập OLM/AI, học liệu số.</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.03", "title": "Thực hiện công tác kiểm tra, đánh giá học sinh tiểu học", "max": 9.5, "note": "• <b>[03.001]</b> Đánh giá thường xuyên học sinh trong quá trình dạy học qua phần mềm ClassDojo.<br>• <b>[03.002]</b> Soạn ma trận, bản đặc tả, đề kiểm tra định kỳ; coi, chấm, trả bài.<br>• <b>[03.003]</b> Phân tích kết quả định kỳ; lập kế hoạch phụ đạo HS chưa đạt, bồi dưỡng HS năng khiếu.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Không cập nhật đánh giá thường xuyên HS trên phần mềm ClassDojo theo tuần/tháng: Trừ 1.0 – 2.0 điểm/tháng.<br>• Ra đề kiểm tra định kỳ sai ma trận, thiếu bản đặc tả hoặc sai sót kiến thức: Trừ 2.0 điểm/lần.<br>• Chấm, trả bài chậm quy định; vào điểm sai sót phải sửa chữa nhiều lần: Trừ 1.5 điểm/lần.<br>• Thiếu báo cáo phân tích chất lượng hoặc không có kế hoạch phụ đạo HS chưa đạt: Trừ 2.0 điểm.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Phần mềm quản lý lớp học ClassDojo; Bộ đề kiểm tra, ma trận, đặc tả, bảng điểm; Báo cáo phân tích chất lượng và kế hoạch phụ đạo/bồi dưỡng.</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.04", "title": "Tổ chức hoạt động trải nghiệm và Giáo dục kỹ năng sống", "max": 2.0, "note": "• <b>[04.001]</b> Tổ chức HĐTN, Ngày hội HS tiểu học, múa hát tập thể, thể dục giữa giờ.<br>• <b>[04.002]</b> Tuyên truyền, giáo dục ATGT, phòng chống bạo lực học đường, tai nạn thương tích và đuối nước.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Không tổ chức hoặc không phối hợp tổ chức HĐTN, múa hát, thể dục giữa giờ theo lịch: Trừ 1.0 điểm/lần.<br>• Thiếu hồ sơ tuyên truyền ATGT, phòng chống đuối nước, bạo lực học đường, bản cam kết: Trừ 0.5 – 1.0 điểm/hồ sơ.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Kế hoạch và chương trình HĐTN, Ngày hội học sinh; Kế hoạch giáo dục ATGT/KNS, bản cam kết ATGT.</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.05", "title": "Bồi dưỡng học sinh năng khiếu", "max": 2.0, "note": "• <b>[05.001]</b> Phát hiện, lập danh sách và tổ chức bồi dưỡng HS năng khiếu phù hợp với sở trường của từng học sinh.<br>• <b>[05.002]</b> Theo dõi, ghi nhận sự tiến bộ và động viên HS năng khiếu phát huy năng lực trong các hoạt động giáo dục của lớp/nhà trường.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Không lập danh sách, không xây dựng kế hoạch bồi dưỡng HS năng khiếu của lớp/bộ môn: Trừ 1.0 điểm/kỳ.<br>• Thiếu theo dõi, đánh giá hoặc không tổ chức bồi dưỡng HS năng khiếu theo kế hoạch đã đề ra: Trừ 1.0 điểm/kỳ.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Kế hoạch và danh sách bồi dưỡng HS năng khiếu; Sổ/bảng theo dõi quá trình bồi dưỡng và kết quả rèn luyện năng khiếu của HS.</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.06", "title": "Công tác giáo dục hòa nhập và Hỗ trợ học sinh có nhu cầu đặc biệt", "max": 2.0, "note": "• <b>[06.001]</b> Xây dựng và thực hiện KHGD cá nhân đối với HS khuyết tật học hòa nhập; phối hợp gia đình rèn kỹ năng tự phục vụ.<br>• <b>[06.002]</b> Quy ước công bằng cho lớp/bộ môn không có HS khuyết tật: Giáo viên chuyển sang thực hiện nhiệm vụ hỗ trợ tâm lý học đường, kèm cặp riêng HS học chậm/HS hoàn cảnh khó khăn tại các lớp giảng dạy để được tính trọn vẹn 2.0 điểm.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Đối với lớp có HS khuyết tật: Thiếu KHGD cá nhân hoặc không ghi chép nhật ký theo dõi: Trừ 1.0 – 2.0 điểm.<br>• Đối với lớp không có HS khuyết tật: Không có phiếu theo dõi hỗ trợ HS học chậm/khó khăn: Trừ 1.0 – 2.0 điểm.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Trường hợp có HS khuyết tật: KHGD cá nhân và Nhật ký theo dõi hỗ trợ HS khuyết tật. Trường hợp không có HS khuyết tật: Phiếu theo dõi hỗ trợ HS học chậm / khó khăn (đạt đủ 2.0đ).</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.07", "title": "Sinh hoạt tổ chuyên môn và Nghiên cứu bài học", "max": 2.0, "note": "• <b>[07.001]</b> Tham gia sinh hoạt tổ CM định kỳ và đột xuất.<br>• <b>[07.002]</b> Nghiên cứu bài học, chia sẻ kinh nghiệm và xây dựng KHGD tổ CM.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid #9a3412;'><b>Quy định trừ điểm:</b><br>• Vắng mặt sinh hoạt tổ chuyên môn định kỳ/đột xuất không có lý do chính đáng: Trừ 1 điểm/lần.<br>• Không tham gia xây dựng, chia sẻ KHGD tổ chuyên môn: Trừ 1 điểm/lần.</div><div style='margin-top:4px; color:#047857; font-size:0.76rem;'><b>Sản phẩm minh chứng:</b> Biên bản sinh hoạt tổ chuyên môn; Nghiên cứu bài học.</div>"}, {"pillar": 2, "pillarName": "PHẦN II.A: KHỐI NHIỆM VỤ CHUYÊN MÔN DÙNG CHUNG (TỔNG PHẦN II: 70.0 ĐIỂM – 100% GVCN VÀ GVBM ĐỀU CHẤM)", "code": "NV.TH&THCS915.GVTH.08", "title": "Tự học, bồi dưỡng chuyên môn và Chuyển đổi số", "max": 2.5, "note": "• <b>[08.001]</b> Xây dựng, thực hiện kế hoạch BDTX cá nhân; tham gia tập huấn chuyên môn, chính trị.<br>• <b>[08.002]</b> Tự học nâng cao năng lực ứng dụng CNTT, AI, chuyển đổi số và quản lý hồ sơ chuyên môn điện tử.<div style='margin-top:5px; color:#9a3412; background:#fff7ed; padding:5px 8px; border-radius:5px; border-left:3px solid
