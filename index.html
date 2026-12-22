@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.22.v25";
+      var APP_VERSION = "2026.12.22.v28";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "25") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "28") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "25") {
-            url.searchParams.set("v", "25");
+          if (url.searchParams.get("v") !== "28") {
+            url.searchParams.set("v", "28");
             window.location.replace(url.toString());
           }
         }
@@ -1944,7 +1944,7 @@
     }
 
     function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V13");
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V15");
       if (saved) {
         try {
           KPI_ROLES = JSON.parse(saved);
@@ -2225,7 +2225,7 @@
     }
 
     function logoutPortal() {
-      showCustomConfirm("Chị có chắc chắn muốn đăng xuất và quay lại Màn hình Đăng nhập?", () => {
+      showCustomConfirm("Đồng chí có chắc chắn muốn đăng xuất và quay lại Màn hình Đăng nhập?", () => {
         localStorage.removeItem("KPI_915_AUTH");
         document.getElementById("portalLoginOverlay").classList.remove("hidden");
         document.getElementById("portalPasswordInput").value = "";
@@ -2353,7 +2353,7 @@
     }
 
     function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V13", JSON.stringify(KPI_ROLES));
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V15", JSON.stringify(KPI_ROLES));
       renderApp();
       showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
     }
@@ -2361,7 +2361,7 @@
     function resetCriteriaToDefault() {
       showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
         KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V13");
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V15");
         renderConfigTable();
         renderApp();
         showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
@@ -2968,53 +2968,56 @@
       const total = filtered.length || 1;
       let xs = 0, tot = 0, ht = 0, kht = 0;
 
-      const tbody = document.getElementById("reportTableBody");
-      tbody.innerHTML = "";
-
       const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
       const canUnlock = (role === "bgh" || role === "tk");
 
-      filtered.forEach((r, idx) => {
-        const rankText = String(r.rank || "Chưa xếp loại");
-        let badgeCls = "rank-a";
-        if (rankText.includes("Mức 1") || rankText.includes("Xuất sắc")) xs++;
-        else if (rankText.includes("Mức 2") || rankText.includes("Tốt")) { tot++; badgeCls = "rank-b"; }
-        else if (rankText.includes("Mức 4") || rankText.includes("Cần cố gắng")) { kht++; badgeCls = "rank-d"; }
-        else { ht++; badgeCls = "rank-c"; }
+      const tbody = document.getElementById("reportTableBody");
+      tbody.innerHTML = "";
 
-        const statusVal = String(r.status || (r.payload && r.payload.status) || "SUBMITTED");
-        const isLocked = ["LEAD_REVIEWED", "APPROVED", "LOCKED"].includes(statusVal);
-        const timeStr = r.updatedAt || r.firstSubmittedAt || r.timestamp || (r.payload && (r.payload.updatedAt || r.payload.timestamp)) || "-";
-        const selfScore = r.selfScore ?? (r.payload && r.payload.selfScore) ?? r.totalScore ?? "-";
-        const leadScore = r.leadScore ?? (r.payload && r.payload.leadScore) ?? "-";
-        const bghScore = r.bghScore ?? (r.payload && r.payload.bghScore) ?? "-";
+      if (submittedInPeriod.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:20px; color:#64748b; font-style:italic;">Chưa có nhân sự nào nộp đánh giá KPI trong kỳ <strong>${period}</strong>.</td></tr>`;
+      } else {
+        submittedInPeriod.forEach((r, idx) => {
+          let badgeCls = "rank-a";
+          if ((r.rank || "").includes("Mức 1") || (r.rank || "").includes("Xuất sắc")) xs++;
+          else if ((r.rank || "").includes("Mức 2") || (r.rank || "").includes("Tốt")) { tot++; badgeCls = "rank-b"; }
+          else if ((r.rank || "").includes("Mức 4") || (r.rank || "").includes("Cần cố gắng")) { kht++; badgeCls = "rank-d"; }
+          else { ht++; badgeCls = "rank-c"; }
 
-        const safeName = String(r.empName || "").replace(/'/g, "\'");
-        const safePeriod = String(r.evalPeriod || filterPeriod || "").replace(/'/g, "\'");
+          const sPt = r.selfScore !== null && r.selfScore !== undefined && r.selfScore !== "" ? Number(r.selfScore).toFixed(1) : "-";
+          const lPt = r.leadScore !== null && r.leadScore !== undefined && r.leadScore !== "" ? Number(r.leadScore).toFixed(1) : "-";
+          const bPt = r.bghScore !== null && r.bghScore !== undefined && r.bghScore !== "" ? Number(r.bghScore).toFixed(1) : "-";
+          const timeStr = r.updatedAt || r.firstSubmittedAt || r.timestamp || (r.payload && (r.payload.updatedAt || r.payload.timestamp)) || "-";
 
-        const unlockBtnHtml = canUnlock
-          ? `<button class="btn btn-orange-outline" style="padding:4px 8px; font-size:0.74rem; background:#fff7ed; color:#9a3412;" onclick="reopenKpiRecordOnSheets('${safeName}', '${safePeriod}')" title="Mở khóa cho sửa (REOPENED)"><i class="fa-solid fa-lock-open"></i> Mở khóa</button>`
-          : `<span style="font-size:0.73rem; color:#64748b;">${isLocked ? "Đã khóa" : "Mở"}</span>`;
+          const safeName = String(r.empName || "").replace(/'/g, "\'");
+          const safePeriod = String(r.evalPeriod || period || "").replace(/'/g, "\'");
+          const safeId = String(r.recordId || r.id || safeName).replace(/'/g, "\'");
 
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
-          <td><strong>${r.empName || ""}</strong></td>
-          <td>${r.empPosition || ""}</td>
-          <td>${r.empDepartment || ""}</td>
-          <td style="text-align: center;"><span class="badge-code">${statusVal}</span></td>
-          <td style="text-align: center; font-size: 0.78rem; color: #334155;">${timeStr}</td>
-          <td style="text-align: center; font-weight: 700;">${selfScore === "-" ? "-" : Number(selfScore).toFixed(1)}</td>
-          <td style="text-align: center; font-weight: 700;">${leadScore === "-" ? "-" : Number(leadScore).toFixed(1)}</td>
-          <td style="text-align: center; font-weight: 800; color: var(--green-dark);">${bghScore === "-" ? Number(r.totalScore || 0).toFixed(1) : Number(bghScore).toFixed(1)}</td>
-          <td style="text-align: center;"><span class="rank-badge ${badgeCls}">${rankText}</span></td>
-          <td style="text-align: center; white-space: nowrap;">${unlockBtnHtml}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+          const unlockBtn = canUnlock
+            ? `<button class="btn btn-orange-outline" style="padding:4px 8px; font-size:0.74rem; background:#fff7ed; color:#9a3412;" onclick="reopenKpiRecordOnSheets('${safeName}', '${safePeriod}')" title="Mở khóa cho sửa (REOPENED)"><i class="fa-solid fa-lock-open"></i> Mở khóa</button>`
+            : "";
 
-      const subCntEl = document.getElementById("cntSubmittedTab");
-      if (subCntEl) subCntEl.textContent = filtered.length;
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+            <td><strong>${r.empName || ""}</strong></td>
+            <td style="font-size:0.8rem;">${r.empPosition || ""}</td>
+            <td>${r.empDepartment || ""}</td>
+            <td style="text-align: center;"><span class="badge-code">${r.status || "Đã tự chấm"}</span></td>
+            <td style="text-align: center; font-size:0.78rem; color:#334155;">${timeStr}</td>
+            <td style="text-align: center; font-weight: 700;">${sPt}</td>
+            <td style="text-align: center; font-weight: 700;">${lPt}</td>
+            <td style="text-align: center; font-weight: 800; color: var(--green-dark);">${bPt}</td>
+            <td style="text-align: center;"><span class="rank-badge ${badgeCls}">${r.rank || ""}</span></td>
+            <td style="text-align: center; white-space: nowrap; display:flex; gap:4px; justify-content:center;">
+              <button class="btn btn-green-primary" style="padding:4px 8px; font-size:0.74rem;" onclick="openRecordInEditor('${safeId}')"><i class="fa-solid fa-folder-open"></i> Mở phiếu</button>
+              ${unlockBtn}
+              <button class="btn btn-danger-outline" style="padding:4px 8px; font-size:0.74rem;" onclick="deleteUnitRecord('${safeId}', '${safeName}', '${safePeriod}')"><i class="fa-solid fa-trash"></i> Xóa</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
 
       document.getElementById("stat-xs").innerHTML = `${xs} <span>(${((xs / total) * 100).toFixed(1)}%)</span>`;
       document.getElementById("stat-tot").innerHTML = `${tot} <span>(${((tot / total) * 100).toFixed(1)}%)</span>`;
@@ -3296,7 +3299,7 @@
           const modalBtns = `<a href="${gmailWebUrl}" target="_blank" class="btn btn-orange-primary" style="text-decoration:none;"><i class="fa-solid fa-envelope"></i> Mở Gmail gửi ngay</a> <button class="btn btn-orange-outline" style="color:var(--gray-700); background:white;" onclick="closeCustomModal()">Đã hiểu</button>`;
           showCustomModal(modalMsg, modalBtns);
         } else {
-          showCustomModal(`✅ Đã sao chép link bàn giao cho Ban Giám hiệu thành công! Chị chỉ cần dán (Ctrl+V) để gửi qua Zalo hoặc Email.`);
+          showCustomModal(`✅ Đã sao chép link bàn giao cho Ban Giám hiệu thành công! Đồng chí chỉ cần dán (Ctrl+V) để gửi qua Zalo hoặc Email.`);
         }
       }).catch(() => {
         showCustomModal(`Link bàn giao:<br><input type="text" class="form-control" value="${fullUrl}" onclick="this.select()">`);
@@ -3685,6 +3688,7 @@ function doPost(e) {
     const empName = String(payload.empName || '').trim();
     const actorRole = String(payload.actorRole || 'vc').trim();
     const action = String(payload.action || 'submit').trim();
+    const adminAuth = Boolean(payload.adminAuth);
     const recordKey = period + '||' + empName;
 
     const data = sheet.getDataRange().getValues();
@@ -3702,7 +3706,7 @@ function doPost(e) {
     }
 
     // Chặn gửi đè nếu hồ sơ đã khóa và người thao tác không phải BGH/Thư ký
-    if (foundRow > 0 && LOCKED_STATUSES.indexOf(currentStatus) !== -1 && actorRole !== 'bgh' && actorRole !== 'tk') {
+    if (foundRow > 0 && ((action === 'reopen' && !adminAuth) || (LOCKED_STATUSES.indexOf(currentStatus) !== -1 && actorRole !== 'bgh' && actorRole !== 'tk'))) {
       return jsonOut({
         ok: false,
         code: 'LOCKED',
@@ -3754,13 +3758,49 @@ function doPost(e) {
       }
       showCustomModal("Đã sao chép mã Apps Script", "Mã Google Apps Script có mốc giờ VN, khóa theo trạng thái và nhật ký KPI_History đã được copy.");
     }
-    function reopenKpiRecordOnSheets(empName, period) {
-      const gasUrl = (localStorage.getItem("KPI_915_GAS_URL") || document.getElementById("kpiGasUrlInput")?.value || "").trim();
-      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
-      if (role !== "bgh" && role !== "tk") {
-        showCustomModal("Không đủ quyền", "Chỉ Ban Giám hiệu hoặc Thư ký mới có quyền mở khóa cho sửa lại hồ sơ KPI.");
+    const ADMIN_ACTION_PASS = "admin9152026";
+
+    function requestAdminActionPass(actionLabel, onVerified) {
+      const modal = document.getElementById("customModal");
+      const header = document.getElementById("customModalHeader");
+      const body = document.getElementById("customModalMessage");
+      const footer = document.getElementById("customModalFooter");
+      if (!modal || !header || !body || !footer) {
+        const pwd = window.prompt("Nhập mật khẩu quản trị để " + actionLabel + ":");
+        if (pwd === ADMIN_ACTION_PASS) onVerified();
+        else if (pwd !== null) alert("Mật khẩu quản trị không đúng!");
         return;
       }
+      header.innerHTML = '<i class="fa-solid fa-shield-halved"></i> XÁC THỰC MẬT KHẨU QUẢN TRỊ';
+      body.innerHTML = `
+        <p style="margin-bottom:10px;">Thao tác <strong>${actionLabel}</strong> yêu cầu mật khẩu quản trị.</p>
+        <input type="password" id="adminActionPassInput" class="form-control" placeholder="Nhập mật khẩu (admin9152026)..." onkeydown="if(event.key==='Enter') document.getElementById('btnConfirmAdminPass').click()" />
+        <div id="adminActionPassErr" style="color:#b91c1c; font-size:0.82rem; font-weight:700; margin-top:6px; display:none;">Mật khẩu không đúng!</div>
+      `;
+      footer.innerHTML = `
+        <button class="btn btn-orange-outline" style="background:white; color:#334155; border-color:#cbd5e1;" onclick="closeCustomModal()">Hủy</button>
+        <button class="btn btn-orange-primary" id="btnConfirmAdminPass">Xác nhận</button>
+      `;
+      modal.style.display = "flex";
+      setTimeout(() => {
+        const inp = document.getElementById("adminActionPassInput");
+        if (inp) inp.focus();
+      }, 50);
+      document.getElementById("btnConfirmAdminPass").onclick = function() {
+        const inp = document.getElementById("adminActionPassInput");
+        const err = document.getElementById("adminActionPassErr");
+        if ((inp?.value || "") !== ADMIN_ACTION_PASS) {
+          if (err) err.style.display = "block";
+          return;
+        }
+        closeCustomModal();
+        onVerified();
+      };
+    }
+
+    function executeReopenKpiRecord(empName, period) {
+      const gasUrl = (localStorage.getItem("KPI_915_GAS_URL") || document.getElementById("kpiGasUrlInput")?.value || "").trim();
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
       localStorage.removeItem("KPI_915_KPI_LOCK_" + period + "||" + empName);
       if (!gasUrl) {
         showCustomModal("Đã mở khóa cục bộ", "Đã gỡ khóa trình duyệt cho " + empName + " (" + period + "). Hãy gắn URL Google Apps Script ở tab 5 để đồng bộ trạng thái REOPENED lên Sheets.");
@@ -3771,7 +3811,7 @@ function doPost(e) {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "reopen", actorRole: role, empName: empName, period: period })
+        body: JSON.stringify({ action: "reopen", actorRole: role, empName: empName, period: period, adminAuth: true })
       }).then(() => {
         if (typeof verifySheetStatusAfterSubmit === "function") {
           return verifySheetStatusAfterSubmit(empName, period, "REOPENED");
@@ -3785,6 +3825,59 @@ function doPost(e) {
         if (typeof syncFromGoogleSheets === "function") syncFromGoogleSheets(false).then(() => renderReportModule());
       }).catch(() => {
         showCustomModal("Lỗi kết nối", "Không gửi được lệnh mở khóa lên Google Sheets.");
+      });
+    }
+
+    function reopenKpiRecordOnSheets(empName, period) {
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
+      if (role !== "bgh" && role !== "tk") {
+        showCustomModal("Không đủ quyền", "Chỉ Ban Giám hiệu hoặc Thư ký mới có quyền mở khóa cho sửa lại hồ sơ KPI.");
+        return;
+      }
+      requestAdminActionPass("mở khóa hồ sơ KPI của " + empName + " (" + period + ")", () => {
+        executeReopenKpiRecord(empName, period);
+      });
+    }
+
+    function deleteUnitRecord(recordId, empName, period) {
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
+      if (role !== "bgh" && role !== "tk") {
+        showCustomModal("Không đủ quyền", "Chỉ Ban Giám hiệu hoặc Thư ký mới có quyền xóa phiếu KPI.");
+        return;
+      }
+      const label = (empName || recordId || "hồ sơ này") + (period ? " (" + period + ")" : "");
+      // Bước 1: Xác thực mật khẩu quản trị
+      requestAdminActionPass("xóa phiếu KPI của " + label, () => {
+        // Bước 2: Cảnh báo xác nhận xóa lần cuối
+        const doDelete = () => {
+          if (Array.isArray(window.cloudUnitRecords)) {
+            window.cloudUnitRecords = window.cloudUnitRecords.filter(r =>
+              String(r.recordId || r.id || r.empName) !== String(recordId)
+            );
+          }
+          if (typeof cloudUnitRecords !== "undefined" && Array.isArray(cloudUnitRecords)) {
+            for (let i = cloudUnitRecords.length - 1; i >= 0; i--) {
+              const r = cloudUnitRecords[i];
+              if (String(r.recordId || r.id || r.empName) === String(recordId)) {
+                cloudUnitRecords.splice(i, 1);
+              }
+            }
+          }
+          if (period && empName) {
+            localStorage.removeItem("KPI_915_KPI_LOCK_" + period + "||" + empName);
+          }
+          if (typeof renderReportModule === "function") renderReportModule();
+          showCustomModal("Đã xóa phiếu", "Đã xóa phiếu KPI của " + label + " khỏi danh sách hiển thị hiện tại.");
+        };
+
+        if (typeof showCustomConfirm === "function") {
+          showCustomConfirm(
+            "CẢNH BÁO BƯỚC 2/2: Đồng chí có chắc chắn muốn <strong>XÓA</strong> phiếu KPI của <strong>" + label + "</strong> không? Thao tác này không thể hoàn tác trên bảng tổng hợp.",
+            doDelete
+          );
+        } else if (window.confirm("CẢNH BÁO BƯỚC 2/2: Xác nhận xóa phiếu KPI của " + label + "?")) {
+          doDelete();
+        }
       });
     }
 
@@ -3976,7 +4069,7 @@ function doPost(e) {
       // Kiểm tra xem có tệp minh chứng nào đang tải lên Drive chưa xong không
       for (const sc of Object.values(currentScores || {})) {
         if (sc && Array.isArray(sc.files) && sc.files.some(f => f.uploading)) {
-          showCustomModal("⏳ Đang tải tệp minh chứng lên Google Drive, chị vui lòng đợi vài giây cho tệp chuyển sang màu xanh rồi bấm Gửi lại nhé!");
+          showCustomModal("⏳ Đang tải tệp minh chứng lên Google Drive, đồng chí vui lòng đợi vài giây cho tệp chuyển sang màu xanh rồi bấm Gửi lại nhé!");
           return;
         }
       }
@@ -4041,7 +4134,7 @@ function doPost(e) {
       refreshMissingCountBadge();
 
       if (!KPI_GAS_URL) {
-        showCustomModal(`✅ Đã lưu tạm hồ sơ của đ/c <strong>${empName}</strong> (${workflowStatus}) trên máy.<br><br>⚠️ Để tự động đổ về Google Sheets cho Tổ trưởng, BGH và Thư ký tổng hợp, chị vui lòng gắn link Google Sheets ở <strong>Tab 5</strong>.`);
+        showCustomModal(`✅ Đã lưu tạm hồ sơ của đ/c <strong>${empName}</strong> (${workflowStatus}) trên máy.<br><br>⚠️ Để tự động đổ về Google Sheets cho Tổ trưởng, BGH và Thư ký tổng hợp, đồng chí vui lòng gắn link Google Sheets ở <strong>Tab 5</strong>.`);
         return;
       }
 
@@ -4381,7 +4474,7 @@ function doPost(e) {
 
     function promptDeleteDraftRecord(empName, evalPeriod) {
       requireAdminDeleteAuth(() => {
-        showCustomConfirm(`Chị có chắc chắn muốn <strong>XÓA VĨNH VIỄN</strong> phiếu đánh giá nháp của đ/c <strong>${empName}</strong> (${evalPeriod}) khỏi Google Sheets không?`, async () => {
+        showCustomConfirm(`Đồng chí có chắc chắn muốn <strong>XÓA VĨNH VIỄN</strong> phiếu đánh giá nháp của đ/c <strong>${empName}</strong> (${evalPeriod}) khỏi Google Sheets không?`, async () => {
           const recId = getRecordId(evalPeriod, empName);
           cloudUnitRecords = cloudUnitRecords.filter(r => !(r.empName === empName && (r.evalPeriod || "").trim() === evalPeriod.trim()));
           /* Đã tắt lưu cache KPI_915_VTVL_UNIT_RECORDS vào localStorage để tránh lỗi tràn bộ nhớ 5MB */
@@ -4411,7 +4504,7 @@ function doPost(e) {
         return;
       }
       requireAdminDeleteAuth(() => {
-        showCustomConfirm(`⚠️ Chị có chắc chắn muốn <strong>XÓA TOÀN BỘ ${submittedInPeriod.length} PHIẾU NHÁP</strong> trong kỳ <strong>${period}</strong> khỏi Google Sheets không?`, async () => {
+        showCustomConfirm(`⚠️ Đồng chí có chắc chắn muốn <strong>XÓA TOÀN BỘ ${submittedInPeriod.length} PHIẾU NHÁP</strong> trong kỳ <strong>${period}</strong> khỏi Google Sheets không?`, async () => {
           const toDelete = [...submittedInPeriod];
           const deleteNames = new Set(toDelete.map(r => r.empName));
           cloudUnitRecords = cloudUnitRecords.filter(r => !((r.evalPeriod || "").trim() === period && deleteNames.has(r.empName)));
