@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.23.v40";
+      var APP_VERSION = "2026.12.23.v41";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "40") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "41") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "40") {
-            url.searchParams.set("v", "40");
+          if (url.searchParams.get("v") !== "41") {
+            url.searchParams.set("v", "41");
             window.location.replace(url.toString());
           }
         }
@@ -1917,368 +1917,2660 @@
 
     const PART_III_EXCELLENCE_BY_ROLE = {
       "gv_tieuhoc": {
-            "group": "Nhóm 1 – Giáo viên Tiểu học (dạy 9 môn đứng lớp) | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20% theo nhóm tương đồng; ≥ 90đ tổng thể; có 01–02 minh chứng nổi trội đo được, không vi phạm kỷ luật/quy chế).",
+            "group": "Nhóm 1 – Giáo viên Tiểu học (dạy 9 môn đứng lớp)",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20% theo nhóm tương đồng): bắt buộc 01–02 minh chứng nổi trội đo được, không vi phạm kỷ luật/quy chế.",
             "items": [
                   {
                         "id": "XS-GVTH-01",
-                        "text": "Chất lượng & nề nếp vượt chỉ tiêu đầu năm (3.0đ): HS xuất sắc/đạt chuẩn vượt đăng ký, tỷ lệ HS yếu giảm rõ rệt sau phụ đạo; lễ phép, chủ động, vệ sinh lớp tốt; dân vận & phụ huynh đồng thuận cao. [Minh chứng: Bảng thống kê đầu/cuối năm; xác nhận TPT, GVBM, BGH; ghi nhận HT về dân vận/XHH].",
-                        "pts": 3.0
+                        "text": "Chất lượng HS hoàn thành xuất sắc/đạt chuẩn vượt chỉ tiêu đầu năm; tỷ lệ HS yếu giảm rõ rệt; nề nếp, dân vận & phụ huynh đồng thuận cao (kèm thống kê đầu/cuối năm, xác nhận Tổ CM/PHT/HT).",
+                        "pts": 4.0
                   },
                   {
                         "id": "XS-GVTH-02",
-                        "text": "Hồ sơ & đánh giá thường xuyên chuẩn xác (2.0đ): Cập nhật đúng hạn, không sai sót khi kiểm tra chéo liên phân trường. [Minh chứng: Biên bản/xác nhận kiểm tra hồ sơ của Tổ CM, PHT hoặc HT].",
+                        "text": "Hồ sơ & đánh giá thường xuyên (ClassDojo) chuẩn xác, đúng hạn, không sai sót khi kiểm tra chéo liên phân trường.",
                         "pts": 2.0
                   },
                   {
                         "id": "XS-GVTH-03",
-                        "text": "Thành tích bồi dưỡng HS dự thi cấp tỉnh/quốc gia (2.5đ): Có HS đạt giải do cá nhân trực tiếp bồi dưỡng (hoặc cuộc thi phù hợp đã báo cáo BGH). [Minh chứng: Giấy chứng nhận/giải thưởng của HS; xác nhận đồng nghiệp/Tổ CM].",
-                        "pts": 2.5
-                  },
-                  {
-                        "id": "XS-GVTH-04",
-                        "text": "Chuyên đề / tiết dạy minh họa lan tỏa (2.5đ): Chủ trì 01 chuyên đề CM/CN hoặc tiết dạy có AI/STEM/học liệu số được đồng nghiệp áp dụng nhân rộng. [Minh chứng: Quyết định cử thực hiện chuyên đề của HT; giáo án; biên bản nhận xét Tổ CM; xác nhận PHT].",
-                        "pts": 2.5
+                        "text": "Có HS đạt giải cấp tỉnh/quốc gia do trực tiếp bồi dưỡng HOẶC chủ trì 01 chuyên đề CM/CN/tiết dạy minh họa (AI/STEM/học liệu số) được nhân rộng.",
+                        "pts": 4.0
                   }
             ]
       },
       "gv_thcs": {
-            "group": "Nhóm 4 & 5 – Giáo viên THCS (có CN / không CN) | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; ưu tiên thành tích HSG/thi vào 10/mặt bằng môn → sáng kiến/chuyên đề áp dụng thực tế → đóng góp nổi trội).",
+            "group": "Nhóm 4 & 5 – Giáo viên THCS (có chủ nhiệm / không chủ nhiệm)",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): ưu tiên thành tích HSG/thi vào 10/mặt bằng môn → sáng kiến/chuyên đề áp dụng thực tế → đóng góp nổi trội.",
             "items": [
                   {
                         "id": "XS-GVTHCS-01",
-                        "text": "Chất lượng & nề nếp/mặt bằng môn vượt chuẩn (3.0đ): GVCN vượt chỉ tiêu 2 mặt, không bạo lực/bỏ học; GVBM có điểm TB/tỷ lệ đạt chuẩn cao hơn mặt bằng khối/trường. [Minh chứng: Bảng thống kê/so sánh điểm; sổ CN, chuyên cần, biên bản phối hợp PH].",
-                        "pts": 3.0
+                        "text": "Chất lượng 2 mặt & nề nếp vượt cam kết, không bạo lực học đường/bỏ học (GVCN); hoặc điểm TB/tỷ lệ đạt chuẩn cao hơn mặt bằng chung (GVBM).",
+                        "pts": 4.0
                   },
                   {
                         "id": "XS-GVTHCS-02",
-                        "text": "Bồi dưỡng HSG/phụ đạo & học liệu dùng chung (2.5đ): Có HS đạt giải HSG/cuộc thi chuyên môn hoặc hoàn thành xuất sắc ngân hàng câu hỏi/học liệu tổ, tự đăng ký phụ đạo hiệu quả. [Minh chứng: Danh sách HS đạt giải; kế hoạch & KQ bồi dưỡng/phụ đạo có xác nhận Tổ CM, BGH].",
-                        "pts": 2.5
-                  },
-                  {
-                        "id": "XS-GVTHCS-03",
-                        "text": "Sáng kiến & dân vận/phối hợp nổi trội (2.0đ): Có sáng kiến đổi mới PP/công tác CN được nhân rộng; dân vận phụ huynh đồng thuận cao. [Minh chứng: Đăng ký sáng kiến với CM; ghi nhận của HT; lấy ý kiến TPT/Bí thư Đoàn/GVBM/BGH].",
+                        "text": "Bồi dưỡng HSG/phụ đạo có kết quả rõ; xây dựng ngân hàng câu hỏi/học liệu dùng chung hoặc dân vận phụ huynh đồng thuận cao.",
                         "pts": 2.0
                   },
                   {
-                        "id": "XS-GVTHCS-04",
-                        "text": "Chuyên đề / tiết dạy minh họa lan tỏa (2.5đ): Chủ trì 01 chuyên đề CM hoặc tiết dạy có AI/STEM/học liệu số được đồng nghiệp áp dụng lại. [Minh chứng: Quyết định của HT; giáo án chuyên đề; biên bản Tổ CM; xác nhận PHT].",
-                        "pts": 2.5
+                        "id": "XS-GVTHCS-03",
+                        "text": "Có sáng kiến/chuyên đề CM hoặc tiết dạy minh họa (AI/STEM) được đồng nghiệp áp dụng lan tỏa và có xác nhận của Tổ CM & BGH.",
+                        "pts": 4.0
                   }
             ]
       },
       "gv_tpt": {
-            "group": "Nhóm 3 – Tổng phụ trách Đội | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; liên thông 3 điểm trường an toàn, đúng tiến độ & có mô hình lặp lại).",
+            "group": "Nhóm 3 – Giáo viên Tổng phụ trách Đội",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): liên thông 3 điểm trường an toàn, đúng tiến độ & có mô hình lặp lại được.",
             "items": [
                   {
                         "id": "XS-TPT-01",
-                        "text": "Chương trình Đội & hoạt động liên thông 3 điểm trường (2.5đ): Tỷ lệ Chi đội/Liên đội xuất sắc; trải nghiệm, truyền thống an toàn, đúng tiến độ. [Minh chứng: Báo cáo tổng kết công tác Đội; bảng chấm thi đua; hình ảnh liên điểm trường].",
-                        "pts": 2.5
+                        "text": "Chi đội/Liên đội xuất sắc; hoạt động truyền thống, trải nghiệm liên thông 3 điểm trường an toàn; hồ sơ Đội khoa học, nghi thức & PTC nề nếp.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-TPT-02",
-                        "text": "Nề nếp, Sao Nhi đồng & hồ sơ Đội (2.5đ): Nề nếp tiến bộ vượt bậc; sinh hoạt Sao Nhi đồng hằng tháng; hồ sơ khoa học, thành lập đội chuyên. [Minh chứng: Kết quả kiểm tra hồ sơ Đội trong tháng; kế hoạch & minh chứng hoạt động].",
-                        "pts": 2.5
-                  },
-                  {
-                        "id": "XS-TPT-03",
-                        "text": "Rèn nghi thức & tập huấn PTC (2.5đ): 100% đội viên thành thạo nghi thức cơ bản; tập huấn PTC hằng tháng & kiểm tra quy mô nhỏ. [Minh chứng: Kế hoạch tập huấn/kiểm tra & kết quả thực hiện].",
-                        "pts": 2.5
-                  },
-                  {
-                        "id": "XS-TPT-04",
-                        "text": "Mô hình lặp lại & khen thưởng/biểu dương (2.5đ): Triển khai 01 mô hình măng non/KNS/ATGT có tính lặp lại; được cấp trên/nhà trường biểu dương. [Minh chứng: Kế hoạch, hình ảnh mô hình; giấy khen/thư biểu dương].",
-                        "pts": 2.5
+                        "text": "Triển khai được 01 mô hình măng non/KNS/ATGT có tính lặp lại; được Đoàn/Đội cấp trên hoặc BGH biểu dương.",
+                        "pts": 5.0
                   }
             ]
       },
       "gv_ptpt": {
-            "group": "Nhóm 3b – Phó Tổng phụ trách Đội (điểm trường) | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; đồng bộ chỉ đạo TPT & vận hành hiệu quả tại điểm trường).",
+            "group": "Nhóm 3b – Phó Tổng phụ trách Đội (điểm trường)",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): phối hợp liên thông 3 điểm trường & tự chủ hoạt động điểm trường.",
             "items": [
                   {
                         "id": "XS-PTPT-01",
-                        "text": "Triển khai kế hoạch & nề nếp điểm trường (5.0đ): Dạy đủ định mức; cụ thể hóa kế hoạch Đội, điều hành chào cờ/thể dục & chấm thi đua đúng hạn. [Minh chứng: Kế hoạch/báo cáo điểm trường; sổ thi đua; xác nhận của TPT].",
+                        "text": "Dạy đủ định mức; cụ thể hóa kế hoạch Đội & điều hành chào cờ/thể dục tại điểm trường đúng chỉ đạo TPT.",
                         "pts": 5.0
                   },
                   {
                         "id": "XS-PTPT-02",
-                        "text": "Mô hình điểm trường & phối hợp liên thông (5.0đ): Có hoạt động/mô hình điểm trường được nhân rộng; hồ sơ Đội, truyền thông & phối hợp đầy đủ. [Minh chứng: Tin bài/ảnh truyền thông; biên bản sinh hoạt Tổ CM; xác nhận TPT/BGH].",
+                        "text": "Tự chủ mô hình/hoạt động điểm trường được nhân rộng; chuẩn hóa theo dõi thi đua/ClassDojo rút ngắn thời gian chốt số liệu; phát hiện sớm ca nguy cơ.",
                         "pts": 5.0
                   }
             ]
       },
       "nv_yte": {
-            "group": "Nhóm 6 – Nhân viên Y tế trường học | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; sáng kiến vượt quy trình, tối ưu hiệu quả & phục vụ đồng bộ 3 điểm trường, không phản ánh tiêu cực).",
+            "group": "Nhóm 6 – Nhân viên Y tế trường học",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): cải tiến vượt quy trình, tối ưu hiệu quả & phục vụ đồng bộ 3 điểm trường, không phản ánh tiêu cực.",
             "items": [
                   {
                         "id": "XS-YT-01",
-                        "text": "Sáng tạo vượt quy trình y tế học đường (3.5đ): Cải tiến cảnh báo dịch bệnh/ATTP, quy trình sơ cứu/lưu hồ sơ được BGH chấp thuận & áp dụng ổn định. [Minh chứng: Bản đăng ký ý tưởng với HT; quy trình/biểu mẫu; xác nhận HT/BGH].",
-                        "pts": 3.5
+                        "text": "Sáng tạo vượt quy trình (cảnh báo dịch bệnh/ATTP, quy trình sơ cứu/lưu hồ sơ) được BGH chấp thuận & áp dụng ổn định trên 3 điểm trường.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-YT-02",
-                        "text": "Tối ưu hiệu quả & tiết kiệm 3 điểm trường (3.5đ): Rút ngắn xử lý, giảm sai sót, tiết kiệm thuốc/vật tư; phục vụ đồng bộ 3 điểm trường. [Minh chứng: Bảng đối chiếu/báo cáo tiết kiệm; xác nhận của BGH & đồng nghiệp].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-YT-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm cho phân hiệu; xử lý trọn vẹn việc khó/đột xuất, không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Biên bản/ghi nhận phối hợp Tổ CM, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Tối ưu hiệu quả/tiết kiệm vật tư; chia sẻ cách làm mới & chủ động gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_tuvan": {
-            "group": "Nhóm 6 – Tư vấn học sinh | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; sáng kiến tham vấn/hướng nghiệp có sản phẩm đo được & bảo mật).",
+            "group": "Nhóm 6 – Nhân viên Tư vấn học sinh",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): giải pháp hỗ trợ HS – PH có sản phẩm đo được & lan tỏa 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-TV-01",
-                        "text": "Sáng tạo vượt quy trình tham vấn (3.5đ): Bộ phiếu/kịch bản/quy trình sàng lọc & hỗ trợ tâm lý được BGH chấp thuận, bảo mật tuyệt đối. [Minh chứng: Đăng ký với HT; sản phẩm/quy trình; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Sáng tạo vượt quy trình (bộ phiếu/kịch bản/quy trình sàng lọc & tham vấn) được BGH chấp thuận, bảo mật tuyệt đối.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-TV-02",
-                        "text": "Tối ưu hiệu quả & phục vụ 3 điểm trường (3.5đ): Nâng cao hiệu quả tư vấn/hướng nghiệp, giảm ca nguy cơ; phục vụ đồng bộ 3 điểm trường. [Minh chứng: Báo cáo hiệu quả đo được; xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-TV-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Xác nhận của HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Hiệu quả hỗ trợ/hướng nghiệp đo được; chia sẻ cách làm mới & gánh vác việc đột xuất trên 3 điểm trường, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_ketoan": {
-            "group": "Nhóm 6 – Kế toán | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; cải tiến biểu mẫu/đối chiếu, tiết kiệm chi phí & phục vụ 3 điểm trường).",
+            "group": "Nhóm 6 – Nhân viên Kế toán",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): cải tiến biểu mẫu/đối chiếu, tối ưu chi phí & phục vụ đồng bộ 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-KT-01",
-                        "text": "Cải tiến biểu mẫu/quy trình kế toán (3.5đ): Tự động hóa đối chiếu/tổng hợp, rút ngắn thời gian xử lý & giảm sai sót. [Minh chứng: Đăng ký ý tưởng với HT; file/quy trình; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến quy trình/biểu mẫu tự động/đối chiếu vượt chuẩn, rút ngắn thời gian xử lý & giảm sai sót.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-KT-02",
-                        "text": "Tối ưu chi phí & phục vụ 3 điểm trường (3.5đ): Kiểm soát định mức, quyết toán đúng hạn, tăng hài lòng phục vụ 3 điểm trường. [Minh chứng: Báo cáo/đối chiếu; xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-KT-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; xử lý trọn vẹn việc đột xuất, không phản ánh tiêu cực từ GV. [Minh chứng: Xác nhận của HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Tối ưu chi phí/định mức, quyết toán đúng hạn; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_thuquy": {
-            "group": "Nhóm 6 – Thủ quỹ | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; chuẩn hóa quỹ/đối chiếu, an toàn tuyệt đối & phục vụ 3 điểm trường).",
+            "group": "Nhóm 6 – Nhân viên Thủ quỹ",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): chuẩn hóa thu – chi/quỹ, an toàn tuyệt đối & phục vụ đồng bộ 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-TQ-01",
-                        "text": "Cải tiến thu – chi/đối chiếu quỹ (3.5đ): Rút ngắn thời gian chốt quỹ, giảm sai sót được BGH chấp thuận. [Minh chứng: Đăng ký với HT; sổ/quy trình; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến quy trình đối chiếu thu – chi/quỹ, rút ngắn thời gian chốt số liệu & giảm sai sót.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-TQ-02",
-                        "text": "An toàn quỹ & hiệu quả phục vụ (3.5đ): Bảo toàn tuyệt đối tiền mặt/két sắt/chứng từ, phục vụ đồng bộ 3 điểm trường. [Minh chứng: Biên bản đối chiếu/kiểm kê; xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-TQ-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Bảo toàn tuyệt đối quỹ tiền mặt/két sắt/chứng từ; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_vanthu": {
-            "group": "Nhóm 6 – Văn thư | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; số hóa/lưu trữ khoa học, rút ngắn thời gian xử lý).",
+            "group": "Nhóm 6 – Nhân viên Văn thư",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): số hóa/lưu trữ khoa học, rút ngắn xử lý & phục vụ đồng bộ 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-VT-01",
-                        "text": "Cải tiến văn thư – lưu trữ – số hóa (3.5đ): Phân loại/tra cứu khoa học, giảm trả lại hồ sơ được BGH chấp thuận. [Minh chứng: Đăng ký với HT; danh mục/sản phẩm số hóa; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến quy trình tiếp nhận/phát hành/số hóa văn bản, phân loại lưu trữ khoa học được BGH công nhận.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-VT-02",
-                        "text": "Tối ưu tốc độ & phục vụ 3 điểm trường (3.5đ): Cảnh báo sớm tiến độ, đồng bộ 3 điểm trường. [Minh chứng: Thống kê/xác nhận của BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-VT-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; xử lý trọn vẹn việc đột xuất, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Giảm sai sót/trả lại hồ sơ, cảnh báo sớm tiến độ; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_giaovu": {
-            "group": "Nhóm 6 – Giáo vụ | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; chuẩn hóa dữ liệu/Học bạ số & phục vụ 3 điểm trường).",
+            "group": "Nhóm 6 – Nhân viên Giáo vụ",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): chuẩn hóa dữ liệu/Học bạ số & phục vụ đồng bộ 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-GVU-01",
-                        "text": "Cải tiến đối chiếu dữ liệu & Học bạ số (3.5đ): Biểu mẫu/quy trình giảm sai sót, rút ngắn thời gian chốt số liệu. [Minh chứng: Đăng ký với HT; sản phẩm/quy trình; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến biểu mẫu/quy trình đối chiếu dữ liệu HS, tuyển sinh, Học bạ số rút ngắn thời gian & giảm sai sót.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-GVU-02",
-                        "text": "Tối ưu phục vụ 3 điểm trường (3.5đ): Tuyển sinh, chuyển trường, báo cáo kịp thời, chính xác. [Minh chứng: Xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-GVU-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Chốt số liệu kịp thời, chính xác trên 3 điểm trường; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_thuvien": {
-            "group": "Nhóm 6 – Thư viện | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; tăng khai thác đọc/học liệu & lan tỏa 3 điểm trường).",
+            "group": "Nhóm 6 – Nhân viên Thư viện",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): tăng khai thác đọc/học liệu & lan tỏa 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-TVB-01",
-                        "text": "Cải tiến không gian đọc & truyền thông sách (3.5đ): Tăng lượt khai thác đọc/học liệu số trên 3 điểm trường. [Minh chứng: Đăng ký với HT; thống kê/link truyền thông; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến phân loại/tra cứu/không gian đọc & truyền thông sách có hiệu quả đo được trên 3 điểm trường.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-TVB-02",
-                        "text": "Tối ưu kiểm kê/bảo quản (3.5đ): Giảm thất thoát, tiết kiệm chi phí tu sửa/bổ sung. [Minh chứng: Biên bản kiểm kê & xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-TVB-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Tối ưu kiểm kê/bảo quản; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_thietbi": {
-            "group": "Nhóm 6 – Thiết bị, thí nghiệm | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; vận hành ổn định, giảm sự cố & hỗ trợ 3 điểm trường).",
+            "group": "Nhóm 6 – Nhân viên Thiết bị, thí nghiệm",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): bảo trì/vận hành ổn định, giảm sự cố & hỗ trợ 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-TB-01",
-                        "text": "Cải tiến chuẩn bị thí nghiệm/STEM & bảo trì (3.5đ): Giảm sự cố giờ thực hành/sự kiện trên 3 điểm trường. [Minh chứng: Đăng ký với HT; nhật ký/quy trình; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến quy trình chuẩn bị thí nghiệm/STEM & bảo trì dự phòng giảm sự cố trên 3 điểm trường.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-TB-02",
-                        "text": "Tối ưu chi phí linh kiện/vận hành (3.5đ): Kéo dài tuổi thọ thiết bị, tiết kiệm chi phí. [Minh chứng: Bảng đối chiếu/xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-TB-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Tối ưu chi phí linh kiện/vận hành; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_thuvien_thietbi": {
-            "group": "Nhóm 6 – Kiêm nhiệm Thư viện – Thiết bị | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; vận hành đồng bộ 2 mảng hoặc thiết bị đơn lẻ & lan tỏa).",
+            "group": "Nhóm 6 – Kiêm nhiệm Thư viện – Thiết bị",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): vận hành đồng bộ 2 mảng (hoặc thiết bị đơn lẻ) & lan tỏa.",
             "items": [
                   {
                         "id": "XS-TVTB-01",
-                        "text": "Cải tiến đồng bộ sách – thiết bị – STEM (3.5đ): Rút ngắn thời gian xử lý, tăng mức độ khai thác thực tế. [Minh chứng: Đăng ký với HT; sản phẩm/quy trình; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến quy trình quản lý sách/TBDH/STEM rút ngắn thời gian & tăng mức độ khai thác thực tế.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-TVTB-02",
-                        "text": "Tối ưu hiệu quả & tiết kiệm (3.5đ): Giảm sai sót/hư hỏng trên 3 điểm trường. [Minh chứng: Biên bản kiểm kê & xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-TVTB-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; xử lý trọn vẹn việc đột xuất, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_quantri": {
-            "group": "Nhóm 6 – Quản trị công sở | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; cảnh quan/an toàn/sửa chữa chủ động & tiết kiệm 3 điểm trường).",
+            "group": "Nhóm 6 – Nhân viên Quản trị công sở",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): cảnh quan/an toàn/sửa chữa chủ động & tiết kiệm 3 điểm trường.",
             "items": [
                   {
                         "id": "XS-QT-01",
-                        "text": "Cải tiến bảo trì CSVC, PCCC & cảnh quan (3.5đ): Xử lý sự cố nhanh, khuôn viên sạch đẹp trên 3 điểm trường. [Minh chứng: Đăng ký với HT; nhật ký/biên bản; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến quy trình bảo trì CSVC, PCCC, vệ sinh – cảnh quan 3 điểm trường được BGH công nhận.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-QT-02",
-                        "text": "Tối ưu chi phí sửa chữa (3.5đ): Giảm phát sinh ngoài dự toán, an toàn tuyệt đối. [Minh chứng: Bảng đối chiếu/xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-QT-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Tối ưu chi phí sửa chữa; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "nv_htkt": {
-            "group": "Nhóm 6 – Hỗ trợ giáo dục người khuyết tật | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (trần ≤ 20%; hỗ trợ hòa nhập hiệu quả, an toàn & có minh chứng tiến bộ).",
+            "group": "Nhóm 6 – Hỗ trợ giáo dục người khuyết tật",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): hỗ trợ hòa nhập hiệu quả, an toàn & có minh chứng tiến bộ.",
             "items": [
                   {
                         "id": "XS-HTKT-01",
-                        "text": "Cải tiến học liệu/phương pháp hỗ trợ HS khuyết tật (3.5đ): Chuyển biến rõ rệt, an toàn tuyệt đối. [Minh chứng: Đăng ký với HT; nhật ký/kế hoạch cá nhân; xác nhận BGH].",
-                        "pts": 3.5
+                        "text": "Cải tiến học liệu/phương pháp hỗ trợ HS khuyết tật có chuyển biến rõ rệt, an toàn tuyệt đối.",
+                        "pts": 5.0
                   },
                   {
                         "id": "XS-HTKT-02",
-                        "text": "Tối ưu phối hợp 3 điểm trường (3.5đ): Phối hợp chặt chẽ GVCN/Y tế/PH, tiết kiệm học liệu. [Minh chứng: Xác nhận BGH].",
-                        "pts": 3.5
-                  },
-                  {
-                        "id": "XS-HTKT-03",
-                        "text": "Nhân rộng & chủ động gánh vác (3.0đ): Chia sẻ cách làm; xử lý trọn vẹn việc đột xuất, không phản ánh tiêu cực. [Minh chứng: Xác nhận HT, BGH & đồng nghiệp].",
-                        "pts": 3.0
+                        "text": "Chia sẻ cách làm & phối hợp đồng bộ 3 điểm trường, không đùn đẩy, không phản ánh tiêu cực.",
+                        "pts": 5.0
                   }
             ]
       },
       "bgh_ht": {
-            "group": "Người đứng đầu đơn vị (Hiệu trưởng) | Tổng Phần III: 10.0đ",
+            "group": "Người đứng đầu đơn vị (Hiệu trưởng)",
             "rule": "NĐ 233/2026/NĐ-CP (Điều 12): mức xếp loại của người đứng đầu không cao hơn mức xếp loại của đơn vị.",
             "items": [
                   {
                         "id": "XS-HT-01",
-                        "text": "Điều hành 3 điểm trường & chuyển đổi số/KPI (5.0đ): Hoàn thành vượt chỉ tiêu kế hoạch, vận hành KPI minh bạch. [Minh chứng: Báo cáo tổng kết & kết quả kiểm tra cấp trên].",
+                        "text": "Điều hành thống nhất 3 điểm trường; hoàn thành vượt chỉ tiêu kế hoạch & chuyển đổi số/KPI.",
                         "pts": 5.0
                   },
                   {
                         "id": "XS-HT-02",
-                        "text": "Công khai, đoàn kết & kỷ cương (5.0đ): Không khiếu nại/vi phạm kỷ luật, giữ vững đoàn kết nội bộ. [Minh chứng: Biên bản hội nghị/giám sát & xác nhận đơn vị].",
+                        "text": "Công khai minh bạch, đoàn kết nội bộ vững mạnh, không có khiếu nại/vi phạm kỷ luật.",
                         "pts": 5.0
                   }
             ]
       },
       "bgh_pht": {
-            "group": "Nhóm 8 – Viên chức quản lý (Phó Hiệu trưởng) | Tổng Phần III: 10.0đ",
-            "rule": "NĐ 233/2026/NĐ-CP (kiểm soát trần ≤ 20%/tổ; không đùn đẩy trách nhiệm lên HT).",
+            "group": "Nhóm 8 – Viên chức quản lý (Phó Hiệu trưởng)",
+            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), kiểm soát trần ≤ 20%/tổ): kỷ cương, chất lượng thực chất theo cấp học, đoàn kết, sáng kiến & tiết kiệm CSVC.",
             "items": [
                   {
                         "id": "XS-PHT-01",
-                        "text": "Kỷ cương, nề nếp, an toàn & điều phối thông tin (3.5đ): Không bạo lực/vi phạm đạo đức; giải quyết vướng mắc tại chỗ trước khi lên HT. [Minh chứng: Kiểm tra định kỳ/đột xuất của HT; tổng hợp giải đáp cuối tháng].",
-                        "pts": 3.5
+                        "text": "Kỷ cương, nề nếp, an toàn trường học tại điểm trường phụ trách (không bạo lực/vi phạm đạo đức); điều hành thông tin thông suốt, giải quyết tại chỗ.",
+                        "pts": 4.0
                   },
                   {
                         "id": "XS-PHT-02",
-                        "text": "Chất lượng thực chất theo cấp học & sáng kiến (3.5đ): TH không HS yếu (trừ hồ sơ đặc biệt); THCS vượt chỉ tiêu thi vào THPT; có sáng kiến/SKKN lan tỏa. [Minh chứng: Kết quả kiểm tra của HT; đăng ký sáng kiến với HT].",
-                        "pts": 3.5
+                        "text": "Chất lượng thực chất theo cấp học (TH: không HS yếu trừ hồ sơ đặc biệt; THCS: vượt chỉ tiêu thi vào THPT); đoàn kết nội bộ & sáng kiến quản lý lan tỏa.",
+                        "pts": 3.0
                   },
                   {
                         "id": "XS-PHT-03",
-                        "text": "Đoàn kết, kiểm soát trần ≤ 20% & tiết kiệm CSVC (3.0đ): Bình xét công tâm, không thất thoát/lãng phí CSVC. [Minh chứng: Kết quả thi đua các Tổ CM; biên bản kiểm kê CSVC].",
+                        "text": "Kiểm soát trần ≤ 20% các tổ CM công tâm, minh bạch; quản lý CSVC không thất thoát, lãng phí, tiết kiệm kinh phí.",
                         "pts": 3.0
                   }
             ]
       }
 };
+
+    function getPartIIIConfig(roleKey) {
+      return PART_III_EXCELLENCE_BY_ROLE[roleKey] || {
+        group: "Tiêu chí vượt trội (NĐ 233/2026/NĐ-CP)",
+        rule: "Trần ≤ 20% theo nhóm nhiệm vụ tương đồng; bắt buộc có 01–02 minh chứng vượt trội thực chất.",
+        items: BONUS_KPI_LIST
+      };
+    }
+
+    function renderBonusBoxForCurrentRole() {
+      const cfg = getPartIIIConfig(currentRoleKey);
+      const tbody = document.getElementById("kpiTableBody");
+      const bonusSection = document.querySelector("#module-eval .bonus-box")?.closest("section.card");
+      if (!tbody) return;
+
+      // Remove old panel if any
+      const oldPanel = document.getElementById("partIIIExcellencePanel");
+      if (oldPanel) oldPanel.remove();
+
+      // Remove previously injected Phần III rows in tbody
+      tbody.querySelectorAll("tr.part3-row, tr.part3-header-row").forEach(tr => tr.remove());
+
+      // Check flow columns currently visible from header
+      const thLead = document.getElementById("th-lead");
+      const thBgh = document.getElementById("th-bgh");
+      const showLead = thLead ? thLead.style.display !== "none" : true;
+      const showBgh = thBgh ? thBgh.style.display !== "none" : true;
+      const colSpanAll = 5 + (showLead ? 1 : 0) + (showBgh ? 1 : 0);
+
+      // Insert Phần III header row
+      const hdrTr = document.createElement("tr");
+      hdrTr.className = "part3-header-row";
+      hdrTr.innerHTML = `
+        <td colspan="${colSpanAll}" style="background:#fff7ed; color:#9a3412; font-weight:800; border-top:2px solid #ea580c; border-bottom:1px solid #fdba74;">
+          <i class="fa-solid fa-crown"></i> PHẦN III: TIÊU CHÍ VƯỢT TRỘI (10.0 ĐIỂM – NĐ 233/2026/NĐ-CP) — ${cfg.group}
+          <div style="font-size:0.76rem; font-weight:600; color:#7c2d12; margin-top:3px;">${cfg.rule}</div>
+        </td>
+      `;
+      tbody.appendChild(hdrTr);
+
+      // Insert each Phần III item with identical structure to Phần I & II (including evidence link + file attach)
+      (cfg.items || []).forEach((it, idx) => {
+        const p3Key = "P3_" + it.id;
+        const scObj = currentScores[p3Key] || { self: "", lead: "", bgh: "", note: "", files: [] };
+        const tr = document.createElement("tr");
+        tr.className = "part3-row";
+        const filesHtml = (scObj.files || []).map((fn, fIdx) => `
+          <span class="file-tag">
+            <span class="file-tag-name" title="${fn}">${fn}</span>
+            <span class="file-tag-remove" onclick="removeEvidenceFile('${p3Key}', ${fIdx})">&times;</span>
+          </span>
+        `).join("");
+
+        let cells = `
+          <td style="text-align:center;"><span class="badge-code" style="background:#fff7ed; color:#9a3412; border-color:#fdba74;">${it.id}</span></td>
+          <td>
+            <div style="font-weight:700; color:#0f172a;">${it.text}</div>
+            <div class="rule-note" style="border-left-color:#ea580c;">Hồ sơ minh chứng bắt buộc: ${cfg.rule}</div>
+          </td>
+          <td style="text-align:center; font-weight:800; color:#9a3412;">${Number(it.pts || 0).toFixed(1)}</td>
+          <td style="text-align:center;">
+            <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score" value="""}"
+              oninput="updateCriteriaScore('${p3Key}', 'self', this.value, ${it.pts})">
+          </td>
+        `;
+        if (showLead) {
+          cells += `
+            <td style="text-align:center;">
+              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-lead" value="""}"
+                oninput="updateCriteriaScore('${p3Key}', 'lead', this.value, ${it.pts})">
+            </td>
+          `;
+        }
+        if (showBgh) {
+          cells += `
+            <td style="text-align:center;">
+              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-bgh" value="""}"
+                oninput="updateCriteriaScore('${p3Key}', 'bgh', this.value, ${it.pts})">
+            </td>
+          `;
+        }
+        cells += `
+          <td>
+            <div class="evidence-cell">
+              <input type="text" class="input-text-sm" placeholder="Link Drive / mô tả minh chứng..." value="${scObj.note || ""}"
+                oninput="updateCriteriaNote('${p3Key}', this.value)">
+              <div class="file-attach-wrapper">
+                <label class="btn-attach-file">
+                  <i class="fa-solid fa-paperclip"></i> Đính kèm tệp
+                  <input type="file" multiple onchange="handleEvidenceFiles('${p3Key}', this.files)">
+                </label>
+                <div class="file-badge-list">${filesHtml}</div>
+              </div>
+            </div>
+          </td>
+        `;
+        tr.innerHTML = cells;
+        tbody.appendChild(tr);
+      });
+
+      // Ensure Phần IV (Bonus) stays below Phần III
+      if (bonusSection && bonusSection.parentNode) {
+        bonusSection.parentNode.appendChild(bonusSection);
+      }
+    }
+
+
+    let currentGroupCategory = "chuyenmon";
+    let currentRoleKey = "gv_tieuhoc";
+    let currentScores = {};
+    let activeBonuses = new Set();
+    let currentAuthRole = "vc"; // 'vc' | 'tt' | 'bgh'
+
+    window.addEventListener("DOMContentLoaded", () => {
+      populateStaffDropdowns();
+      loadCustomCriteriaConfig();
+      populateVTVLDropdowns();
+      renderVTVLSummaryTable();
+      updatePrintDate();
+      const isFromUrl = checkUrlWorkflow();
+      if (!isFromUrl) {
+        loadSavedData();
+      }
+      syncCategoryFromRoleKey(currentRoleKey);
+      checkPortalAuthOnLoad();
+      handleNameChange(document.getElementById("empName").value);
+      updateAuthUI();
+      renderApp();
+    });
+
+    function compareVietnameseFullName(fullA, fullB) {
+      const cleanA = (fullA || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const cleanB = (fullB || "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+      const partsA = cleanA.split(/\s+/);
+      const partsB = cleanB.split(/\s+/);
+      const firstA = partsA.pop() || "";
+      const firstB = partsB.pop() || "";
+      const cmpFirst = firstA.localeCompare(firstB, 'vi', { sensitivity: 'base' });
+      if (cmpFirst !== 0) return cmpFirst;
+      return (fullA || "").trim().localeCompare((fullB || "").trim(), 'vi', { sensitivity: 'base' });
+    }
+
+    function sortVietnameseNames(list) {
+      return [...list].sort(compareVietnameseFullName);
+    }
+
+    function populateStaffDropdowns() {
+      const portalSel = document.getElementById("portalUserSelect");
+      const appSel = document.getElementById("empName");
+      const sortedNames = sortVietnameseNames(STAFF_NAMES);
+      const opts = sortedNames.map(n => `<option value="${n}" ${n === "Nguyễn Thị Thu Trà" ? "selected" : ""}>${n}</option>`).join("");
+      if (portalSel) portalSel.innerHTML = opts;
+      if (appSel) appSel.innerHTML = opts;
+    }
+
+    function loadCustomCriteriaConfig() {
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V27");
+      if (saved) {
+        try {
+          KPI_ROLES = JSON.parse(saved);
+        } catch (e) {
+          KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
+        }
+      }
+    }
+
+    function populateVTVLDropdowns() {
+      // Dropdown cấu hình
+      const cfgSel = document.getElementById("configRoleSelect");
+      if (cfgSel) {
+        cfgSel.innerHTML = BIEU_C1_LIST.map((item, idx) =>
+          `<option value="${item.roleKey}">${idx + 1}. [${item.code}] ${item.name}</option>`
+        ).join("");
+      }
+      updateVTVLPositionSelect();
+    }
+
+    function updateVTVLPositionSelect() {
+      const posSel = document.getElementById("vtvlPositionSelect");
+      if (!posSel) return;
+      const filtered = BIEU_C1_LIST.filter(x => x.category === currentGroupCategory);
+      posSel.innerHTML = filtered.map(item =>
+        `<option value="${item.roleKey}" ${item.roleKey === currentRoleKey ? "selected" : ""}>[${item.code}] ${item.name} (Nhu cầu: ${item.demand} | Hiện có: ${item.actual})</option>`
+      ).join("");
+      updateVTVLMetaPill();
+    }
+
+    function updateVTVLMetaPill() {
+      const found = BIEU_C1_LIST.find(x => x.roleKey === currentRoleKey);
+      const pill = document.getElementById("vtvlMetaDisplay");
+      if (found && pill) {
+        pill.innerHTML = `<i class="fa-solid fa-barcode"></i> Mã VTVL: ${found.code} | Tổng giờ/năm: ${found.totalHours}h | Định mức: 1.904h/năm`;
+      }
+    }
+
+    function syncCategoryFromRoleKey(rKey) {
+      const found = BIEU_C1_LIST.find(x => x.roleKey === rKey);
+      if (found) {
+        currentGroupCategory = found.category;
+        document.querySelectorAll(".object-pill").forEach(el => el.classList.remove("active"));
+        const tab = document.getElementById(`tab-${currentGroupCategory}`);
+        if (tab) tab.classList.add("active");
+        updateVTVLPositionSelect();
+      }
+    }
+
+    function switchGroupCategory(cat) {
+      currentGroupCategory = cat;
+      document.querySelectorAll(".object-pill").forEach(el => el.classList.remove("active"));
+      document.getElementById(`tab-${cat}`).classList.add("active");
+
+      const firstInCat = BIEU_C1_LIST.find(x => x.category === cat);
+      if (firstInCat) {
+        currentRoleKey = firstInCat.roleKey;
+        document.getElementById("empPosition").value = `${firstInCat.name} (${firstInCat.code})`;
+        if (cat === "lanhdao") {
+          document.getElementById("empDepartment").value = "Ban Giám hiệu";
+          handleDepartmentChange("Ban Giám hiệu");
+        } else if (cat === "hotro") {
+          document.getElementById("empDepartment").value = "Tổ Văn phòng";
+          handleDepartmentChange("Tổ Văn phòng");
+        }
+      }
+      updateVTVLPositionSelect();
+      initDefaultScores();
+      renderApp();
+      autoSave();
+    }
+
+    function switchSpecificVTVL(roleKey) {
+      currentRoleKey = roleKey;
+      const found = BIEU_C1_LIST.find(x => x.roleKey === roleKey);
+      if (found) {
+        document.getElementById("empPosition").value = `${found.name} (${found.code})`;
+      }
+      updateVTVLMetaPill();
+      initDefaultScores();
+      renderApp();
+      autoSave();
+    }
+
+    function renderVTVLSummaryTable() {
+      const tbody = document.getElementById("vtvlSummaryTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = BIEU_C1_LIST.map(item => `
+        <tr>
+          <td style="text-align:center; font-weight:700;">${item.stt}</td>
+          <td><span class="badge-code">${item.code}</span></td>
+          <td><strong style="color:#0f172a;">${item.name}</strong></td>
+          <td>${item.group}</td>
+          <td style="text-align:right; font-weight:700; color:var(--green-dark);">${item.totalHours}</td>
+          <td style="text-align:center; font-weight:700;">${item.demand}</td>
+          <td style="text-align:center; font-weight:700; color:var(--orange-main);">${item.actual}</td>
+          <td style="font-size:0.82rem; color:#475569;">${item.note}</td>
+          <td style="text-align:center;">
+            <button class="btn btn-green-primary" style="padding:5px 10px; font-size:0.78rem;" onclick="jumpToVTVLEval('${item.roleKey}')">
+              <i class="fa-solid fa-pen-to-square"></i> Chấm KPI
+            </button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function jumpToVTVLEval(roleKey) {
+      syncCategoryFromRoleKey(roleKey);
+      switchSpecificVTVL(roleKey);
+      switchMainModule("eval");
+    }
+
+    // ============================================================
+    // QUẢN TRỊ & XÁC THỰC NGƯỜI DÙNG (3 VAI TRÒ)
+    // ============================================================
+    function selectPortalAuthRole(role) {
+      currentAuthRole = role;
+      document.querySelectorAll(".portal-auth-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById(`authrole-${role}`);
+      if (btn) btn.classList.add("active");
+
+      const portalSel = document.getElementById("portalUserSelect");
+      if (!portalSel) return;
+
+      let allowedList = STAFF_NAMES;
+      if (role === "tt") {
+        allowedList = Object.values(DEPT_LEADERS).filter(n => n !== "Bùi Thị Thanh Hoàn");
+      } else if (role === "tk") {
+        allowedList = THU_KY_NAMES;
+      } else if (role === "bgh") {
+        allowedList = BGH_NAMES;
+      }
+
+      const sortedAllowed = sortVietnameseNames(allowedList);
+      portalSel.innerHTML = sortedAllowed.map(n => `<option value="${n}">${n}</option>`).join("");
+      if (sortedAllowed.length > 0) {
+        const defaultName = (role === "vc" && sortedAllowed.includes("Nguyễn Thị Thu Trà")) ? "Nguyễn Thị Thu Trà" : sortedAllowed[0];
+        portalSel.value = defaultName;
+        syncPortalUserToApp(defaultName);
+      }
+    }
+
+    function togglePortalPwdVisibility() {
+      const pwdInput = document.getElementById("portalPasswordInput");
+      const toggleIcon = document.getElementById("portalPwdToggle");
+      if (!pwdInput) return;
+      if (pwdInput.type === "password") {
+        pwdInput.type = "text";
+        toggleIcon.className = "fa-solid fa-eye-slash portal-toggle-pwd";
+      } else {
+        pwdInput.type = "password";
+        toggleIcon.className = "fa-solid fa-eye portal-toggle-pwd";
+      }
+    }
+
+    function syncPortalUserToApp(name) {
+      const appEmpSelect = document.getElementById("empName");
+      if (appEmpSelect) {
+        appEmpSelect.value = name;
+        handleNameChange(name);
+      }
+    }
+
+    function submitPortalLogin() {
+      const pwdInput = document.getElementById("portalPasswordInput");
+      const errBox = document.getElementById("portalErrorBox");
+      const errText = document.getElementById("portalErrorText");
+      const pwd = pwdInput ? pwdInput.value.trim() : "";
+
+      const expectedPwd = ROLE_PASSWORDS[currentAuthRole];
+      if (pwd !== expectedPwd) {
+        errBox.style.display = "flex";
+        errText.textContent = "MẬT KHẨU KHÔNG ĐÚNG với vai trò đã chọn! Vui lòng kiểm tra lại.";
+        pwdInput.focus();
+        return;
+      }
+
+      errBox.style.display = "none";
+      localStorage.setItem("KPI_915_AUTH", "LOGGED_IN");
+      localStorage.setItem("KPI_915_AUTH_ROLE", currentAuthRole);
+
+      const chosenUser = document.getElementById("portalUserSelect")?.value;
+      if (chosenUser) {
+        localStorage.setItem("KPI_915_LOGGED_USER", chosenUser);
+        document.getElementById("empName").value = chosenUser;
+        handleNameChange(chosenUser);
+        document.getElementById("headerCurrentUserDisplay").textContent = chosenUser;
+
+        if (currentAuthRole === "tt") {
+          const foundDept = Object.keys(DEPT_LEADERS).find(d => DEPT_LEADERS[d] === chosenUser);
+          if (foundDept) {
+            document.getElementById("empDepartment").value = foundDept;
+            handleDepartmentChange(foundDept);
+          }
+        }
+      }
+
+      updateAuthUI();
+      document.getElementById("portalLoginOverlay").classList.add("hidden");
+      renderApp();
+    }
+
+    function updateAuthUI() {
+      const badge = document.getElementById("headerAuthRoleBadge");
+      const btnShareText = document.getElementById("btnShareLeadText");
+      const leadComment = document.getElementById("leadCommentInput");
+      const bghComment = document.getElementById("bghCommentInput");
+
+      const s1 = document.getElementById("step-ind-1");
+      const s2 = document.getElementById("step-ind-2");
+      const s3 = document.getElementById("step-ind-3");
+
+      const posVal = (document.getElementById("empPosition")?.value || "").toLowerCase();
+      const isLeadPos = posVal.includes("tổ trưởng") || posVal.includes("to truong");
+
+      if (currentAuthRole === "vc") {
+        badge.textContent = "Viên chức / NLĐ";
+        badge.style.background = "#0284c7";
+        btnShareText.textContent = isLeadPos ? "Gửi link cho BGH" : "Gửi link cho Tổ trưởng";
+        if (leadComment) leadComment.setAttribute("readonly", true);
+        if (bghComment) bghComment.setAttribute("readonly", true);
+        if (s1 && s2 && s3) { s1.className = "tn-step active"; s2.className = "tn-step"; s3.className = "tn-step"; }
+      } else if (currentAuthRole === "tt") {
+        badge.textContent = "Tổ trưởng CM";
+        badge.style.background = "#ea580c";
+        btnShareText.textContent = "Gửi link cho BGH";
+        if (leadComment) leadComment.removeAttribute("readonly");
+        if (bghComment) bghComment.setAttribute("readonly", true);
+        if (s1 && s2 && s3) { s1.className = "tn-step done"; s2.className = "tn-step active"; s3.className = "tn-step"; }
+      } else {
+        badge.textContent = "Ban Giám hiệu";
+        badge.style.background = "#15803d";
+        btnShareText.textContent = "Gửi kết quả cho Thư ký";
+        if (leadComment) leadComment.removeAttribute("readonly");
+        if (bghComment) bghComment.removeAttribute("readonly");
+        if (s1 && s2 && s3) { s1.className = "tn-step done"; s2.className = "tn-step done"; s3.className = "tn-step active"; }
+      }
+    }
+
+    function checkPortalAuthOnLoad() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const isWorkflowLink = urlParams.get("mode") && urlParams.get("d");
+      const isAuthed = localStorage.getItem("KPI_915_AUTH") === "LOGGED_IN";
+      const savedRole = localStorage.getItem("KPI_915_AUTH_ROLE");
+      const savedUser = localStorage.getItem("KPI_915_LOGGED_USER");
+
+      if (savedRole && !isWorkflowLink) {
+        currentAuthRole = savedRole;
+        selectPortalAuthRole(savedRole);
+        if (savedUser) {
+          const portalSel = document.getElementById("portalUserSelect");
+          if (portalSel && Array.from(portalSel.options).some(o => o.value === savedUser)) {
+            portalSel.value = savedUser;
+          }
+          const appEmpSel = document.getElementById("empName");
+          if (appEmpSel) {
+            appEmpSel.value = savedUser;
+          }
+          if (savedRole === "tt") {
+            const foundDept = Object.keys(DEPT_LEADERS).find(d => DEPT_LEADERS[d] === savedUser);
+            if (foundDept) {
+              document.getElementById("empDepartment").value = foundDept;
+              handleDepartmentChange(foundDept);
+            }
+          }
+        }
+        updateAuthUI();
+      }
+
+      const overlay = document.getElementById("portalLoginOverlay");
+      if (isWorkflowLink || isAuthed) {
+        overlay.classList.add("hidden");
+        const activeUser = savedUser || document.getElementById("empName").value;
+        document.getElementById("headerCurrentUserDisplay").textContent = activeUser;
+      } else {
+        overlay.classList.remove("hidden");
+      }
+    }
+
+    function logoutPortal() {
+      showCustomConfirm("Đồng chí có chắc chắn muốn đăng xuất và quay lại Màn hình Đăng nhập?", () => {
+        localStorage.removeItem("KPI_915_AUTH");
+        document.getElementById("portalLoginOverlay").classList.remove("hidden");
+        document.getElementById("portalPasswordInput").value = "";
+      });
+    }
+
+    // ============================================================
+    // ĐIỀU HƯỚNG 4 PHÂN HỆ CHỨC NĂNG
+    // ============================================================
+    function switchMainModule(mod) {
+      // Kiểm tra phân quyền khi bấm các chức năng quản lý trên thanh công cụ
+      if (currentAuthRole === "vc" && (mod === "config" || mod === "report" || mod === "cloud")) {
+        showCustomModal(`<div style="text-align:center; padding:8px 0;">
+          <i class="fa-solid fa-lock" style="font-size:2.2rem; color:#dc2626; margin-bottom:10px;"></i><br>
+          <strong style="font-size:1.02rem; color:#991b1b;">Bạn chưa được cấp quyền hoặc không phải đối tượng sử dụng chức năng này</strong>
+        </div>`);
+        return;
+      }
+      if ((currentAuthRole === "tt" || currentAuthRole === "tk") && (mod === "config" || mod === "cloud")) {
+        showCustomModal(`<div style="text-align:center; padding:8px 0;">
+          <i class="fa-solid fa-lock" style="font-size:2.2rem; color:#dc2626; margin-bottom:10px;"></i><br>
+          <strong style="font-size:1.02rem; color:#991b1b;">Bạn chưa được cấp quyền hoặc không phải đối tượng sử dụng chức năng này</strong>
+        </div>`);
+        return;
+      }
+
+      document.querySelectorAll(".nav-module-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`nav-${mod}`).classList.add("active");
+
+      document.getElementById("module-eval").style.display = mod === "eval" ? "block" : "none";
+      document.getElementById("module-vtvl").style.display = mod === "vtvl" ? "block" : "none";
+      document.getElementById("module-config").style.display = mod === "config" ? "block" : "none";
+      document.getElementById("module-report").style.display = mod === "report" ? "block" : "none";
+      document.getElementById("module-cloud").style.display = mod === "cloud" ? "block" : "none";
+
+      if (mod === "config") renderConfigTable();
+      if (mod === "report") renderReportModule();
+    }
+
+    // ============================================================
+    // CẤU HÌNH DANH MỤC & TIÊU CHÍ KPI
+    // ============================================================
+    function renderConfigTable() {
+      const roleKey = document.getElementById("configRoleSelect").value;
+      const cfg = KPI_ROLES[roleKey];
+      const isBGH = currentAuthRole === "bgh";
+
+      const permBadge = document.getElementById("configPermissionBadge");
+      permBadge.innerHTML = isBGH
+        ? `<span class="rank-badge rank-a"><i class="fa-solid fa-unlock"></i> Quyền Ban Giám hiệu: Được phép chỉnh sửa</span>`
+        : `<span class="rank-badge rank-c"><i class="fa-solid fa-lock"></i> Chế độ Chỉ xem (Chỉ BGH mới được sửa)</span>`;
+
+      document.getElementById("btnAddCriteria").style.display = isBGH ? "inline-flex" : "none";
+      document.getElementById("btnResetCriteria").style.display = isBGH ? "inline-flex" : "none";
+      document.getElementById("btnSaveCriteria").style.display = isBGH ? "inline-flex" : "none";
+
+      const tbody = document.getElementById("configTableBody");
+      tbody.innerHTML = "";
+      let totalW = 0;
+
+      cfg.items.forEach((item, idx) => {
+        totalW += Number(item.max) || 0;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input type="text" class="form-control" style="padding:6px; font-weight:700; width:100%; font-size:0.78rem;" value="${item.code}" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaField('${roleKey}', ${idx}, 'code', this.value)"></td>
+          <td>
+            <select class="form-control" style="padding:6px; font-size:0.8rem; width:100%;" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaPillar('${roleKey}', ${idx}, this.value)">
+              <option value="1" ${item.pillar === 1 ? 'selected' : ''}>Phần I: Tiêu chí chung</option>
+              <option value="2" ${item.pillar === 2 ? 'selected' : ''}>Phần II: Nhiệm vụ VTVL</option>
+            </select>
+          </td>
+          <td>
+            <textarea rows="3" class="form-control" style="padding:6px; width:100%; resize:vertical; line-height:1.4;" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaField('${roleKey}', ${idx}, 'title', this.value)">${item.title}</textarea>
+          </td>
+          <td>
+            <textarea rows="3" class="form-control" style="padding:6px; font-size:0.8rem; width:100%; resize:vertical; line-height:1.4;" ${!isBGH ? 'disabled' : ''} onchange="updateCriteriaField('${roleKey}', ${idx}, 'note', this.value)">${item.note.replace(/<br>/g, '\n').replace(/<[^>]*>?/gm, '')}</textarea>
+          </td>
+          <td style="text-align:center; vertical-align:middle;"><input type="number" step="0.5" min="1" max="100" class="input-score" value="" ${!isBGH ? 'disabled' : ''} oninput="updateCriteriaWeight('${roleKey}', ${idx}, this.value)"></td>
+          <td style="text-align:center; vertical-align:middle;">
+            ${isBGH ? `<button class="btn btn-danger-outline" style="padding:5px 8px;" onclick="deleteCriteria('${roleKey}', ${idx})"><i class="fa-solid fa-trash"></i></button>` : '-'}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("configTotalWeight").textContent = totalW.toFixed(1);
+    }
+
+    function updateCriteriaField(roleKey, idx, field, val) {
+      KPI_ROLES[roleKey].items[idx][field] = val;
+    }
+
+    function updateCriteriaPillar(roleKey, idx, val) {
+      const p = parseInt(val);
+      KPI_ROLES[roleKey].items[idx].pillar = p;
+      KPI_ROLES[roleKey].items[idx].pillarName = p === 1
+        ? "PHẦN I: TIÊU CHÍ CHUNG (30 ĐIỂM)"
+        : `PHẦN II: NHIỆM VỤ CHUYÊN MÔN THEO VTVL (${KPI_ROLES[roleKey].vtvlCode} - 70 ĐIỂM)`;
+    }
+
+    function updateCriteriaWeight(roleKey, idx, val) {
+      KPI_ROLES[roleKey].items[idx].max = parseFloat(val) || 0;
+      let totalW = 0;
+      KPI_ROLES[roleKey].items.forEach(it => totalW += Number(it.max) || 0);
+      document.getElementById("configTotalWeight").textContent = totalW.toFixed(1);
+    }
+
+    function addNewCriteria() {
+      const roleKey = document.getElementById("configRoleSelect").value;
+      const count = KPI_ROLES[roleKey].items.length + 1;
+      KPI_ROLES[roleKey].items.push({
+        pillar: 2,
+        pillarName: `PHẦN II: NHIỆM VỤ CHUYÊN MÔN THEO VTVL (${KPI_ROLES[roleKey].vtvlCode} - 70 ĐIỂM)`,
+        code: `NV.BS.${count < 10 ? '0' + count : count}`,
+        title: "Nhiệm vụ bổ sung theo phân công của Hiệu trưởng",
+        max: 5,
+        note: "Mô tả công việc và sản phẩm đầu ra cần đạt."
+      });
+      renderConfigTable();
+    }
+
+    function deleteCriteria(roleKey, idx) {
+      KPI_ROLES[roleKey].items.splice(idx, 1);
+      renderConfigTable();
+    }
+
+    function saveCriteriaConfig() {
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V27", JSON.stringify(KPI_ROLES));
+      renderApp();
+      showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
+    }
+
+    function resetCriteriaToDefault() {
+      showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
+        KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V27");
+        renderConfigTable();
+        renderApp();
+        showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
+      });
+    }
+
+    // ============================================================
+    // CHẤM ĐIỂM, KÊ KHAI SẢN PHẨM & TỰ ĐỘNG XẾP LOẠI 4 MỨC
+    // ============================================================
+    function handleNameChange(selectedName) {
+      document.getElementById("sigSelfName").textContent = selectedName || "...";
+      const _lu1 = localStorage.getItem("KPI_915_LOGGED_USER"); document.getElementById("headerCurrentUserDisplay").textContent = _lu1 || selectedName || "...";
+
+      // Tự động gắn đúng Tổ chuyên môn / Bộ phận theo danh sách chuẩn
+      const mappedDept = STAFF_DEPT_MAP[(selectedName || "").trim()];
+      const deptSel = document.getElementById("empDepartment");
+      if (mappedDept && deptSel && deptSel.value !== mappedDept) {
+        deptSel.value = mappedDept;
+        const leadInput = document.getElementById("leadApproverName");
+        if (leadInput && DEPT_LEADERS[mappedDept]) {
+          leadInput.value = DEPT_LEADERS[mappedDept];
+        }
+      }
+
+      if (selectedName === "Bùi Thị Thanh Hoàn" && currentRoleKey !== "bgh_ht") {
+        syncCategoryFromRoleKey("bgh_ht");
+        switchSpecificVTVL("bgh_ht");
+        return;
+      }
+      if (PHT_NAMES.includes(selectedName) && currentRoleKey !== "bgh_pht") {
+        syncCategoryFromRoleKey("bgh_pht");
+        switchSpecificVTVL("bgh_pht");
+        return;
+      }
+      if (selectedName === "Trịnh Ngọc Bích" && currentRoleKey !== "nv_thietbi") {
+        syncCategoryFromRoleKey("nv_thietbi");
+        switchSpecificVTVL("nv_thietbi");
+        return;
+      }
+      if (selectedName === "Nguyễn Thị Minh Phượng" && currentRoleKey !== "gv_thcs") {
+        syncCategoryFromRoleKey("gv_thcs");
+        switchSpecificVTVL("gv_thcs");
+        return;
+      }
+
+      updateAuthUI();
+      renderApp();
+      autoSave();
+    }
+
+    function handleDepartmentChange(deptName) {
+      const leadInput = document.getElementById("leadApproverName");
+      if (leadInput && DEPT_LEADERS[deptName]) {
+        leadInput.value = DEPT_LEADERS[deptName];
+      }
+      autoSave();
+    }
+
+    function handlePositionInputChange() {
+      updateAuthUI();
+      autoSave();
+    }
+
+    function initDefaultScores() {
+      currentScores = {};
+      activeBonuses.clear();
+      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
+      cfg.items.forEach(item => {
+        currentScores[item.code] = { qty: "", self: item.max, lead: '', bgh: '', note: "", files: [] };
+      });
+    }
+
+    function renderApp() {
+      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
+      document.getElementById("tableHeaderTitle").textContent = cfg.title;
+
+      const flowType = getEvaluationFlowType();
+      const showLeadCol = flowType === "full_3";
+      const showBghCol = flowType === "full_3" || flowType === "bgh_direct";
+      const totalCols = 5 + (showLeadCol ? 1 : 0) + (showBghCol ? 1 : 0);
+
+      // Ẩn/hiện tiêu đề cột bảng điểm
+      const thLead = document.getElementById("th-lead");
+      const thBgh = document.getElementById("th-bgh");
+      if (thLead) thLead.style.display = showLeadCol ? "" : "none";
+      if (thBgh) {
+        thBgh.style.display = showBghCol ? "" : "none";
+        thBgh.textContent = showLeadCol ? "3. BGH duyệt" : "2. BGH duyệt";
+      }
+
+      // Ẩn/hiện khung nhận xét & chữ ký tương ứng
+      const leadCommentPanel = document.getElementById("leadCommentPanel");
+      const bghCommentPanel = document.getElementById("bghCommentPanel");
+      const commentGrid = document.getElementById("commentBoxGrid");
+      if (leadCommentPanel) leadCommentPanel.style.display = showLeadCol ? "block" : "none";
+      if (bghCommentPanel) bghCommentPanel.style.display = showBghCol ? "block" : "none";
+      if (commentGrid) commentGrid.style.display = (showLeadCol || showBghCol) ? "grid" : "none";
+
+      const sigColLead = document.getElementById("sigColLead");
+      const sigColBgh = document.getElementById("sigColBgh");
+      const sigGrid = document.getElementById("signatureGrid");
+      updateSignatureApprovers();
+      if (sigColBgh) sigColBgh.style.display = showBghCol ? "block" : "none";
+      if (sigGrid) {
+        const sigCount = 1 + (showLeadCol ? 1 : 0) + (showBghCol ? 1 : 0);
+        sigGrid.style.gridTemplateColumns = `repeat(${sigCount}, 1fr)`;
+      }
+
+      // Ẩn/hiện các bước trên thanh quy trình
+      const step2 = document.getElementById("step-ind-2");
+      const step3 = document.getElementById("step-ind-3");
+      if (step2) step2.style.display = showLeadCol ? "flex" : "none";
+      if (step3) {
+        step3.style.display = showBghCol ? "flex" : "none";
+        const num3 = step3.querySelector(".tn-step-num");
+        if (num3) num3.textContent = showLeadCol ? "3" : "2";
+      }
+
+      const tbody = document.getElementById("kpiTableBody");
+      tbody.innerHTML = "";
+      let currentPillar = null;
+
+      // Quyền chỉnh sửa từng cột
+      const currentEmpName = document.getElementById("empName")?.value || "";
+      const loggedUser = localStorage.getItem("KPI_915_LOGGED_USER") || "";
+      const isEditingOwnSelf = (currentAuthRole === "vc" || currentAuthRole === "tt" || currentAuthRole === "tk") && (!loggedUser || loggedUser === currentEmpName);
+      const canEditSelf = isEditingOwnSelf || currentAuthRole === "bgh";
+      const canEditLead = showLeadCol && (currentAuthRole === "tt" || currentAuthRole === "bgh");
+      const assignedBghCampus = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUser.trim()] : null;
+      const isInBghScope = !assignedBghCampus || (getStaffCampus(currentEmpName) === assignedBghCampus && currentEmpName.trim() !== loggedUser.trim());
+      const canEditBgh = showBghCol && (currentAuthRole === "bgh") && isInBghScope;
+
+      cfg.items.forEach(item => {
+        if (item.pillar !== currentPillar) {
+          currentPillar = item.pillar;
+          const headerTr = document.createElement("tr");
+          headerTr.innerHTML = `
+            <td colspan="${totalCols}" style="background: #f8fafc; font-weight: 800; color: var(--green-dark); padding: 9px 12px; text-transform: uppercase; border-left: 4px solid var(--orange-main);">
+              <i class="fa-solid fa-bookmark" style="color: var(--orange-main); margin-right: 6px;"></i> ${item.pillarName}
+            </td>
+          `;
+          tbody.appendChild(headerTr);
+        }
+
+        if (!currentScores[item.code]) {
+          currentScores[item.code] = { qty: "", self: item.max, lead: '', bgh: '', note: "", files: [] };
+        }
+        const scoreObj = currentScores[item.code];
+        const tr = document.createElement("tr");
+
+        let filesHtml = "";
+        if (scoreObj.files && scoreObj.files.length > 0) {
+          filesHtml = scoreObj.files.map((f, fIdx) => {
+            if (f.uploading) {
+              return `
+                <span class="file-tag" style="background:#fef3c7; border-color:#fcd34d; color:#92400e;">
+                  <i class="fa-solid fa-spinner fa-spin"></i>
+                  <span class="file-tag-name" title="Đang tải lên Google Drive...">${f.name} (đang tải...)</span>
+                </span>
+              `;
+            }
+            const hasCloudLink = !!(f.driveUrl || (f.url && !f.url.startsWith("blob:")));
+            const tagStyle = hasCloudLink
+              ? "background:#dcfce7; border-color:#86efac; color:#166534;"
+              : "background:#fee2e2; border-color:#fca5a5; color:#991b1b;";
+            const iconCls = hasCloudLink ? "fa-brands fa-google-drive" : "fa-solid fa-triangle-exclamation";
+            const statusTitle = hasCloudLink
+              ? `${f.name} (Đã lưu trên Google Drive - Bấm để mở xem)`
+              : `${f.name} (Chưa lên Drive - Vui lòng đính kèm lại sau khi cập nhật Apps Script)`;
+            return `
+              <span class="file-tag" style="${tagStyle}">
+                <i class="${iconCls}"></i>
+                <span class="file-tag-name" title="${statusTitle}" onclick="previewFile('${item.code}', ${fIdx})">${f.name}</span>
+                ${canEditSelf ? `<span class="file-tag-remove" onclick="removeFile('${item.code}',${fIdx})">✕</span>` : ''}
+              </span>
+            `;
+          }).join("");
+        }
+
+        const qtyVal = scoreObj.qty || "";
+        const selfVal = (scoreObj.self !== undefined && scoreObj.self !== '') ? scoreObj.self : item.max;
+        const leadVal = (scoreObj.lead !== undefined) ? scoreObj.lead : '';
+        const bghVal = (scoreObj.bgh !== undefined) ? scoreObj.bgh : '';
+
+        const leadTdHtml = showLeadCol ? `
+          <td style="text-align: center; vertical-align: middle;">
+            <input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${canEditLead ? 'highlight-lead' : 'locked-score'}"
+              value="" placeholder="-" ${!canEditLead ? 'readonly' : ''}
+              oninput="handleScoreChange('${item.code}', 'lead', this.value, ${item.max})" />
+          </td>
+        ` : '';
+
+        const bghTdHtml = showBghCol ? `
+          <td style="text-align: center; vertical-align: middle;">
+            <input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${canEditBgh ? 'highlight-bgh' : 'locked-score'}"
+              value="" placeholder="-" ${!canEditBgh ? 'readonly' : ''}
+              oninput="handleScoreChange('${item.code}', 'bgh', this.value, ${item.max})" />
+          </td>
+        ` : '';
+
+        tr.innerHTML = `
+          <td style="text-align: center; vertical-align: middle;"><span class="badge-code">${item.code}</span></td>
+          <td>
+            <strong style="color: #0f172a; font-size: 0.9rem;">${item.title}</strong>
+            <div class="rule-note">${item.note}</div>
+          </td>
+          <td style="text-align: center; vertical-align: middle; font-weight: 800; color: #475569;">${item.max}</td>
+          <td style="text-align: center; vertical-align: middle;">
+            <input type="number" step="0.5" min="0" max="${item.max}" class="input-score ${!canEditSelf ? 'locked-score' : ''}"
+              value="" ${!canEditSelf ? 'readonly' : ''}
+              oninput="handleScoreChange('${item.code}', 'self', this.value, ${item.max})" />
+          </td>
+          ${leadTdHtml}
+          ${bghTdHtml}
+          <td style="vertical-align: middle;">
+            <div class="evidence-cell">
+              <input type="text" class="input-text-sm" placeholder="Link / Tên sản phẩm minh chứng..." value="${(scoreObj.note || '').replace(/"/g, '&quot;')}" ${!canEditSelf ? 'readonly style="background:#f8fafc;"' : ''} oninput="handleNoteChange('${item.code}', this.value)" />
+              <div class="file-attach-wrapper">
+                ${canEditSelf ? `
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                    <label class="btn-attach-file" title="Có thể chọn nhiều tệp cùng lúc hoặc bấm thêm nhiều lần">
+                      <i class="fa-solid fa-paperclip"></i> Đính kèm nhiều tệp
+                      <input type="file" multiple onchange="handleFileAttachment('${item.code}', this.files); this.value='';" />
+                    </label>
+                    ${(scoreObj.files && scoreObj.files.length > 0) ? `<span style="font-size:0.72rem; color:#047857; font-weight:700;">(${scoreObj.files.length} tệp)</span>` : ''}
+                  </div>
+                ` : ''}
+                <div class="file-badge-list">${filesHtml}</div>
+              </div>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const bonusContainer = document.getElementById("bonusListContainer");
+      bonusContainer.innerHTML = "";
+      BONUS_KPI_LIST.forEach(b => {
+        const isChecked = activeBonuses.has(b.id);
+        const itemDiv = document.createElement("div");
+        itemDiv.className = "bonus-item";
+        itemDiv.innerHTML = `
+          <input type="checkbox" id="chk-${b.id}" ${isChecked ? 'checked' : ''} onchange="toggleBonus('${b.id}')">
+          <label for="chk-${b.id}" style="cursor: pointer; flex: 1;">
+            <div class="bonus-item-desc">${b.text}</div>
+          </label>
+          <div class="bonus-pts">+${b.pts}đ</div>
+        `;
+        bonusContainer.appendChild(itemDiv);
+      });
+
+      calculateTotals();
+          renderBonusBoxForCurrentRole();
+          updateSignatureApprovers();
+    }
+
+    function handleQtyChange(code, val) {
+      if (!currentScores[code]) currentScores[code] = { qty: "", self: 0, lead: '', bgh: '', note: "", files: [] };
+      currentScores[code].qty = val;
+      autoSave();
+    }
+
+    function handleScoreChange(code, roleKey, val, maxVal) {
+      let num = val === '' ? '' : parseFloat(val);
+      if (num !== '' && isNaN(num)) num = 0;
+      if (num !== '' && num > maxVal) num = maxVal;
+      if (num !== '' && num < 0) num = 0;
+      if (!currentScores[code]) currentScores[code] = { qty: "", self: maxVal, lead: '', bgh: '', note: "", files: [] };
+      currentScores[code][roleKey] = num;
+      calculateTotals();
+      autoSave();
+    }
+
+    function handleNoteChange(code, val) {
+      if (!currentScores[code]) currentScores[code] = { qty: "", self: 0, lead: '', bgh: '', note: "", files: [] };
+      currentScores[code].note = val;
+      autoSave();
+    }
+
+    function toggleBonus(bonusId) {
+      if (activeBonuses.has(bonusId)) activeBonuses.delete(bonusId);
+      else activeBonuses.add(bonusId);
+      calculateTotals();
+      autoSave();
+    }
+
+    function compressImageIfNeeded(file) {
+      return new Promise((resolve) => {
+        if (!file.type || !file.type.startsWith("image/") || file.size <= 600 * 1024) {
+          const reader = new FileReader();
+          reader.onload = (ev) => resolve({ base64Data: ev.target.result, mimeType: file.type || "application/octet-stream" });
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+          return;
+        }
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxDim = 1400;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.78);
+          resolve({ base64Data: compressedDataUrl, mimeType: "image/jpeg" });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          const reader = new FileReader();
+          reader.onload = (ev) => resolve({ base64Data: ev.target.result, mimeType: file.type });
+          reader.readAsDataURL(file);
+        };
+        img.src = url;
+      });
+    }
+
+    async function handleFileAttachment(code, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      if (!currentScores[code]) currentScores[code] = { qty: "", self: '', lead: '', bgh: '', note: "", files: [] };
+      if (!currentScores[code].files) currentScores[code].files = [];
+      const filesArr = Array.from(fileList);
+
+      const empName = document.getElementById("empName")?.value || "Can_Bo_GV";
+      const evalPeriod = document.getElementById("evalPeriod")?.value || "Ky_Danh_Gia";
+
+      for (const file of filesArr) {
+        if (file.size > 15 * 1024 * 1024) {
+          showCustomModal(`⚠️ Tệp <strong>${file.name}</strong> vượt quá 15MB. Vui lòng nén nhỏ lại hoặc tải lên Google Drive cá nhân rồi dán link vào ô bên trên.`);
+          continue;
+        }
+
+        const blobUrl = URL.createObjectURL(file);
+        const fileEntry = {
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          localUrl: blobUrl,
+          driveUrl: "",
+          uploading: true
+        };
+        currentScores[code].files.push(fileEntry);
+        renderApp();
+
+        try {
+          const encoded = await compressImageIfNeeded(file);
+          if (encoded && encoded.base64Data && KPI_GAS_URL) {
+            const resp = await fetch(KPI_GAS_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "upload_file",
+                empName: empName,
+                evalPeriod: evalPeriod,
+                criteriaCode: code,
+                fileName: file.name,
+                mimeType: encoded.mimeType,
+                base64Data: encoded.base64Data
+              })
+            });
+            const resJson = await resp.json();
+            if (resJson && resJson.status === "ok" && resJson.driveUrl) {
+              fileEntry.driveUrl = resJson.driveUrl;
+              fileEntry.fileId = resJson.fileId;
+              fileEntry.uploading = false;
+            } else {
+              fileEntry.uploading = false;
+              fileEntry.uploadError = (resJson && resJson.message) ? resJson.message : "Chưa cập nhật Apps Script mới";
+            }
+          } else {
+            fileEntry.uploading = false;
+          }
+        } catch (err) {
+          fileEntry.uploading = false;
+          fileEntry.uploadError = err.message;
+        }
+
+        renderApp();
+        autoSave();
+      }
+    }
+
+    function removeFile(code, fIdx) {
+      currentScores[code].files.splice(fIdx, 1);
+      renderApp();
+      autoSave();
+    }
+
+    function previewFile(code, fIdx) {
+      const f = currentScores[code].files[fIdx];
+      if (!f) return;
+      if (f.driveUrl) {
+        window.open(f.driveUrl, "_blank");
+      } else if (f.localUrl) {
+        window.open(f.localUrl, "_blank");
+      } else if (f.url && !f.url.startsWith("blob:")) {
+        window.open(f.url, "_blank");
+      } else {
+        showCustomModal(`⚠️ Tệp <strong>${f.name}</strong> chưa được lưu lên Google Drive (do lúc đính kèm chưa cập nhật mã Apps Script hỗ trợ Drive hoặc mạng bị ngắt).<br><br>Vui lòng xóa tệp này đi (bấm dấu ✕) và đính kèm lại để hệ thống lưu link Google Drive vĩnh viễn cho Tổ trưởng & BGH cùng xem!`);
+      }
+    }
+
+    function calculateTotals() {
+      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
+      let p1 = 0, p2 = 0, maxP1 = 0, maxP2 = 0;
+      let hasUnder70 = false;
+
+      const flowType = getEvaluationFlowType();
+      let evalColKey = "self";
+      if (flowType === "ht_only") {
+        evalColKey = "self";
+      } else if (flowType === "bgh_direct") {
+        evalColKey = currentAuthRole === "bgh" ? "bgh" : "self";
+      } else {
+        evalColKey = currentAuthRole === "tt" ? "lead" : (currentAuthRole === "bgh" ? "bgh" : "self");
+      }
+
+      cfg.items.forEach(item => {
+        if (item.pillar === 1) maxP1 += item.max;
+        else maxP2 += item.max;
+
+        let sc = 0;
+        const val = currentScores[item.code]?.[evalColKey];
+        if (val !== undefined && val !== '') {
+          sc = parseFloat(val);
+        } else {
+          sc = currentScores[item.code]?.self !== '' ? parseFloat(currentScores[item.code].self || 0) : item.max;
+        }
+
+        if (sc < item.max * 0.7) hasUnder70 = true;
+        if (item.pillar === 1) p1 += sc;
+        else p2 += sc;
+      });
+
+      let bonusScore = 0;
+      BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonusScore += b.pts; });
+      if (bonusScore > 10) bonusScore = 10;
+
+      const finalTotal = Math.min(110, p1 + p2 + bonusScore);
+
+      document.getElementById("val-col1").textContent = p1.toFixed(1);
+      document.getElementById("max-col1").textContent = maxP1;
+      document.getElementById("val-col2").textContent = p2.toFixed(1);
+      document.getElementById("max-col2").textContent = maxP2;
+      document.getElementById("max-total-base").textContent = maxP1 + maxP2;
+      document.getElementById("val-bonus").textContent = bonusScore.toFixed(1);
+      document.getElementById("bonusScoreText").textContent = bonusScore.toFixed(1);
+      document.getElementById("val-total").textContent = finalTotal.toFixed(1);
+
+      const badge = document.getElementById("badge-rank");
+      let rank = "", badgeClass = "";
+
+      if (finalTotal >= 90) {
+        if (hasUnder70) {
+          rank = "Mức 2: Tốt (hạ bậc do tiêu chí < 70%)";
+          badgeClass = "rank-b";
+        } else {
+          rank = "Mức 1: Xuất sắc";
+          badgeClass = "rank-a";
+        }
+      } else if (finalTotal >= 70) {
+        rank = "Mức 2: Tốt";
+        badgeClass = "rank-b";
+      } else if (finalTotal >= 50) {
+        rank = "Mức 3: Đạt yêu cầu";
+        badgeClass = "rank-c";
+      } else {
+        rank = "Mức 4: Cần cố gắng";
+        badgeClass = "rank-d";
+      }
+
+      badge.className = `rank-badge ${badgeClass}`;
+      badge.textContent = rank;
+      return { total: finalTotal, rank };
+    }
+
+    function calculateAllRoleScores() {
+      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
+      let selfSum = 0, leadSum = 0, bghSum = 0;
+      let hasLeadInput = false, hasBghInput = false;
+      let selfUnder70 = false, leadUnder70 = false, bghUnder70 = false;
+
+      cfg.items.forEach(item => {
+        const scObj = currentScores[item.code] || {};
+        const sVal = (scObj.self !== undefined && scObj.self !== '') ? parseFloat(scObj.self) : item.max;
+        selfSum += sVal;
+        if (sVal < item.max * 0.7) selfUnder70 = true;
+
+        if (scObj.lead !== undefined && scObj.lead !== '') {
+          hasLeadInput = true;
+          const lVal = parseFloat(scObj.lead);
+          leadSum += lVal;
+          if (lVal < item.max * 0.7) leadUnder70 = true;
+        } else {
+          leadSum += sVal;
+          if (sVal < item.max * 0.7) leadUnder70 = true;
+        }
+
+        if (scObj.bgh !== undefined && scObj.bgh !== '') {
+          hasBghInput = true;
+          const bVal = parseFloat(scObj.bgh);
+          bghSum += bVal;
+          if (bVal < item.max * 0.7) bghUnder70 = true;
+        } else {
+          const fallbackVal = (scObj.lead !== undefined && scObj.lead !== '') ? parseFloat(scObj.lead) : sVal;
+          bghSum += fallbackVal;
+          if (fallbackVal < item.max * 0.7) bghUnder70 = true;
+        }
+      });
+
+      let bonusScore = 0;
+      BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonusScore += b.pts; });
+      if (bonusScore > 10) bonusScore = 10;
+
+      const getRank = (total, under70, severeCount = 0) => classifyKpiLevel(total, under70, severeCount).label;
+
+      const flowType = getEvaluationFlowType();
+      const selfTotal = Math.min(110, selfSum + bonusScore);
+      const leadTotal = (flowType === "full_3" && hasLeadInput) ? Math.min(110, leadSum + bonusScore) : null;
+      const bghTotal = (flowType !== "ht_only" && hasBghInput) ? Math.min(110, bghSum + bonusScore) : null;
+
+      const selfRank = getRank(selfTotal, selfUnder70);
+      const leadRank = leadTotal !== null ? getRank(leadTotal, leadUnder70) : selfRank;
+      const bghRank = bghTotal !== null ? getRank(bghTotal, bghUnder70) : (leadTotal !== null ? leadRank : selfRank);
+
+      let activeTotal = selfTotal;
+      let activeRank = selfRank;
+      if (flowType === "ht_only") {
+        activeTotal = selfTotal;
+        activeRank = selfRank;
+      } else if (flowType === "bgh_direct") {
+        if (currentAuthRole === "bgh") {
+          activeTotal = bghTotal !== null ? bghTotal : selfTotal;
+          activeRank = bghRank;
+        }
+      } else {
+        if (currentAuthRole === "tt" && leadTotal !== null) {
+          activeTotal = leadTotal;
+          activeRank = leadRank;
+        } else if (currentAuthRole === "bgh") {
+          activeTotal = bghTotal !== null ? bghTotal : (leadTotal !== null ? leadTotal : selfTotal);
+          activeRank = bghRank;
+        }
+      }
+
+      return { selfTotal, leadTotal, bghTotal, selfRank, leadRank, bghRank, activeTotal, activeRank };
+    }
+
+    function saveCurrentRecordToUnit(silent = false) {
+      const scores3 = calculateAllRoleScores();
+      const record = {
+        empName: document.getElementById("empName").value,
+        empPosition: document.getElementById("empPosition").value,
+        empDepartment: document.getElementById("empDepartment").value,
+        evalPeriod: document.getElementById("evalPeriod").value,
+        selfScore: scores3.selfTotal,
+        leadScore: scores3.leadTotal,
+        bghScore: scores3.bghTotal,
+        selfRank: scores3.selfRank,
+        leadRank: scores3.leadRank,
+        bghRank: scores3.bghRank,
+        totalScore: scores3.activeTotal,
+        rank: scores3.activeRank
+      };
+
+      let list = Array.isArray(cloudUnitRecords) ? cloudUnitRecords : [];
+      const existingIdx = list.findIndex(r => r.empName === record.empName && r.evalPeriod === record.evalPeriod);
+      if (existingIdx >= 0) list[existingIdx] = record;
+      else list.push(record);
+
+      /* Đã tắt lưu cache KPI_915_VTVL_UNIT_RECORDS vào localStorage để tránh lỗi tràn bộ nhớ 5MB */
+      if (!silent) {
+        showCustomModal(`✅ Đã lưu hồ sơ đánh giá theo VTVL của đ/c <strong>${record.empName}</strong> (${record.totalScore.toFixed(1)} điểm - ${record.rank}) vào danh sách tổng hợp đơn vị!`);
+      }
+    }
+
+    // ============================================================
+    // BÁO CÁO & KẾT XUẤT THỐNG KÊ
+    // ============================================================
+    function getCombinedUnitRecords() {
+      return Array.isArray(cloudUnitRecords) ? cloudUnitRecords : [];
+    }
+
+    function renderReportModule() {
+      const records = getCombinedUnitRecords();
+      const filterPeriod = (document.getElementById("reportFilterPeriod")?.value || "").trim();
+      const filterDept = document.getElementById("reportFilterDept")?.value || "ALL";
+
+      const filtered = records.filter(r => {
+        const matchPeriod = !filterPeriod || String(r.evalPeriod || "").trim() === filterPeriod;
+        const matchDept = filterDept === "ALL" || String(r.empDepartment || "").trim() === filterDept;
+        return matchPeriod && matchDept;
+      });
+
+      const submittedInPeriod = filtered;
+      const period = filterPeriod || (document.getElementById("evalPeriod")?.value || "Tháng 11/2026").trim();
+      const total = submittedInPeriod.length || 1;
+      let xs = 0, tot = 0, ht = 0, kht = 0;
+
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
+      const canUnlock = (role === "bgh" || role === "tk");
+
+      const tbody = document.getElementById("reportTableBody");
+      tbody.innerHTML = "";
+
+      if (submittedInPeriod.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center; padding:20px; color:#64748b; font-style:italic;">Chưa có nhân sự nào nộp đánh giá KPI trong kỳ <strong>${period}</strong>.</td></tr>`;
+      } else {
+        submittedInPeriod.forEach((r, idx) => {
+          let badgeCls = "rank-a";
+          if ((r.rank || "").includes("Mức 1") || (r.rank || "").includes("Xuất sắc")) xs++;
+          else if ((r.rank || "").includes("Mức 2") || (r.rank || "").includes("Tốt")) { tot++; badgeCls = "rank-b"; }
+          else if ((r.rank || "").includes("Mức 4") || (r.rank || "").includes("Cần cố gắng")) { kht++; badgeCls = "rank-d"; }
+          else { ht++; badgeCls = "rank-c"; }
+
+          const sPt = r.selfScore !== null && r.selfScore !== undefined && r.selfScore !== "" ? Number(r.selfScore).toFixed(1) : "-";
+          const lPt = r.leadScore !== null && r.leadScore !== undefined && r.leadScore !== "" ? Number(r.leadScore).toFixed(1) : "-";
+          const bPt = r.bghScore !== null && r.bghScore !== undefined && r.bghScore !== "" ? Number(r.bghScore).toFixed(1) : "-";
+          const timeStr = r.updatedAt || r.firstSubmittedAt || r.timestamp || (r.payload && (r.payload.updatedAt || r.payload.timestamp)) || "-";
+
+          const safeName = String(r.empName || "").replace(/'/g, "\'");
+          const safePeriod = String(r.evalPeriod || period || "").replace(/'/g, "\'");
+          const safeId = String(r.recordId || r.id || safeName).replace(/'/g, "\'");
+
+          const unlockBtn = canUnlock
+            ? `<button class="btn btn-orange-outline" style="padding:4px 8px; font-size:0.74rem; background:#fff7ed; color:#9a3412;" onclick="reopenKpiRecordOnSheets('${safeName}', '${safePeriod}')" title="Mở khóa cho sửa (REOPENED)"><i class="fa-solid fa-lock-open"></i> Mở khóa</button>`
+            : "";
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td style="text-align: center; font-weight: 700;">${idx + 1}</td>
+            <td><strong>${r.empName || ""}</strong></td>
+            <td style="font-size:0.8rem;">${r.empPosition || ""}</td>
+            <td>${r.empDepartment || ""}</td>
+            <td style="text-align: center;"><span class="badge-code">${r.status || "Đã tự chấm"}</span></td>
+            <td style="text-align: center; font-size:0.78rem; color:#334155;">${timeStr}</td>
+            <td style="text-align: center; font-weight: 700;">${sPt}</td>
+            <td style="text-align: center; font-weight: 700;">${lPt}</td>
+            <td style="text-align: center; font-weight: 800; color: var(--green-dark);">${bPt}</td>
+            <td style="text-align: center;"><span class="rank-badge ${badgeCls}">${r.rank || ""}</span></td>
+            <td style="text-align: center; white-space: nowrap; display:flex; gap:4px; justify-content:center;">
+              <button class="btn btn-green-primary" style="padding:4px 8px; font-size:0.74rem;" onclick="openRecordInEditor('${safeId}')"><i class="fa-solid fa-folder-open"></i> Mở phiếu</button>
+              ${unlockBtn}
+              <button class="btn btn-danger-outline" style="padding:4px 8px; font-size:0.74rem;" onclick="deleteUnitRecord('${safeId}', '${safeName}', '${safePeriod}')"><i class="fa-solid fa-trash"></i> Xóa</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("stat-xs").innerHTML = `${xs} <span>(${((xs / total) * 100).toFixed(1)}%)</span>`;
+      document.getElementById("stat-tot").innerHTML = `${tot} <span>(${((tot / total) * 100).toFixed(1)}%)</span>`;
+      document.getElementById("stat-ht").innerHTML = `${ht} <span>(${((ht / total) * 100).toFixed(1)}%)</span>`;
+      const khtEl = document.getElementById("stat-kht");
+      if (khtEl) khtEl.innerHTML = `${kht} <span>(${((kht / total) * 100).toFixed(1)}%)</span>`;
+      const khtSub = document.getElementById("stat-kht-sub");
+      if (khtSub) khtSub.textContent = `Đạt yêu cầu: ${ht} | Cần cố gắng: ${kht}`;
+    }
+
+    function exportReportToCSV() {
+      const records = getCombinedUnitRecords();
+      let csv = "\uFEFFSTT,Họ và tên,Vị trí việc làm,Tổ chuyên môn,Kỳ đánh giá,Tổng điểm,Xếp loại KPI\n";
+      records.forEach((r, idx) => {
+        csv += `${idx + 1},"${r.empName}","${r.empPosition}","${r.empDepartment}","${r.evalPeriod}",${Number(r.totalScore).toFixed(1)},"${r.rank}"\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Bao_cao_KPI_VTVL_915_Gia_Sang_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function openMinutesModal() {
+      const currentDept = document.getElementById("empDepartment")?.value || "";
+      const allRecords = getCombinedUnitRecords();
+      const isTT = currentAuthRole === "tt";
+      const isBGH = currentAuthRole === "bgh";
+
+      let records = isBGH
+        ? [...allRecords]
+        : (currentDept ? allRecords.filter(r => r.empDepartment === currentDept) : [...allRecords]);
+
+      records.sort((a, b) => compareVietnameseFullName(a.empName, b.empName));
+
+      const dateStr = updatePrintDate();
+      let xs = 0, tot = 0, ht = 0, kht = 0;
+
+      const rowsHtml = records.map((r, i) => {
+        const selfPt = r.selfScore !== undefined && r.selfScore !== null ? Number(r.selfScore).toFixed(1) : Number(r.totalScore).toFixed(1);
+        const leadPt = r.leadScore !== undefined && r.leadScore !== null ? Number(r.leadScore).toFixed(1) : Number(r.totalScore).toFixed(1);
+        const bghPt  = r.bghScore  !== undefined && r.bghScore  !== null ? Number(r.bghScore).toFixed(1)  : Number(r.totalScore).toFixed(1);
+
+        let officialPt = selfPt;
+        let rankText = r.selfRank || "";
+        if (isTT) { officialPt = leadPt; rankText = r.leadRank || ""; }
+        else if (isBGH) { officialPt = bghPt; rankText = r.bghRank || ""; }
+
+        const ptNum = parseFloat(officialPt);
+        if (!rankText) {
+          if (ptNum >= 90) rankText = "Mức 1: Xuất sắc";
+          else if (ptNum >= 70) rankText = "Mức 2: Tốt";
+          else if (ptNum >= 50) rankText = "Mức 3: Đạt yêu cầu";
+          else rankText = "Mức 4: Cần cố gắng";
+        }
+
+        if (rankText.includes("Mức 1")) xs++;
+        else if (rankText.includes("Mức 2")) tot++;
+        else if (rankText.includes("Mức 3")) ht++;
+        else kht++;
+
+        let scoreColsHtml = `<td style="text-align:center; font-weight:bold;">${selfPt}</td>`;
+        if (isTT) {
+          scoreColsHtml = `<td style="text-align:center;">${selfPt}</td><td style="text-align:center; font-weight:bold;">${leadPt}</td>`;
+        } else if (isBGH) {
+          scoreColsHtml = `<td style="text-align:center;">${selfPt}</td><td style="text-align:center;">${leadPt}</td><td style="text-align:center; font-weight:bold;">${bghPt}</td>`;
+        }
+
+        return `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td>${r.empName}</td>
+            <td>${r.empPosition}</td>
+            <td>${r.empDepartment}</td>
+            ${scoreColsHtml}
+            <td>${rankText}</td>
+          </tr>
+        `;
+      }).join("");
+
+      let headerScoreCols = `<th>Cá nhân tự chấm</th>`;
+      if (isTT) headerScoreCols = `<th>Cá nhân tự chấm</th><th>Tổ trưởng CM chấm</th>`;
+      if (isBGH) headerScoreCols = `<th>Cá nhân tự chấm</th><th>Tổ trưởng CM chấm</th><th>BGH chấm</th>`;
+
+      const minutesHtml = `
+        <div class="minutes-paper">
+          <table style="width:100%; border:none; margin-bottom:10px;">
+            <tr style="border:none;">
+              <td style="border:none; text-align:center; width:45%;">
+                <strong>UBND PHƯỜNG GIA SÀNG</strong><br>
+                <strong>TRƯỜNG TH & THCS 915 GIA SÀNG</strong>
+              </td>
+              <td style="border:none; text-align:center; width:55%;">
+                <strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br>
+                <strong>Độc lập - Tự do - Hạnh phúc</strong><br>
+                <span style="font-style:italic; font-size:0.85em;">${dateStr}</span>
+              </td>
+            </tr>
+          </table>
+          <h3 style="text-align:center; text-transform:uppercase; margin:12px 0;">BIÊN BẢN HỌP BÌNH XÉT THI ĐUA, XẾP LOẠI KPI THEO VỊ TRÍ VIỆC LÀM</h3>
+          <p><strong>1. Thời gian, địa điểm:</strong> Hồi 14h00 ngày ${new Date().getDate()}/${new Date().getMonth() + 1}/${new Date().getFullYear()}, tại Phòng Hội đồng Trường Tiểu học và THCS 915 Gia Sàng.</p>
+          <p><strong>2. Thành phần tham dự:</strong> Ban Giám hiệu, Tổ trưởng các tổ chuyên môn/văn phòng và Thư ký Hội đồng thi đua.</p>
+          <p><strong>3. Kết quả tổng hợp xếp loại KPI ${isBGH ? "toàn trường" : (currentDept ? `(${currentDept})` : "toàn đơn vị")} (${records.length} CBGVNV đã lưu hồ sơ):</strong></p>
+          <ul style="margin-left:20px; margin-bottom:10px;">
+            <li>Mức 1: Xuất sắc: <strong>${xs}</strong> đ/c</li>
+            <li>Mức 2: Tốt: <strong>${tot}</strong> đ/c</li>
+            <li>Mức 3: Đạt yêu cầu: <strong>${ht}</strong> đ/c</li>
+            <li>Mức 4: Cần cố gắng: <strong>${kht}</strong> đ/c</li>
+          </ul>
+          <table>
+            <thead>
+              <tr><th>STT</th><th>Họ và tên</th><th>Vị trí việc làm</th><th>Tổ CM</th>${headerScoreCols}<th>Xếp loại</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          ${isTT ? `
+          <div style="display:flex; justify-content:space-between; margin-top:24px; text-align:center;">
+            <div style="width:32%;"><strong>TỔ TRƯỞNG CHUYÊN MÔN</strong><br><span style="font-size:0.8em; font-style:italic;">(Ký xác nhận & gửi Thư ký)</span><br><br><br><strong>${DEPT_LEADERS[currentDept] || document.getElementById("leadApproverName")?.value || ""}</strong></div>
+            <div style="width:32%;"><strong>THƯ KÝ HỘI ĐỒNG</strong><br><span style="font-size:0.8em; font-style:italic;">(Ký tiếp nhận tổng hợp)</span><br><br><br><strong>Lê Thị Thanh Thuỷ</strong></div>
+            <div style="width:32%;"><strong>CHỦ TỌA (HIỆU TRƯỞNG)</strong><br><span style="font-size:0.8em; font-style:italic;">(Phê duyệt)</span><br><br><br><strong>Bùi Thị Thanh Hoàn</strong></div>
+          </div>
+          ` : `
+          <div style="display:flex; justify-content:space-between; margin-top:24px; text-align:center;">
+            <div style="width:45%;"><strong>THƯ KÝ HỘI ĐỒNG</strong><br><br><br><strong>Lê Thị Thanh Thuỷ</strong></div>
+            <div style="width:45%;"><strong>CHỦ TỌA (HIỆU TRƯỞNG)</strong><br><br><br><strong>Bùi Thị Thanh Hoàn</strong></div>
+          </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById("customModalBox").classList.add("wide-modal");
+      document.getElementById("customModalHeader").innerHTML = `<i class="fa-solid fa-file-signature"></i> XEM TRƯỚC BIÊN BẢN HỌP BÌNH XÉT THI ĐUA`;
+      const footerBtns = `
+        ${isTT ? `<button class="btn btn-green-primary" onclick="confirmLeaderMinutesSubmission('${currentDept}', ${records.length})"><i class="fa-solid fa-file-circle-check"></i> Tổ trưởng xác nhận & Nộp Thư ký</button>` : ''}
+        <button class="btn btn-orange-primary" onclick="printMinutes()"><i class="fa-solid fa-print"></i> In Biên bản (A4)</button>
+        <button class="btn btn-orange-outline" style="color:var(--gray-700); background:white;" onclick="closeCustomModal()">Đóng</button>
+      `;
+      showCustomModal(minutesHtml, footerBtns);
+    }
+
+    function printMinutes() {
+      document.body.classList.add("printing-minutes");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-minutes"), 500);
+    }
+
+    async function confirmLeaderMinutesSubmission(deptName, count) {
+      const leaderName = DEPT_LEADERS[deptName] || document.getElementById("headerCurrentUserDisplay")?.textContent || "Tổ trưởng";
+      const period = (document.getElementById("reportFilterPeriod")?.value || document.getElementById("evalPeriod")?.value || "Tháng 11/2026").trim();
+      const confirmPayload = {
+        id: `BIENBAN_${period}__${deptName}`,
+        empName: `[BIÊN BẢN TỔ] ${deptName} (${leaderName})`,
+        empPosition: "Tổ trưởng xác nhận nộp Biên bản họp tổ",
+        empDepartment: deptName,
+        evalPeriod: period,
+        roleKey: "bien_ban_to",
+        status: `Tổ trưởng ${leaderName} đã xác nhận nộp Biên bản (${count} hồ sơ)`,
+        selfScore: count,
+        leadScore: count,
+        bghScore: "",
+        totalScore: count,
+        rank: "Đã nộp Biên bản cho Thư ký",
+        leadComment: `Tổ trưởng ${leaderName} xác nhận kết quả bình xét của ${deptName} (${count} CBGVNV) lúc ${new Date().toLocaleString("vi-VN")}`,
+        bghComment: "",
+        updatedAt: new Date().toLocaleString("vi-VN"),
+        payloadJson: JSON.stringify({ type: "LEADER_MINUTES_CONFIRM", deptName, leaderName, period, count })
+      };
+
+      if (KPI_GAS_URL) {
+        try {
+          await fetch(KPI_GAS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(confirmPayload)
+          });
+        } catch (e) {}
+      }
+
+      closeCustomModal();
+      showCustomModal(`✅ Đ/c <strong>${leaderName}</strong> đã xác nhận Biên bản họp bình xét KPI của <strong>${deptName}</strong> (${count} hồ sơ) và gửi lên hệ thống cho Thư ký Hội đồng (đ/c <strong>Lê Thị Thanh Thuỷ</strong>) tổng hợp!`);
+    }
+
+    function printEvaluationForm() {
+      document.body.classList.remove("printing-minutes");
+      window.print();
+    }
+
+    // ============================================================
+    // CHIA SẺ LINK & LƯU LOCALSTORAGE
+    // ============================================================
+    function encodeDataToUrl(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let binary = '';
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+      return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeDataFromUrl(str) {
+      if (!str) return null;
+      str = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (str.length % 4) str += '=';
+      const binary = atob(str);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function checkUrlWorkflow() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const mode = urlParams.get("mode");
+      const dataStr = urlParams.get("d");
+      if (mode && dataStr) {
+        try {
+          const decoded = decodeDataFromUrl(dataStr);
+          if (!decoded) return false;
+          currentRoleKey = decoded.role || "gv_tieuhoc";
+          if (decoded.empName) {
+            document.getElementById("empName").value = decoded.empName;
+            document.getElementById("sigSelfName").textContent = decoded.empName;
+          }
+          document.getElementById("empPosition").value = decoded.empPosition || "";
+          document.getElementById("empDepartment").value = decoded.empDepartment || STAFF_DEPT_MAP[decoded.empName] || "Tổ 4, 5";
+          document.getElementById("evalPeriod").value = decoded.evalPeriod || "";
+          currentScores = decoded.scores || {};
+          activeBonuses = new Set(decoded.bonuses || []);
+          if (decoded.leadComment) document.getElementById("leadCommentInput").value = decoded.leadComment;
+          if (decoded.bghComment) document.getElementById("bghCommentInput").value = decoded.bghComment;
+
+          if (mode === "lead") currentAuthRole = "tt";
+          else if (mode === "bgh" || mode === "ht") currentAuthRole = "bgh";
+          updateAuthUI();
+
+          document.getElementById("flowBanner").style.display = "flex";
+          document.getElementById("flowBannerText").innerHTML = `<i class="fa-solid fa-user-check"></i> Đang mở hồ sơ của đ/c <strong>${decoded.empName}</strong> (${decoded.empDepartment})`;
+          return true;
+        } catch (e) {}
+      }
+      return false;
+    }
+
+    function clearWorkflowMode() { window.location.href = window.location.pathname; }
+
+    function handleShareButtonAction() {
+      const posVal = (document.getElementById("empPosition")?.value || "").toLowerCase();
+      const isLeadPos = posVal.includes("tổ trưởng") || posVal.includes("to truong");
+      const target = currentAuthRole === "vc" ? (isLeadPos ? "bgh" : "lead") : (currentAuthRole === "tt" ? "bgh" : "thu_ky");
+      const dataToPack = {
+        role: currentRoleKey,
+        empName: document.getElementById("empName").value,
+        empPosition: document.getElementById("empPosition").value,
+        empDepartment: document.getElementById("empDepartment").value,
+        evalPeriod: document.getElementById("evalPeriod").value,
+        scores: currentScores,
+        bonuses: Array.from(activeBonuses),
+        leadComment: document.getElementById("leadCommentInput").value,
+        bghComment: document.getElementById("bghCommentInput").value
+      };
+      const fullUrl = `${window.location.origin}${window.location.pathname}?mode=${target}&d=${encodeDataToUrl(dataToPack)}`;
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        if (target === "lead") {
+          const empDept = dataToPack.empDepartment;
+          const leadEmail = DEPT_EMAILS[empDept] || "ngocbichgstn@gmail.com";
+          const subject = `[KPI 915 - VTVL] Phiếu đánh giá KPI - ${dataToPack.empName} (${empDept})`;
+          const body = `Kính gửi Đ/c Tổ trưởng ${empDept},\n\nTôi đã hoàn thành tự đánh giá KPI theo Vị trí việc làm (${dataToPack.evalPeriod}). Kính gửi đường link dữ liệu để Tổ thẩm định:\n\n${fullUrl}\n\nKính đề nghị Đ/c xem xét và thẩm định kết quả.\nTrân trọng!`;
+          const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(leadEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          setTimeout(() => { window.location.href = `mailto:${leadEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }, 400);
+          const modalMsg = `✅ Đã sao chép link bàn giao thành công!<br>📧 Hệ thống đang mở hòm thư gửi trực tiếp đến Tổ trưởng (${empDept}):<br>👉 <strong>${leadEmail}</strong><br><br>Đồng chí cũng có thể dán (Ctrl+V) link này để gửi qua Zalo cho Tổ trưởng.`;
+          const modalBtns = `<a href="${gmailWebUrl}" target="_blank" class="btn btn-orange-primary" style="text-decoration:none;"><i class="fa-solid fa-envelope"></i> Mở Gmail gửi ngay</a> <button class="btn btn-orange-outline" style="color:var(--gray-700); background:white;" onclick="closeCustomModal()">Đã hiểu</button>`;
+          showCustomModal(modalMsg, modalBtns);
+        } else if (target === "thu_ky") {
+          const subject = `[KPI 915 - KẾT QUẢ DUYỆT BGH] ${dataToPack.empName} (${dataToPack.evalPeriod})`;
+          const body = `Kính gửi Thư ký hội đồng (Đ/c Lê Thị Thu Thủy),\n\nBan Giám hiệu đã hoàn thành phê duyệt kết quả đánh giá KPI theo Vị trí việc làm của đ/c ${dataToPack.empName} (${dataToPack.evalPeriod}). Kính gửi đường link dữ liệu kết quả:\n\n${fullUrl}\n\nTrân trọng!`;
+          const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(THU_KY_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          setTimeout(() => { window.location.href = `mailto:${THU_KY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; }, 400);
+          const modalMsg = `✅ Đã sao chép link kết quả duyệt của BGH thành công!<br>📧 Hệ thống đang mở hòm thư gửi trực tiếp đến Thư ký hội đồng:<br>👉 <strong>${THU_KY_EMAIL}</strong><br><br>Đồng chí cũng có thể dán (Ctrl+V) link này để gửi qua Zalo cho Thư ký.`;
+          const modalBtns = `<a href="${gmailWebUrl}" target="_blank" class="btn btn-orange-primary" style="text-decoration:none;"><i class="fa-solid fa-envelope"></i> Mở Gmail gửi ngay</a> <button class="btn btn-orange-outline" style="color:var(--gray-700); background:white;" onclick="closeCustomModal()">Đã hiểu</button>`;
+          showCustomModal(modalMsg, modalBtns);
+        } else {
+          showCustomModal(`✅ Đã sao chép link bàn giao cho Ban Giám hiệu thành công! Đồng chí chỉ cần dán (Ctrl+V) để gửi qua Zalo hoặc Email.`);
+        }
+      }).catch(() => {
+        showCustomModal(`Link bàn giao:<br><input type="text" class="form-control" value="${fullUrl}" onclick="this.select()">`);
+      });
+    }
+
+    function autoSave() {
+      const data = {
+        role: currentRoleKey,
+        empName: document.getElementById("empName").value,
+        empPosition: document.getElementById("empPosition").value,
+        empDepartment: document.getElementById("empDepartment").value,
+        evalPeriod: document.getElementById("evalPeriod").value,
+        scores: currentScores,
+        bonuses: Array.from(activeBonuses),
+        leadName: document.getElementById("leadApproverName").value,
+        leadComment: document.getElementById("leadCommentInput").value,
+        bghComment: document.getElementById("bghCommentInput").value
+      };
+      try {
+        localStorage.setItem("KPI_915_VTVL_V1", JSON.stringify(data));
+      } catch (e) {
+        try {
+          const lightScores = {};
+          for (const [k, v] of Object.entries(currentScores || {})) {
+            lightScores[k] = {
+              ...v,
+              files: (v.files || []).map(f => ({ name: f.name, size: f.size, type: f.type, url: f.url }))
+            };
+          }
+          data.scores = lightScores;
+          localStorage.setItem("KPI_915_VTVL_V1", JSON.stringify(data));
+        } catch (e2) {}
+      }
+    }
+
+    function loadSavedData() {
+      const raw = localStorage.getItem("KPI_915_VTVL_V1");
+      if (raw) {
+        try {
+          const data = JSON.parse(raw);
+          if (data.role && KPI_ROLES[data.role]) currentRoleKey = data.role;
+          const _loggedU = localStorage.getItem("KPI_915_LOGGED_USER");
+          const _effectiveName = (localStorage.getItem("KPI_915_AUTH") === "LOGGED_IN" && _loggedU) ? _loggedU : data.empName;
+          if (_effectiveName) {
+            document.getElementById("empName").value = _effectiveName;
+            document.getElementById("sigSelfName").textContent = _effectiveName;
+          }
+          if (data.empPosition) document.getElementById("empPosition").value = data.empPosition;
+          if (data.empDepartment) document.getElementById("empDepartment").value = data.empDepartment;
+          if (data.evalPeriod) document.getElementById("evalPeriod").value = data.evalPeriod;
+          if (data.scores) currentScores = data.scores;
+          if (data.bonuses) activeBonuses = new Set(data.bonuses);
+          if (data.leadName) document.getElementById("leadApproverName").value = data.leadName;
+          if (data.leadComment) document.getElementById("leadCommentInput").value = data.leadComment;
+          if (data.bghComment) document.getElementById("bghCommentInput").value = data.bghComment;
+          return;
+        } catch (e) {}
+      }
+      initDefaultScores();
+    }
+
+    function updatePrintDate() {
+      const now = new Date();
+      const dateText = `Gia Sàng, ngày ${String(now.getDate()).padStart(2, '0')} tháng ${String(now.getMonth() + 1).padStart(2, '0')} năm ${now.getFullYear()}`;
+      const el = document.getElementById("printCurrentDate");
+      if (el) el.textContent = dateText;
+      return dateText;
+    }
+
+    function showCustomModal(msg, customFooterHtml = null) {
+      document.getElementById("customModalMessage").innerHTML = msg;
+      document.getElementById("customModalFooter").innerHTML = customFooterHtml || `<button class="btn btn-orange-primary" onclick="closeCustomModal()">Đã hiểu</button>`;
+      document.getElementById("customModal").style.display = "flex";
+    }
+
+    function showCustomConfirm(msg, onConfirm) {
+      document.getElementById("customModalHeader").innerHTML = `<i class="fa-solid fa-circle-question"></i> XÁC NHẬN`;
+      const footer = `
+        <button class="btn btn-orange-primary" id="btnConfirmYes">Đồng ý</button>
+        <button class="btn btn-orange-outline" style="color:var(--gray-700); background:white;" onclick="closeCustomModal()">Hủy</button>
+      `;
+      showCustomModal(msg, footer);
+      document.getElementById("btnConfirmYes").onclick = () => {
+        closeCustomModal();
+        onConfirm();
+      };
+    }
+
+    // ============================================================
+    // KẾT NỐI GOOGLE SHEETS TRỰC TUYẾN (3 CẤP) & BÁO CÁO CHƯA NHẬP
+    // ============================================================
+    const KPI_GAS_SOURCE = `/**
+ * GOOGLE APPS SCRIPT - BACKEND ĐÁNH GIÁ KPI 3 CẤP (VTVL) & LƯU MINH CHỨNG GOOGLE DRIVE
+ * Trường Tiểu học và THCS 915 Gia Sàng
+ * Hướng dẫn triển khai:
+ * 1. Mở Google Drive (trantt.915giasang.tn@gmail.com), mở file Google Sheets tổng hợp KPI.
+ * 2. Vào menu: Tiện ích mở rộng (Extensions) -> Apps Script.
+ * 3. Xóa mã mặc định, dán toàn bộ code này vào và bấm Lưu (Ctrl + S).
+ * 4. Bấm Triển khai (Deploy) -> Quản lý các bản triển khai (Manage deployments) -> Biểu tượng Cây bút (Edit) -> Phiên bản: Phiên bản mới (New version) -> Triển khai (Deploy).
+ *    (Nếu triển khai lần đầu: Triển khai -> Tùy chọn triển khai mới -> Ứng dụng web -> Thực thi dưới dạng: Tôi -> Quyền truy cập: Bất kỳ ai).
+ */
+
+const SHEET_NAME = "DuLieu_KPI_3Cap";
+const DRIVE_ROOT_FOLDER = "MinhChung_KPI_915GS";
+
+function getOrCreateSubFolder(parent, name) {
+  const safeName = (name || "Chung").replace(/[\\/:*?"<>|]/g, "-").trim();
+  const iter = parent.getFoldersByName(safeName);
+  if (iter.hasNext()) return iter.next();
+  return parent.createFolder(safeName);
+}
+
+function doGet(e) {
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+    if (!sheet || sheet.getLastRow() < 2) {
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok", records: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+    const lastRow = sheet.getLastRow();
+    const rows = sheet.getRange(2, 1, lastRow - 1, 16).getValues();
+    const records = [];
+    rows.forEach(r => {
+      if (r[0]) {
+        records.push({
+          id: r[0],
+          empName: r[1],
+          empPosition: r[2],
+          empDepartment: r[3],
+          evalPeriod: r[4],
+          roleKey: r[5],
+          status: r[6],
+          selfScore: r[7] === "" ? null : Number(r[7]),
+          leadScore: r[8] === "" ? null : Number(r[8]),
+          bghScore: r[9] === "" ? null : Number(r[9]),
+          totalScore: Number(r[10] || 0),
+          rank: r[11],
+          leadComment: r[12],
+          bghComment: r[13],
+          updatedAt: r[14],
+          payloadJson: r[15]
+        });
+      }
+    });
+    return ContentService.createTextOutput(JSON.stringify({ status: "ok", records: records }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doPost(e) {
+  try {
+    const body = JSON.parse(e.postData.contents);
+
+    // 1. XỬ LÝ UPLOAD TỆP MINH CHỨNG LÊN GOOGLE DRIVE
+    if (body.action === "upload_file") {
+      const rootFolder = getOrCreateSubFolder(DriveApp.getRootFolder(), DRIVE_ROOT_FOLDER);
+      const periodFolder = getOrCreateSubFolder(rootFolder, body.evalPeriod || "Ky_Danh_Gia");
+      const staffFolder = getOrCreateSubFolder(periodFolder, body.empName || "Can_Bo_GV");
+
+      const base64Str = (body.base64Data || "").split(",").pop();
+      const decodedBytes = Utilities.base64Decode(base64Str);
+      const mimeType = body.mimeType || "application/octet-stream";
+      const fileName = (body.criteriaCode ? "[" + body.criteriaCode + "] " : "") + (body.fileName || "minh_chung");
+      const blob = Utilities.newBlob(decodedBytes, mimeType, fileName);
+
+      const file = staffFolder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      const fileId = file.getId();
+      const driveUrl = "https://drive.google.com/file/d/" + fileId + "/view";
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "ok",
+        fileId: fileId,
+        driveUrl: driveUrl,
+        name: body.fileName
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const lock = LockService.getScriptLock();
+    lock.tryLock(15000);
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let sheet = ss.getSheetByName(SHEET_NAME);
+      if (!sheet) {
+        sheet = ss.insertSheet(SHEET_NAME);
+        sheet.appendRow([
+          "ID_HoSo", "Ho_Ten", "Vi_Tri_Viec_Lam", "To_Chuyen_Mon", "Ky_Danh_Gia",
+          "Ma_VTVL", "Trang_Thai_Quy_Trinh", "Diem_Tu_Cham", "Diem_To_Truong",
+          "Diem_BGH", "Diem_Chinh_Thuc", "Xep_Loai_KPI", "Nhan_Xet_To_Truong",
+          "Nhan_Xet_BGH", "Cap_Nhat_Luc", "JSON_Chi_Tiet"
+        ]);
+        sheet.getRange(1, 1, 1, 16).setFontWeight("bold").setBackground("#064e3b").setFontColor("#ffffff");
+        sheet.setFrozenRows(1);
+      }
+
+      if (body.action === "delete_one" && body.id) {
+        const lastRow = sheet.getLastRow();
+        if (lastRow >= 2) {
+          const ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+          for (let i = 0; i < ids.length; i++) {
+            if (ids[i][0] === body.id) {
+              sheet.deleteRow(i + 2);
+              break;
+            }
+          }
+        }
+        return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+
+      // Ghi đè hoặc thêm mới 1 hồ sơ nhân sự theo kỳ đánh giá (ID_HoSo = KyDanhGia__HoTen)
+      const lastRow = sheet.getLastRow();
+      let targetRow = -1;
+      if (lastRow >= 2) {
+        const ids = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+        for (let i = 0; i < ids.length; i++) {
+          if (ids[i][0] === body.id) {
+            targetRow = i + 2;
+            break;
+          }
+        }
+      }
+
+      const rowValues = [
+        body.id,
+        body.empName,
+        body.empPosition,
+        body.empDepartment,
+        body.evalPeriod,
+        body.roleKey || "",
+        body.status,
+        body.selfScore !== null && body.selfScore !== undefined ? body.selfScore : "",
+        body.leadScore !== null && body.leadScore !== undefined ? body.leadScore : "",
+        body.bghScore !== null && body.bghScore !== undefined ? body.bghScore : "",
+        body.totalScore,
+        body.rank,
+        body.leadComment || "",
+        body.bghComment || "",
+        body.updatedAt,
+        body.payloadJson || "{}"
+      ];
+
+      if (targetRow > 0) {
+        sheet.getRange(targetRow, 1, 1, 16).setValues([rowValues]);
+      } else {
+        sheet.appendRow(rowValues);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+`;
+    const DEFAULT_KPI_GAS_URL = "https://script.google.com/macros/s/AKfycbxPlE4i5lsvphkpt98Z2amPN4_UTlpqwfm0oaXNE6PxzxJRBHx6VwpRzN75_qUgffIc/exec";
+
+    const kpiUrlParams = new URLSearchParams(window.location.search);
+    if (kpiUrlParams.get("gas")) {
+      localStorage.setItem("KPI_915_GAS_URL", kpiUrlParams.get("gas").trim());
+    }
+    let KPI_GAS_URL = localStorage.getItem("KPI_915_GAS_URL") || DEFAULT_KPI_GAS_URL;
+    let cloudUnitRecords = [];
+    let currentReportSubTab = "submitted";
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      const codeBox = document.getElementById("kpiGasCodeBox");
+      if (codeBox) codeBox.value = KPI_GAS_SOURCE;
+      const urlInp = document.getElementById("kpiGasUrlInput");
+      if (urlInp) urlInp.value = KPI_GAS_URL;
+      updateCloudStatusBadge();
+      if (KPI_GAS_URL) {
+        await syncFromGoogleSheets(false);
+      } else {
+        refreshMissingCountBadge();
+        populateReviewQueueDropdown();
+      }
+    });
+
+    function updateCloudStatusBadge() {
+      const badge = document.getElementById("cloudStatusBadge");
+      const txt = document.getElementById("cloudStatusText");
+      if (!badge || !txt) return;
+      if (KPI_GAS_URL) {
+        badge.style.background = "rgba(16, 185, 129, 0.3)";
+        badge.style.borderColor = "#6ee7b7";
+        txt.textContent = "Đã nối Sheets (trantt.915giasang.tn)";
+      } else {
+        badge.style.background = "rgba(234, 88, 12, 0.3)";
+        badge.style.borderColor = "#fdba74";
+        txt.textContent = "Chưa gắn link Sheets (Tab 5)";
+      }
+    }
+
+    function saveKpiGasUrl() {
+      const val = document.getElementById("kpiGasUrlInput").value.trim();
+      const msgEl = document.getElementById("kpiGasStatusMsg");
+      if (!val) {
+        KPI_GAS_URL = DEFAULT_KPI_GAS_URL;
+        localStorage.removeItem("KPI_915_GAS_URL");
+        document.getElementById("kpiGasUrlInput").value = KPI_GAS_URL;
+        updateCloudStatusBadge();
+        msgEl.textContent = "Đã khôi phục liên kết Google Sheets mặc định của Trường Tiểu học và THCS 915 Gia Sàng.";
+        return;
+      }
+      if (!val.startsWith("https://script.google.com/")) {
+        showCustomModal("⚠️ Đường dẫn không hợp lệ! URL phải bắt đầu bằng <code>https://script.google.com/...</code>");
+        return;
+      }
+      KPI_GAS_URL = val;
+      localStorage.setItem("KPI_915_GAS_URL", val);
+      updateCloudStatusBadge();
+      msgEl.textContent = "Đang kiểm tra kết nối tới Google Sheets...";
+      syncFromGoogleSheets(true).then(() => {
+        msgEl.innerHTML = "✅ Kết nối thành công tới Google Sheets của tài khoản <strong>trantt.915giasang.tn@gmail.com</strong>!";
+      });
+    }
+
+    const KPI_APPS_SCRIPT_TEMPLATE = `const TZ = 'Asia/Ho_Chi_Minh';
+const LOCKED_STATUSES = ['LEAD_REVIEWED', 'APPROVED', 'LOCKED'];
+
+function formatVnTime(dateObj) {
+  return Utilities.formatDate(dateObj, TZ, 'dd/MM/yyyy HH:mm:ss');
+}
+
+function jsonOut(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('KPI_Records') || ss.insertSheet('KPI_Records');
+  const period = (e && e.parameter && e.parameter.period) ? String(e.parameter.period).trim() : '';
+  const data = sheet.getDataRange().getValues();
+  const records = [];
+  for (let i = 1; i < data.length; i++) {
+    const rPeriod = String(data[i][1] || '');
+    if (period && rPeriod !== period) continue;
+    let payload = {};
+    try { payload = JSON.parse(data[i][7] || '{}'); } catch (err) {}
+    records.push({
+      recordKey: data[i][0],
+      period: rPeriod,
+      empName: data[i][2],
+      status: data[i][3],
+      firstSubmittedAt: data[i][4],
+      updatedAt: data[i][5],
+      actorRole: data[i][6],
+      payload: payload
+    });
+  }
+  return jsonOut({ ok: true, records: records });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const raw = (e && e.postData && e.postData.contents) ? e.postData.contents : '{}';
+    const payload = JSON.parse(raw);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const sheet = ss.getSheetByName('KPI_Records') || ss.insertSheet('KPI_Records');
+    const historySheet = ss.getSheetByName('KPI_History') || ss.insertSheet('KPI_History');
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['recordKey', 'period', 'empName', 'status', 'firstSubmittedAt', 'updatedAt', 'actorRole', 'payloadJson']);
+    }
+    if (historySheet.getLastRow() === 0) {
+      historySheet.appendRow(['timestampVn', 'recordKey', 'period', 'empName', 'actorRole', 'status', 'payloadJson']);
+    }
+
+    const now = new Date();
+    const nowStr = formatVnTime(now);
+    const period = String(payload.period || '').trim();
+    const empName = String(payload.empName || '').trim();
+    const actorRole = String(payload.actorRole || 'vc').trim();
+    const action = String(payload.action || 'submit').trim();
+    const adminAuth = Boolean(payload.adminAuth);
+    const recordKey = period + '||' + empName;
+
+    const data = sheet.getDataRange().getValues();
+    let foundRow = -1;
+    let currentStatus = '';
+    let firstSubmittedAt = nowStr;
+
+    for (let i = 1; i < data.length; i++) {
+      if (String(data[i][0]) === recordKey) {
+        foundRow = i + 1;
+        currentStatus = String(data[i][3] || '');
+        firstSubmittedAt = String(data[i][4] || nowStr);
+        break;
+      }
+    }
+
+    // Chặn gửi đè nếu hồ sơ đã khóa và người thao tác không phải BGH/Thư ký
+    if (foundRow > 0 && ((action === 'reopen' && !adminAuth) || (LOCKED_STATUSES.indexOf(currentStatus) !== -1 && actorRole !== 'bgh' && actorRole !== 'tk'))) {
+      return jsonOut({
+        ok: false,
+        code: 'LOCKED',
+        status: currentStatus,
+        message: 'Hồ sơ kỳ ' + period + ' của ' + empName + ' đã khóa (' + currentStatus + '). Liên hệ BGH/Thư ký để mở lại.'
+      });
+    }
+
+    const nextStatus =
+      action === 'reopen' ? 'REOPENED' :
+      actorRole === 'bgh' ? 'APPROVED' :
+      actorRole === 'tt' ? 'LEAD_REVIEWED' : 'SUBMITTED';
+
+    const rowValues = [
+      recordKey,
+      period,
+      empName,
+      nextStatus,
+      firstSubmittedAt,
+      nowStr,
+      actorRole,
+      JSON.stringify(payload)
+    ];
+
+    if (foundRow > 0) {
+      sheet.getRange(foundRow, 1, 1, rowValues.length).setValues([rowValues]);
+    } else {
+      sheet.appendRow(rowValues);
+    }
+
+    historySheet.appendRow([nowStr, recordKey, period, empName, actorRole, nextStatus, JSON.stringify(payload)]);
+
+    return jsonOut({ ok: true, status: nextStatus, timestamp: nowStr, firstSubmittedAt: firstSubmittedAt });
+  } finally {
+    lock.releaseLock();
+  }
+}`;
+    (function initKpiGasCodeBox() {
+      const box = document.getElementById("kpiGasCodeBox");
+      if (box && !box.value.trim()) {
+        box.value = KPI_APPS_SCRIPT_TEMPLATE;
+      }
+    })();
+    function copyKpiGasCode() {
+      const box = document.getElementById("kpiGasCodeBox");
+      const text = (box && box.value) ? box.value : KPI_APPS_SCRIPT_TEMPLATE;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => {});
+      }
+      showCustomModal("Đã sao chép mã Apps Script", "Mã Google Apps Script có mốc giờ VN, khóa theo trạng thái và nhật ký KPI_History đã được copy.");
+    }
+    const ADMIN_ACTION_PASS = "admin9152026";
+
+    function requestAdminActionPass(actionLabel, onVerified) {
+      const modal = document.getElementById("customModal");
+      const header = document.getElementById("customModalHeader");
+      const body = document.getElementById("customModalMessage");
+      const footer = document.getElementById("customModalFooter");
+      if (!modal || !header || !body || !footer) {
+        const pwd = window.prompt("Nhập mật khẩu quản trị để " + actionLabel + ":");
+        if (pwd === ADMIN_ACTION_PASS) onVerified();
+        else if (pwd !== null) alert("Mật khẩu quản trị không đúng!");
+        return;
+      }
+      header.innerHTML = '<i class="fa-solid fa-shield-halved"></i> XÁC THỰC MẬT KHẨU QUẢN TRỊ';
+      body.innerHTML = `
+        <p style="margin-bottom:10px;">Thao tác <strong>${actionLabel}</strong> yêu cầu mật khẩu quản trị.</p>
+        <input type="password" id="adminActionPassInput" class="form-control" placeholder="Nhập mật khẩu (admin9152026)..." onkeydown="if(event.key==='Enter') document.getElementById('btnConfirmAdminPass').click()" />
+        <div id="adminActionPassErr" style="color:#b91c1c; font-size:0.82rem; font-weight:700; margin-top:6px; display:none;">Mật khẩu không đúng!</div>
+      `;
+      footer.innerHTML = `
+        <button class="btn btn-orange-outline" style="background:white; color:#334155; border-color:#cbd5e1;" onclick="closeCustomModal()">Hủy</button>
+        <button class="btn btn-orange-primary" id="btnConfirmAdminPass">Xác nhận</button>
+      `;
+      modal.style.display = "flex";
+      setTimeout(() => {
+        const inp = document.getElementById("adminActionPassInput");
+        if (inp) inp.focus();
+      }, 50);
+      document.getElementById("btnConfirmAdminPass").onclick = function() {
+        const inp = document.getElementById("adminActionPassInput");
+        const err = document.getElementById("adminActionPassErr");
+        if ((inp?.value || "") !== ADMIN_ACTION_PASS) {
+          if (err) err.style.display = "block";
+          return;
+        }
+        closeCustomModal();
+        onVerified();
+      };
+    }
+
+    function executeReopenKpiRecord(empName, period) {
+      const gasUrl = (localStorage.getItem("KPI_915_GAS_URL") || document.getElementById("kpiGasUrlInput")?.value || "").trim();
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
+      localStorage.removeItem("KPI_915_KPI_LOCK_" + period + "||" + empName);
+      if (!gasUrl) {
+        showCustomModal("Đã mở khóa cục bộ", "Đã gỡ khóa trình duyệt cho " + empName + " (" + period + "). Hãy gắn URL Google Apps Script ở tab 5 để đồng bộ trạng thái REOPENED lên Sheets.");
+        if (typeof renderReportModule === "function") renderReportModule();
+        return;
+      }
+      fetch(gasUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "reopen", actorRole: role, empName: empName, period: period, adminAuth: true })
+      }).then(() => {
+        if (typeof verifySheetStatusAfterSubmit === "function") {
+          return verifySheetStatusAfterSubmit(empName, period, "REOPENED");
+        }
+        return { verified: false, status: "REOPENED" };
+      }).then((chk) => {
+        const msg = chk && chk.verified
+          ? "Đã xác nhận trên Google Sheets: hồ sơ của " + empName + " (" + period + ") đang ở trạng thái " + chk.status + "."
+          : "Đã gửi lệnh mở khóa (REOPENED) cho " + empName + " (" + period + "). Vui lòng bấm 'Cập nhật từ Google Sheets' sau vài giây để đối chiếu.";
+        showCustomModal("Mở khóa hồ sơ KPI", msg);
+        if (typeof syncFromGoogleSheets === "function") syncFromGoogleSheets(false).then(() => renderReportModule());
+      }).catch(() => {
+        showCustomModal("Lỗi kết nối", "Không gửi được lệnh mở khóa lên Google Sheets.");
+      });
+    }
+
+    function reopenKpiRecordOnSheets(empName, period) {
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
+      if (role !== "bgh" && role !== "tk") {
+        showCustomModal("Không đủ quyền", "Chỉ Ban Giám hiệu hoặc Thư ký mới có quyền mở khóa cho sửa lại hồ sơ KPI.");
+        return;
+      }
+      requestAdminActionPass("mở khóa hồ sơ KPI của " + empName + " (" + period + ")", () => {
+        executeReopenKpiRecord(empName, period);
+      });
+    }
+
+    function deleteUnitRecord(recordId, empName, period) {
+      const role = localStorage.getItem("KPI_915_AUTH_ROLE") || currentAuthRole || "vc";
+      if (role !== "bgh" && role !== "tk") {
+        showCustomModal("Không đủ quyền", "Chỉ Ban Giám hiệu hoặc Thư ký mới có quyền xóa phiếu KPI.");
+        return;
+      }
+      const label = (empName || recordId || "hồ sơ này") + (period ? " (" + period + ")" : "");
+      // Bước 1: Xác thực mật khẩu quản trị
+      requestAdminActionPass("xóa phiếu KPI của " + label, () => {
+        // Bước 2: Cảnh báo xác nhận xóa lần cuối
+        const doDelete = () => {
+          if (Array.isArray(window.cloudUnitRecords)) {
+            window.cloudUnitRecords = window.cloudUnitRecords.filter(r =>
+              String(r.recordId || r.id || r.empName) !== String(recordId)
+            );
+          }
+          if (typeof cloudUnitRecords !== "undefined" && Array.isArray(cloudUnitRecords)) {
+            for (let i = cloudUnitRecords.length - 1; i >= 0; i--) {
+              const r = cloudUnitRecords[i];
+              if (String(r.recordId || r.id || r.empName) === String(recordId)) {
+                cloudUnitRecords.splice(i, 1);
+              }
+            }
+          }
+          if (period && empName) {
+            localStorage.removeItem("KPI_915_KPI_LOCK_" + period + "||" + empName);
+          }
+          if (typeof renderReportModule === "function") renderReportModule();
+          showCustomModal("Đã xóa phiếu", "Đã xóa phiếu KPI của " + label + " khỏi danh sách hiển thị hiện tại.");
+        };
+
+        if (typeof showCustomConfirm === "function") {
+          showCustomConfirm(
+            "CẢNH BÁO BƯỚC 2/2: Đồng chí có chắc chắn muốn <strong>XÓA</strong> phiếu KPI của <strong>" + label + "</strong> không? Thao tác này không thể hoàn tác trên bảng tổng hợp.",
+            doDelete
+          );
+        } else if (window.confirm("CẢNH BÁO BƯỚC 2/2: Xác nhận xóa phiếu KPI của " + label + "?")) {
+          doDelete();
+        }
+      });
+    }
+
+    function verifySheetStatusAfterSubmit(empName, period, expectedStatus) {
+      const gasUrl = (localStorage.getItem("KPI_915_GAS_URL") || document.getElementById("kpiGasUrlInput")?.value || "").trim();
+      if (!gasUrl) return Promise.resolve({ verified: false, status: "" });
+      const sep = gasUrl.includes("?") ? "&" : "?";
+      const url = gasUrl + sep + "period=" + encodeURIComponent(period) + "&_t=" + Date.now();
+      return fetch(url, { method: "GET" })
+        .then(res => res.json())
+        .then(data => {
+          const recs = (data && Array.isArray(data.records)) ? data.records : [];
+          const found = recs.find(x => String(x.empName || "").trim() === String(empName || "").trim() && String(x.period || "").trim() === String(period || "").trim());
+          if (!found) return { verified: false, status: "" };
+          const actualStatus = String(found.status || "");
+          return {
+            verified: !expectedStatus || actualStatus === expectedStatus,
+            status: actualStatus,
+            updatedAt: found.updatedAt || ""
+          };
+        })
+        .catch(() => ({ verified: false, status: "" }));
+    }
+
+    function copyKpiShareUrl() {
+      const cleanUrl = window.location.href.split("?")[0];
+      navigator.clipboard.writeText(cleanUrl).then(() => {
+        showCustomModal(`✅ Đã copy đường link chính thức (<strong>${cleanUrl}</strong>)!<br><br>Hệ thống đã gắn sẵn kết nối Google Sheets (<code>trantt.915giasang.tn@gmail.com</code>) bên trong. Toàn thể CBGVNV, Tổ trưởng và BGH chỉ cần mở link này, chấm điểm và bấm <strong>Gửi phiếu lên Sheets</strong> là tự động đồng bộ 3 cấp.`);
+      });
+    }
+
+    function getRecordId(period, name) {
+      return `${(period || "").trim()}__${(name || "").trim()}`;
+    }
+
+    async function syncFromGoogleSheets(showAlert = false) {
+      if (!KPI_GAS_URL) {
+        if (showAlert) showCustomModal("⚠️ Chưa cấu hình link Google Sheets ở <strong>Tab 5</strong>!");
+        return;
+      }
+      try {
+        const resp = await fetch(KPI_GAS_URL);
+        const json = await resp.json();
+        if (json.status === "ok" && Array.isArray(json.records)) {
+          cloudUnitRecords = json.records;
+          /* Đã tắt lưu cache KPI_915_VTVL_UNIT_RECORDS vào localStorage để tránh lỗi tràn bộ nhớ 5MB */
+          refreshMissingCountBadge();
+          populateReviewQueueDropdown();
+          loadSelectedStaffFromCloud();
+          if (document.getElementById("module-report").style.display === "block") {
+            renderReportModule();
+          }
+          if (showAlert) {
+            showCustomModal(`✅ Đồng bộ thành công từ Google Sheets! Hiện có <strong>${cloudUnitRecords.length}</strong> phiếu đánh giá trên hệ thống.`);
+          }
+        }
+      } catch (err) {
+        if (showAlert) showCustomModal("❌ Lỗi kết nối Google Sheets: " + err.message);
+      }
+    }
+
+    function loadSelectedStaffFromCloud() {
+      const empName = document.getElementById("empName")?.value;
+      const evalPeriod = document.getElementById("evalPeriod")?.value;
+      const rec = cloudUnitRecords.find(r => r.empName === empName && r.evalPeriod === evalPeriod);
+      const badge = document.getElementById("recordWorkflowBadge");
+
+      const loggedUserBadge = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+      const phtScope = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUserBadge] : null;
+      const empCampus = getStaffCampus(empName);
+
+      if (rec) {
+        if (badge) {
+          if (phtScope && empName !== loggedUserBadge && empCampus !== phtScope) {
+            badge.className = "rank-badge rank-d";
+            badge.innerHTML = `<i class="fa-solid fa-ban"></i> Thuộc ${empCampus} (Ngoài phạm vi duyệt của ${loggedUserBadge})`;
+          } else {
+            badge.className = "rank-badge rank-a";
+            badge.innerHTML = `<i class="fa-solid fa-check"></i> ${rec.status || "Đã gửi lên Sheets"} (${rec.updatedAt || ""})`;
+          }
+        }
+        if (rec.payloadJson) {
+          try {
+            const parsed = JSON.parse(rec.payloadJson);
+            if (parsed.role && KPI_ROLES[parsed.role]) {
+              currentRoleKey = parsed.role;
+              syncCategoryFromRoleKey(currentRoleKey);
+            }
+            if (parsed.empPosition) document.getElementById("empPosition").value = parsed.empPosition;
+            if (parsed.empDepartment) document.getElementById("empDepartment").value = parsed.empDepartment;
+            if (parsed.scores) currentScores = parsed.scores;
+            if (parsed.bonuses) activeBonuses = new Set(parsed.bonuses);
+            if (parsed.leadComment !== undefined) document.getElementById("leadCommentInput").value = parsed.leadComment;
+            if (parsed.bghComment !== undefined) document.getElementById("bghCommentInput").value = parsed.bghComment;
+            renderApp();
+          } catch (e) {}
+        }
+      } else {
+        if (badge) {
+          badge.className = "rank-badge rank-c";
+          badge.textContent = "Chưa nộp kỳ này";
+        }
+      }
+    }
+
+    function populateReviewQueueDropdown() {
+      const banner = document.getElementById("reviewQueueBanner");
+      const sel = document.getElementById("reviewQueueSelect");
+      const title = document.getElementById("reviewQueueTitle");
+      if (!banner || !sel) return;
+
+      const evalPeriod = document.getElementById("evalPeriod")?.value || "Tháng 11/2026";
+      const myDept = document.getElementById("empDepartment")?.value || "";
+
+      if (currentAuthRole === "vc") {
+        banner.style.display = "none";
+        return;
+      }
+
+      if (currentAuthRole === "tk") {
+        banner.style.display = "none";
+        return;
+      }
+      let filtered = cloudUnitRecords.filter(r => r.evalPeriod === evalPeriod);
+      if (currentAuthRole === "tt") {
+        const loggedUser = localStorage.getItem("KPI_915_LOGGED_USER") || "";
+        filtered = filtered.filter(r => r.empDepartment === myDept && r.empName !== loggedUser);
+        title.textContent = `Hồ sơ thuộc ${myDept} đã nộp (${filtered.length} phiếu) — Chọn để Tổ trưởng thẩm định:`;
+      } else {
+        const loggedUser = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+        const assignedCampus = BGH_CAMPUS_SCOPE[loggedUser];
+        if (assignedCampus) {
+          filtered = filtered.filter(r =>
+            getStaffCampus(r.empName) === assignedCampus &&
+            (r.empName || "").trim() !== loggedUser &&
+            (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn"
+          );
+          title.textContent = `Hồ sơ thuộc điểm trường ${assignedCampus} đã nộp (${filtered.length} phiếu) — Chọn để PHT ${loggedUser} phê duyệt:`;
+        } else {
+          filtered = filtered.filter(r => (r.empName || "").trim() !== "Bùi Thị Thanh Hoàn");
+          title.textContent = `Hồ sơ toàn trường đã nộp (${filtered.length} phiếu) — Chọn để Ban Giám hiệu duyệt:`;
+        }
+      }
+
+      banner.style.display = "block";
+      if (filtered.length === 0) {
+        sel.innerHTML = `<option value="">-- Chưa có giáo viên nào gửi phiếu trong ${evalPeriod} --</option>`;
+        return;
+      }
+      sel.innerHTML = `<option value="">-- Chọn nhân sự cần chấm / duyệt (${filtered.length} phiếu) --</option>` +
+        filtered.map(r => `<option value="${r.empName}">${r.empName} (${r.empDepartment}) — [${r.status || "Đã tự chấm"}]</option>`).join("");
+    }
+
+    function loadRecordFromQueue(empName) {
+      if (!empName) return;
+      document.getElementById("empName").value = empName;
+      document.getElementById("sigSelfName").textContent = empName;
+      const _lu2 = localStorage.getItem("KPI_915_LOGGED_USER"); document.getElementById("headerCurrentUserDisplay").textContent = _lu2 || empName;
+      loadSelectedStaffFromCloud();
+    }
+
+    async function submitKpiToCloud() {
+      const empName = document.getElementById("empName").value;
+      const loggedUserSubmit = (localStorage.getItem("KPI_915_LOGGED_USER") || "").trim();
+      if (currentAuthRole === "bgh" && BGH_CAMPUS_SCOPE[loggedUserSubmit]) {
+        const reqCampus = BGH_CAMPUS_SCOPE[loggedUserSubmit];
+        const staffCampus = getStaffCampus(empName);
+        if (empName.trim() !== loggedUserSubmit && staffCampus !== reqCampus) {
+          showCustomModal(`⚠️ <strong>Không thuộc phạm vi phê duyệt!</strong><br><br>Phó Hiệu trưởng <strong>${loggedUserSubmit}</strong> chỉ phụ trách phê duyệt phiếu của CBGVNV thuộc <strong>${reqCampus}</strong>.<br>Đ/c <strong>${empName}</strong> hiện thuộc điểm trường <strong>${staffCampus}</strong>.`);
+          return;
+        }
+      }
+      const empPosition = document.getElementById("empPosition").value;
+      const empDepartment = document.getElementById("empDepartment").value;
+      const evalPeriod = document.getElementById("evalPeriod").value;
+      const scores3 = calculateAllRoleScores();
+
+      const flowType = getEvaluationFlowType();
+      let workflowStatus = "1. Cá nhân đã tự chấm";
+      if (flowType === "ht_only") {
+        workflowStatus = "Hiệu trưởng đã tự chấm (Hoàn thành)";
+      } else if (flowType === "bgh_direct") {
+        workflowStatus = currentAuthRole === "bgh" ? "2. BGH đã phê duyệt" : "1. Cá nhân đã tự chấm (Chờ BGH duyệt)";
+      } else {
+        if (currentAuthRole === "tt") workflowStatus = "2. Tổ trưởng đã thẩm định";
+        if (currentAuthRole === "bgh") workflowStatus = "3. BGH đã phê duyệt";
+      }
+
+      // Kiểm tra xem có tệp minh chứng nào đang tải lên Drive chưa xong không
+      for (const sc of Object.values(currentScores || {})) {
+        if (sc && Array.isArray(sc.files) && sc.files.some(f => f.uploading)) {
+          showCustomModal("⏳ Đang tải tệp minh chứng lên Google Drive, đồng chí vui lòng đợi vài giây cho tệp chuyển sang màu xanh rồi bấm Gửi lại nhé!");
+          return;
+        }
+      }
+
+      // Làm gọn dữ liệu trước khi đóng gói JSON gửi sang Google Sheets (chỉ giữ link Drive, loại bỏ base64/blob)
+      const cleanScoresForCloud = {};
+      for (const [k, v] of Object.entries(currentScores || {})) {
+        cleanScoresForCloud[k] = {
+          qty: v.qty || "",
+          self: v.self,
+          lead: v.lead,
+          bgh: v.bgh,
+          note: v.note || "",
+          files: (v.files || []).map(f => ({
+            name: f.name,
+            size: f.size,
+            type: f.type,
+            driveUrl: f.driveUrl || (f.url && !f.url.startsWith("blob:") ? f.url : "")
+          }))
+        };
+      }
+
+      const detailPayload = {
+        role: currentRoleKey,
+        empName,
+        empPosition,
+        empDepartment,
+        evalPeriod,
+        scores: cleanScoresForCloud,
+        bonuses: Array.from(activeBonuses),
+        leadComment: document.getElementById("leadCommentInput").value,
+        bghComment: document.getElementById("bghCommentInput").value
+      };
+
+      const record = {
+        id: getRecordId(evalPeriod, empName),
+        empName,
+        empPosition,
+        empDepartment,
+        evalPeriod,
+        roleKey: currentRoleKey,
+        status: workflowStatus,
+        selfScore: scores3.selfTotal,
+        leadScore: scores3.leadTotal,
+        bghScore: scores3.bghTotal,
+        selfRank: scores3.selfRank,
+        leadRank: scores3.leadRank,
+        bghRank: scores3.bghRank,
+        totalScore: scores3.activeTotal,
+        rank: scores3.activeRank,
+        leadComment: detailPayload.leadComment,
+        bghComment: detailPayload.bghComment,
+        updatedAt: new Date().toLocaleString("vi-VN"),
+        payloadJson: JSON.stringify(detailPayload)
+      };
+
+      // Cập nhật bộ nhớ cục bộ
+      const idx = cloudUnitRecords.findIndex(r => r.empName === empName && r.evalPeriod === evalPeriod);
+      if (idx >= 0) cloudUnitRecords[idx] = record;
+      else cloudUnitRecords.push(record);
+      /* Đã tắt lưu cache KPI_915_VTVL_UNIT_RECORDS vào localStorage để tránh lỗi tràn bộ nhớ 5MB */
+      refreshMissingCountBadge();
+
+      if (!KPI_GAS_URL) {
+        showCustomModal(`✅ Đã lưu tạm hồ sơ của đ/c <strong>${empName}</strong> (${workflowStatus}) trên máy.<br><br>⚠️ Để tự động đổ về Google Sheets cho Tổ trưởng, BGH và Thư ký tổng hợp, đồng chí vui lòng gắn link Google Sheets ở <strong>Tab 5</strong>.`);
+        return;
+      }
+
+      try {
+        await fetch(KPI_GAS_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(record)
+        });
+        setTimeout(() => syncFromGoogleSheets(false), 1200);
+        showCustomModal(`✅ Đã gửi thành công kết quả đánh giá KPI của đ/c <strong>${empName}</strong> lên Google Sheets!<br>• Trạng thái: <strong>${workflowStatus}</strong><br>• Điểm tổng hợp: <strong>${scores3.activeTotal.toFixed(1)} điểm (${scores3.activeRank})</strong>`);
+      } catch (err) {
+        showCustomModal("❌ Lỗi khi gửi dữ liệu lên Google Sheets: " + err.message);
+      }
+    }
+
+    // Override nút gửi trên Header và các sự kiện đổi tên/tổ
+    handleShareButtonAction = function() {
+      submitKpiToCloud();
+    };
 
     const _origHandleNameChange = handleNameChange;
     handleNameChange = function(selectedName) {
@@ -2688,6 +4980,7 @@
       document.getElementById("customModalBox").classList.remove("wide-modal");
       document.getElementById("customModalHeader").innerHTML = `<i class="fa-solid fa-circle-check"></i> THÔNG BÁO`;
     }
+  
   </script>
 </body>
 </html>
