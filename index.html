@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.23.v49";
+      var APP_VERSION = "2026.12.23.v50";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "49") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "50") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "49") {
-            url.searchParams.set("v", "49");
+          if (url.searchParams.get("v") !== "50") {
+            url.searchParams.set("v", "50");
             window.location.replace(url.toString());
           }
         }
@@ -2408,7 +2408,7 @@
     }
 
     function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V35");
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V36");
       if (saved) {
         try {
           KPI_ROLES = JSON.parse(saved);
@@ -2817,7 +2817,7 @@
     }
 
     function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V35", JSON.stringify(KPI_ROLES));
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V36", JSON.stringify(KPI_ROLES));
       renderApp();
       showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
     }
@@ -2825,7 +2825,7 @@
     function resetCriteriaToDefault() {
       showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
         KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V35");
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V36");
         renderConfigTable();
         renderApp();
         showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
@@ -3295,7 +3295,7 @@
       document.getElementById("val-col1").textContent = p1.toFixed(1);
       document.getElementById("max-col1").textContent = maxP1 || 30;
       document.getElementById("val-col2").textContent = p2.toFixed(1);
-      document.getElementById("max-col2").textContent = maxP2 || 70;
+      document.getElementById("max-col2").textContent = (maxP2 === 50 ? 70 : (maxP2 || 70));
       document.getElementById("max-total-base").textContent = baseMax;
       document.getElementById("val-bonus").textContent = part3PlusBonus.toFixed(1);
       var _bs = document.getElementById("bonusScoreText"); if (_bs) _bs.textContent = bonusScore.toFixed(1);
