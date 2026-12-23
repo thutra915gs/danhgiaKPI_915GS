@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.23.v41";
+      var APP_VERSION = "2026.12.23.v47";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "41") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "47") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "41") {
-            url.searchParams.set("v", "41");
+          if (url.searchParams.get("v") !== "47") {
+            url.searchParams.set("v", "47");
             window.location.replace(url.toString());
           }
         }
@@ -717,7 +717,7 @@
         </div>
         <div class="metric-card blue-bar">
           <div class="metric-title">Phần II (Nhiệm vụ VTVL)</div>
-          <div class="metric-value"><span id="val-col2">50.0</span> / <span id="max-col2">50</span></div>
+          <div class="metric-value"><span id="val-col2">70.0</span> / <span id="max-col2">70</span></div>
           <div class="metric-desc">Theo danh mục công việc Biểu A1-A2</div>
         </div>
         <div class="metric-card orange-bar">
@@ -727,7 +727,7 @@
         </div>
         <div class="metric-card">
           <div class="metric-title">TỔNG ĐIỂM & XẾP LOẠI</div>
-          <div class="metric-value"><span id="val-total" style="color: var(--green-dark);">90.0</span> <span>/ <span id="max-total-base">90</span>+10</span></div>
+          <div class="metric-value"><span id="val-total" style="color: var(--green-dark);">100.0</span> <span>/ <span id="max-total-base">100</span>+P.III</span></div>
           <div>
             <span id="badge-rank" class="rank-badge rank-a">Mức 1: Xuất sắc</span>
           </div>
@@ -1247,7 +1247,7 @@
       "Đặng Thị Nguyệt": "Tổ 1, 2, 3",
       "Bùi Thị Hảo": "Tổ 1, 2, 3",
       "Hứa Thu Hiền": "Tổ 1, 2, 3",
-      "Trần Lệ Thu": "Tổ 1, 2, 3",
+      "Trần Lệ Thu": "Phân hiệu 2",
       "Lý Thị Trang": "Tổ 1, 2, 3",
       "Nguyễn Thị Thu Hằng": "Tổ 1, 2, 3",
       "Dương Thu Hường": "Tổ 1, 2, 3",
@@ -1373,130 +1373,130 @@
     const STAFF_CAMPUS_MAP = {
       "Hoàng Thị Thu Hằng": "Trường chính",
       "Nguyễn Thùy Linh": "Trường chính",
-      "Đặng Thị Nguyệt": "Tiểu học Gia Sàng",
-      "Bùi Thị Hảo": "Tiểu học Gia Sàng",
-      "Hứa Thu Hiền": "Tiểu học Gia Sàng",
-      "Trần Lệ Thu": "Tiểu học Gia Sàng",
-      "Lý Thị Trang": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Thu Hằng": "Tiểu học Gia Sàng",
+      "Đặng Thị Nguyệt": "Trường chính",
+      "Bùi Thị Hảo": "Trường chính",
+      "Hứa Thu Hiền": "Trường chính",
+      "Trần Lệ Thu": "Phân hiệu 2",
+      "Lý Thị Trang": "Trường chính",
+      "Nguyễn Thị Thu Hằng": "Phân hiệu 2",
       "Dương Thu Hường": "Trường chính",
       "Vi Thị Nga": "Trường chính",
-      "Luân Thị Hoài Thương": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Quỳnh": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Huyền Trang": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Chiên": "Tiểu học Gia Sàng",
-      "Tô Thị Đông": "Tiểu học Gia Sàng",
-      "Lý Thu Thảo": "Tiểu học Gia Sàng",
+      "Luân Thị Hoài Thương": "Trường chính",
+      "Nguyễn Thị Quỳnh": "Trường chính",
+      "Nguyễn Thị Huyền Trang": "Trường chính",
+      "Nguyễn Thị Chiên": "Trường chính",
+      "Tô Thị Đông": "Trường chính",
+      "Lý Thu Thảo": "Trường chính",
       "Nguyễn Thị Minh Huệ": "Trường chính",
-      "Bạch Thị Kim Oanh": "Tiểu học Gia Sàng",
-      "Đặng Thị Xiêm": "Tiểu học Gia Sàng",
-      "Nguyễn Ngọc Bích": "Tiểu học Gia Sàng",
-      "Hà Thanh Huyền": "Tiểu học Gia Sàng",
-      "Trần Thị Hồng Anh": "Tiểu học Gia Sàng",
-      "Nguyễn Thu Hằng": "Tiểu học Gia Sàng",
+      "Bạch Thị Kim Oanh": "Trường chính",
+      "Đặng Thị Xiêm": "Trường chính",
+      "Nguyễn Ngọc Bích": "Trường chính",
+      "Hà Thanh Huyền": "Trường chính",
+      "Trần Thị Hồng Anh": "Trường chính",
+      "Nguyễn Thu Hằng": "Trường chính",
       "Lưu Vũ Huyền Nhung": "Trường chính",
-      "Lê Thanh Hương": "Tiểu học Gia Sàng",
+      "Lê Thanh Hương": "Trường chính",
       "Chu Hải Anh": "Trường chính",
-      "Trần Lan Phương": "Tiểu học Gia Sàng",
-      "Trần Xuân Quý": "Tiểu học Gia Sàng",
+      "Trần Lan Phương": "Trường chính",
+      "Trần Xuân Quý": "Trường chính",
       "Chu Yến Nhi": "Trường chính",
       "Hoàng Hồng Thuý": "Trường chính",
-      "Dương Ngọc Mai": "Tiểu học Gia Sàng",
+      "Dương Ngọc Mai": "Trường chính",
       "Nguyễn Đàm Lâm": "Trường chính",
       "Lê Thị Nhàn": "Trường chính",
-      "Trần Thu Trang": "Tiểu học Gia Sàng",
-      "Lưu Thị Huệ": "Tiểu học Gia Sàng",
-      "Dương Thị Lan": "Tiểu học Gia Sàng",
-      "Trương Thị Hồng Nhung": "Tiểu học Gia Sàng",
+      "Trần Thu Trang": "Trường chính",
+      "Lưu Thị Huệ": "Trường chính",
+      "Dương Thị Lan": "Trường chính",
+      "Trương Thị Hồng Nhung": "Trường chính",
       "Nguyễn Thị Thanh Xuân": "Trường chính",
       "Nguyễn Thị Hà Giang": "Trường chính",
-      "Nguyễn Thị Huyền": "Tiểu học Gia Sàng",
-      "Vũ Thị Thi": "Tiểu học Gia Sàng",
-      "Ân Tiến Dũng": "Tiểu học Gia Sàng",
-      "Hứa Kim Chi": "Tiểu học Gia Sàng",
-      "Ngô Minh Thuỳ": "Tiểu học Gia Sàng",
-      "Nguyễn Hà Thu": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Thơm": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Thanh Thảo": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Huyền": "Trường chính",
+      "Vũ Thị Thi": "Trường chính",
+      "Ân Tiến Dũng": "Trường chính",
+      "Hứa Kim Chi": "Trường chính",
+      "Ngô Minh Thuỳ": "Trường chính",
+      "Nguyễn Hà Thu": "Trường chính",
+      "Nguyễn Thị Thơm": "Trường chính",
+      "Nguyễn Thị Thanh Thảo": "Trường chính",
       "Nguyễn Thị Thu Trà": "Trường chính",
-      "Dương Ngọc Ánh": "Tiểu học Gia Sàng",
+      "Dương Ngọc Ánh": "Trường chính",
       "Đoàn Thanh Tuấn": "Trường chính",
-      "Nguyễn Thị Nga": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Nga": "Trường chính",
       "Nguyễn Thị Hiền": "Trường chính",
-      "Nguyễn Thị Kim Hoa": "Tiểu học Gia Sàng",
+      "Nguyễn Thị Kim Hoa": "Trường chính",
       "Nguyễn Thị Thu Thương": "Trường chính",
-      "Nguyễn Thị Hải": "Tiểu học Gia Sàng",
-      "Nguyễn Quỳnh Anh": "Tiểu học Gia Sàng",
-      "Vũ Minh Hiếu": "Tiểu học Gia Sàng",
-      "Nguyễn Huy Hoàng": "Tiểu học Gia Sàng",
-      "Vũ Thị Loan": "Tiểu học Gia Sàng",
-      "Hà Thị Phương Loan": "THCS Gia Sàng",
+      "Nguyễn Thị Hải": "Trường chính",
+      "Nguyễn Quỳnh Anh": "Trường chính",
+      "Vũ Minh Hiếu": "Trường chính",
+      "Nguyễn Huy Hoàng": "Trường chính",
+      "Vũ Thị Loan": "Trường chính",
+      "Hà Thị Phương Loan": "Trường chính",
       "Vương Thị Thủy": "Trường chính",
-      "Trần Thị Thu Hoài": "THCS Gia Sàng",
-      "Nguyễn Thị Khánh Hiền": "THCS Gia Sàng",
-      "Nguyễn Thị Kiều": "THCS Gia Sàng",
+      "Trần Thị Thu Hoài": "Trường chính",
+      "Nguyễn Thị Khánh Hiền": "Trường chính",
+      "Nguyễn Thị Kiều": "Trường chính",
       "Mai Phương Thảo": "Trường chính",
-      "Ma Thị Uyên": "THCS Gia Sàng",
-      "Nguyễn Thị Anh Ngọc": "THCS Gia Sàng",
-      "Lê Khắc Phúc": "THCS Gia Sàng",
+      "Ma Thị Uyên": "Trường chính",
+      "Nguyễn Thị Anh Ngọc": "Trường chính",
+      "Lê Khắc Phúc": "Trường chính",
       "Phạm Thị Bảo Yến": "Trường chính",
       "Đào Thị Vân Anh": "Trường chính",
       "Nguyễn Thị Hạnh": "Phân hiệu 1",
-      "Trần Thị Thanh Xuyên": "THCS Gia Sàng",
-      "Đào Thị Phương Nhung": "THCS Gia Sàng",
+      "Trần Thị Thanh Xuyên": "Trường chính",
+      "Đào Thị Phương Nhung": "Trường chính",
       "Đinh Thị Thanh Nam": "Trường chính",
-      "Trần Thị Hương": "THCS Gia Sàng",
+      "Trần Thị Hương": "Trường chính",
       "Nguyễn Hải Yến": "Trường chính",
-      "Dương Thị Hương": "THCS Gia Sàng",
-      "Phan Thị Hà": "THCS Gia Sàng",
-      "Dương Thị Kiều Anh": "THCS Gia Sàng",
-      "Dương Thị Uyên": "THCS Gia Sàng",
-      "Lê Thị Thanh Thuỷ": "THCS Gia Sàng",
-      "Nguyễn Lệ Quyên": "THCS Gia Sàng",
-      "Phạm Hữu Phúc": "THCS Gia Sàng",
-      "Nguyễn Ngọc Anh": "THCS Gia Sàng",
+      "Dương Thị Hương": "Trường chính",
+      "Phan Thị Hà": "Trường chính",
+      "Dương Thị Kiều Anh": "Trường chính",
+      "Dương Thị Uyên": "Trường chính",
+      "Lê Thị Thanh Thuỷ": "Trường chính",
+      "Nguyễn Lệ Quyên": "Trường chính",
+      "Phạm Hữu Phúc": "Trường chính",
+      "Nguyễn Ngọc Anh": "Trường chính",
       "Nguyễn Thị Hoàng Nguyên": "Trường chính",
       "Ngô Thị Thu Thuỷ": "Trường chính",
       "Lê Thị Hồng": "Trường chính",
       "Bùi Ngọc Viễn": "Trường chính",
       "Nguyễn Thị Đoan Trang": "Trường chính",
-      "Nguyễn Thị Thu": "THCS Gia Sàng",
-      "Thân Thị Hường": "THCS Gia Sàng",
-      "Đỗ Thị Thu Hiền": "THCS Gia Sàng",
+      "Nguyễn Thị Thu": "Trường chính",
+      "Thân Thị Hường": "Trường chính",
+      "Đỗ Thị Thu Hiền": "Trường chính",
       "Lê Minh Ngọc": "Trường chính",
       "Trịnh Ngọc Bích": "Trường chính",
-      "Nguyễn Thị Minh Phượng": "THCS Gia Sàng",
-      "Ninh Thị Bích Lụa": "THCS Gia Sàng",
-      "Trần Thị Anh": "THCS Gia Sàng",
-      "Hoàng Anh Tuấn": "THCS Gia Sàng",
-      "Vũ Thị Tuyết Nhung": "THCS Gia Sàng",
-      "Đào Thị Ngát": "THCS Gia Sàng",
-      "Dương Ngọc Lan": "THCS Gia Sàng",
-      "Trần Thị Thanh Hải": "THCS Gia Sàng",
-      "Ngô Thị Tân": "THCS Gia Sàng",
-      "Phan Thị Hồng": "THCS Gia Sàng",
+      "Nguyễn Thị Minh Phượng": "Trường chính",
+      "Ninh Thị Bích Lụa": "Trường chính",
+      "Trần Thị Anh": "Trường chính",
+      "Hoàng Anh Tuấn": "Trường chính",
+      "Vũ Thị Tuyết Nhung": "Trường chính",
+      "Đào Thị Ngát": "Trường chính",
+      "Dương Ngọc Lan": "Trường chính",
+      "Trần Thị Thanh Hải": "Trường chính",
+      "Ngô Thị Tân": "Trường chính",
+      "Phan Thị Hồng": "Trường chính",
       "Nguyễn Thị Liên Hương": "Trường chính",
       "Lê Quỳnh Anh": "Trường chính",
       "Trương Minh Quang": "Trường chính",
       "Phạm Thị Loan": "Trường chính",
       "Trần Thảo My": "Trường chính",
       "Dương Thị Thái": "Trường chính",
-      "Phạm Thị Mơ": "Tiểu học Gia Sàng",
+      "Phạm Thị Mơ": "Trường chính",
       "Dương Thị Vân": "Trường chính",
       "Trần Thị Thu Thảo": "Trường chính",
-      "Lê Thị Phương": "THCS Gia Sàng",
+      "Lê Thị Phương": "Trường chính",
       "Kim Thị Tâm": "Trường chính",
       "Hoàng Thị Huệ": "Trường chính",
       "Nguyễn Thị Liễu": "Trường chính",
       "Hoàng Thị Hương": "Trường chính",
       "Bùi Thị Thanh Hoàn": "Trường chính",
-      "Trần Thu Hoài": "Tiểu học Gia Sàng",
+      "Trần Thu Hoài": "Trường chính",
       "Bùi Thị Nhíp": "Trường chính",
-      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng",
+      "Nguyễn Thị Hồng Vân": "Trường chính",
       "Nguyễn Thị Thu Hà (TC)": "Trường chính",
-      "Nguyễn Thị Thu Hà (PH2)": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Thuỳ Linh (Văn)": "THCS Gia Sàng",
-      "Nguyễn Thị Thuỳ Linh (Tin)": "THCS Gia Sàng"
+      "Nguyễn Thị Thu Hà (PH2)": "Trường chính",
+      "Nguyễn Thị Thuỳ Linh (Văn)": "Trường chính",
+      "Nguyễn Thị Thuỳ Linh (Tin)": "Trường chính"
 };
 
     const BGH_CAMPUS_SCOPE = {
@@ -1708,9 +1708,15 @@
     }
 
     function getAssignedPHTForCampus(empName) {
-      const campus = typeof getStaffCampus === "function" ? getStaffCampus(empName) : "Trường chính";
-      if (campus === "Phân hiệu 1") return { name: "Nguyễn Thị Hồng Vân", label: "Phó Hiệu trưởng phụ trách Phân hiệu 1" };
-      if (campus === "Phân hiệu 2") return { name: "Trần Thu Hoài", label: "Phó Hiệu trưởng phụ trách Phân hiệu 2" };
+      const clean = (empName || "").trim();
+      const rawCampus = typeof getStaffCampus === "function" ? getStaffCampus(clean) : "Trường chính";
+      const c = String(rawCampus || "").toLowerCase();
+      if (c.includes("phân hiệu 1") || c.includes("ph1") || c.includes("cơ sở 1")) {
+        return { name: "Nguyễn Thị Hồng Vân", label: "Phó Hiệu trưởng phụ trách Phân hiệu 1" };
+      }
+      if (c.includes("phân hiệu 2") || c.includes("ph2") || c.includes("cơ sở 2")) {
+        return { name: "Trần Thu Hoài", label: "Phó Hiệu trưởng phụ trách Phân hiệu 2" };
+      }
       return { name: "Bùi Thị Nhíp", label: "Phó Hiệu trưởng phụ trách Trường chính" };
     }
 
@@ -1917,289 +1923,338 @@
 
     const PART_III_EXCELLENCE_BY_ROLE = {
       "gv_tieuhoc": {
-            "group": "Nhóm 1 – Giáo viên Tiểu học (dạy 9 môn đứng lớp)",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20% theo nhóm tương đồng): bắt buộc 01–02 minh chứng nổi trội đo được, không vi phạm kỷ luật/quy chế.",
+            "group": "Giáo viên cấp Tiểu học (NĐ 233/2026/NĐ-CP)",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng cho tự nguyện/xung phong có xác nhận của nhà trường hoặc sáng kiến/giải pháp được BGH phê duyệt.",
             "items": [
                   {
-                        "id": "XS-GVTH-01",
-                        "text": "Chất lượng HS hoàn thành xuất sắc/đạt chuẩn vượt chỉ tiêu đầu năm; tỷ lệ HS yếu giảm rõ rệt; nề nếp, dân vận & phụ huynh đồng thuận cao (kèm thống kê đầu/cuối năm, xác nhận Tổ CM/PHT/HT).",
-                        "pts": 4.0
+                        "id": "XS-TH-01",
+                        "pts": 3.0,
+                        "text": "Tự xung phong tham gia dự thi Giáo viên dạy giỏi (Cấp tỉnh: +3đ; Cấp phường: +1đ).",
+                        "evidence": "Xác nhận đăng ký dự thi GV dạy giỏi; Quyết định/Giấy chứng nhận công nhận cấp phường hoặc tỉnh."
                   },
                   {
-                        "id": "XS-GVTH-02",
-                        "text": "Hồ sơ & đánh giá thường xuyên (ClassDojo) chuẩn xác, đúng hạn, không sai sót khi kiểm tra chéo liên phân trường.",
-                        "pts": 2.0
+                        "id": "XS-TH-02",
+                        "pts": 4.0,
+                        "text": "Tham gia các cuộc thi khác do ngành giáo dục phát động dành cho GV có đạt giải (Cấp Quốc gia: +4đ; Cấp tỉnh: +3đ).",
+                        "evidence": "Quyết định/Giấy chứng nhận đạt giải cấp tỉnh hoặc quốc gia do ngành giáo dục cấp."
                   },
                   {
-                        "id": "XS-GVTH-03",
-                        "text": "Có HS đạt giải cấp tỉnh/quốc gia do trực tiếp bồi dưỡng HOẶC chủ trì 01 chuyên đề CM/CN/tiết dạy minh họa (AI/STEM/học liệu số) được nhân rộng.",
-                        "pts": 4.0
+                        "id": "XS-TH-03",
+                        "pts": 4.0,
+                        "text": "Trực tiếp hướng dẫn HS thi các cuộc thi do ngành phát động và được tính điểm thi đua tập thể (Cấp Quốc gia: +4đ; Cấp tỉnh: +3đ).",
+                        "evidence": "Quyết định phân công hướng dẫn; Giấy chứng nhận giải của HS; Bảng tính điểm thi đua tập thể."
+                  },
+                  {
+                        "id": "XS-TH-04",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới, áp dụng hiệu quả và lan tỏa được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Văn bản phê duyệt/công nhận của Ban Giám hiệu; Minh chứng áp dụng."
+                  },
+                  {
+                        "id": "XS-TH-05",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Hồ sơ/link truyền thông thương hiệu nhà trường."
                   }
             ]
       },
       "gv_thcs": {
-            "group": "Nhóm 4 & 5 – Giáo viên THCS (có chủ nhiệm / không chủ nhiệm)",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): ưu tiên thành tích HSG/thi vào 10/mặt bằng môn → sáng kiến/chuyên đề áp dụng thực tế → đóng góp nổi trội.",
+            "group": "Giáo viên cấp THCS (NĐ 233/2026/NĐ-CP)",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng cho tự nguyện/xung phong có xác nhận của nhà trường hoặc sáng kiến/giải pháp được BGH phê duyệt.",
             "items": [
                   {
-                        "id": "XS-GVTHCS-01",
-                        "text": "Chất lượng 2 mặt & nề nếp vượt cam kết, không bạo lực học đường/bỏ học (GVCN); hoặc điểm TB/tỷ lệ đạt chuẩn cao hơn mặt bằng chung (GVBM).",
-                        "pts": 4.0
+                        "id": "XS-THCS-01",
+                        "pts": 4.0,
+                        "text": "Tự xung phong ôn luyện, hướng dẫn HS thi KHKT, Khởi nghiệp, HSG lớp 9, TDTT (Cấp Quốc gia: +4đ; Cấp tỉnh: +3đ).",
+                        "evidence": "Giấy xác nhận đăng ký/giao nhiệm vụ của nhà trường; Quyết định/Giấy chứng nhận đạt giải cấp tỉnh hoặc quốc gia."
                   },
                   {
-                        "id": "XS-GVTHCS-02",
-                        "text": "Bồi dưỡng HSG/phụ đạo có kết quả rõ; xây dựng ngân hàng câu hỏi/học liệu dùng chung hoặc dân vận phụ huynh đồng thuận cao.",
-                        "pts": 2.0
+                        "id": "XS-THCS-02",
+                        "pts": 3.0,
+                        "text": "Tự xung phong dự thi Giáo viên dạy giỏi (Cấp tỉnh: +3đ; Cấp phường: +1đ).",
+                        "evidence": "Đơn/xác nhận đăng ký dự thi GV dạy giỏi; Quyết định/Giấy chứng nhận công nhận của cấp có thẩm quyền."
                   },
                   {
-                        "id": "XS-GVTHCS-03",
-                        "text": "Có sáng kiến/chuyên đề CM hoặc tiết dạy minh họa (AI/STEM) được đồng nghiệp áp dụng lan tỏa và có xác nhận của Tổ CM & BGH.",
-                        "pts": 4.0
+                        "id": "XS-THCS-03",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới, áp dụng hiệu quả và lan tỏa (chuyên môn, chủ nhiệm, công tác khác) được BGH phê duyệt.",
+                        "evidence": "Bản đăng ký sáng kiến; Văn bản phê duyệt/công nhận của Ban Giám hiệu; Minh chứng lan tỏa thực tế."
+                  },
+                  {
+                        "id": "XS-THCS-04",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của Ban Giám hiệu; Link/bài truyền thông, sản phẩm/giải pháp lan tỏa thương hiệu."
                   }
             ]
       },
       "gv_tpt": {
-            "group": "Nhóm 3 – Giáo viên Tổng phụ trách Đội",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): liên thông 3 điểm trường an toàn, đúng tiến độ & có mô hình lặp lại được.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-TPT-01",
-                        "text": "Chi đội/Liên đội xuất sắc; hoạt động truyền thống, trải nghiệm liên thông 3 điểm trường an toàn; hồ sơ Đội khoa học, nghi thức & PTC nề nếp.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-TPT-02",
-                        "text": "Triển khai được 01 mô hình măng non/KNS/ATGT có tính lặp lại; được Đoàn/Đội cấp trên hoặc BGH biểu dương.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "gv_ptpt": {
-            "group": "Nhóm 3b – Phó Tổng phụ trách Đội (điểm trường)",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): phối hợp liên thông 3 điểm trường & tự chủ hoạt động điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-PTPT-01",
-                        "text": "Dạy đủ định mức; cụ thể hóa kế hoạch Đội & điều hành chào cờ/thể dục tại điểm trường đúng chỉ đạo TPT.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-PTPT-02",
-                        "text": "Tự chủ mô hình/hoạt động điểm trường được nhân rộng; chuẩn hóa theo dõi thi đua/ClassDojo rút ngắn thời gian chốt số liệu; phát hiện sớm ca nguy cơ.",
-                        "pts": 5.0
-                  }
-            ]
-      },
-      "nv_yte": {
-            "group": "Nhóm 6 – Nhân viên Y tế trường học",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): cải tiến vượt quy trình, tối ưu hiệu quả & phục vụ đồng bộ 3 điểm trường, không phản ánh tiêu cực.",
-            "items": [
-                  {
-                        "id": "XS-YT-01",
-                        "text": "Sáng tạo vượt quy trình (cảnh báo dịch bệnh/ATTP, quy trình sơ cứu/lưu hồ sơ) được BGH chấp thuận & áp dụng ổn định trên 3 điểm trường.",
-                        "pts": 5.0
-                  },
-                  {
-                        "id": "XS-YT-02",
-                        "text": "Tối ưu hiệu quả/tiết kiệm vật tư; chia sẻ cách làm mới & chủ động gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
-                  }
-            ]
-      },
-      "nv_tuvan": {
-            "group": "Nhóm 6 – Nhân viên Tư vấn học sinh",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): giải pháp hỗ trợ HS – PH có sản phẩm đo được & lan tỏa 3 điểm trường.",
-            "items": [
-                  {
-                        "id": "XS-TV-01",
-                        "text": "Sáng tạo vượt quy trình (bộ phiếu/kịch bản/quy trình sàng lọc & tham vấn) được BGH chấp thuận, bảo mật tuyệt đối.",
-                        "pts": 5.0
-                  },
-                  {
-                        "id": "XS-TV-02",
-                        "text": "Hiệu quả hỗ trợ/hướng nghiệp đo được; chia sẻ cách làm mới & gánh vác việc đột xuất trên 3 điểm trường, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_ketoan": {
-            "group": "Nhóm 6 – Nhân viên Kế toán",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): cải tiến biểu mẫu/đối chiếu, tối ưu chi phí & phục vụ đồng bộ 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-KT-01",
-                        "text": "Cải tiến quy trình/biểu mẫu tự động/đối chiếu vượt chuẩn, rút ngắn thời gian xử lý & giảm sai sót.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-KT-02",
-                        "text": "Tối ưu chi phí/định mức, quyết toán đúng hạn; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_thuquy": {
-            "group": "Nhóm 6 – Nhân viên Thủ quỹ",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): chuẩn hóa thu – chi/quỹ, an toàn tuyệt đối & phục vụ đồng bộ 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-TQ-01",
-                        "text": "Cải tiến quy trình đối chiếu thu – chi/quỹ, rút ngắn thời gian chốt số liệu & giảm sai sót.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-TQ-02",
-                        "text": "Bảo toàn tuyệt đối quỹ tiền mặt/két sắt/chứng từ; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_vanthu": {
-            "group": "Nhóm 6 – Nhân viên Văn thư",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): số hóa/lưu trữ khoa học, rút ngắn xử lý & phục vụ đồng bộ 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-VT-01",
-                        "text": "Cải tiến quy trình tiếp nhận/phát hành/số hóa văn bản, phân loại lưu trữ khoa học được BGH công nhận.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-VT-02",
-                        "text": "Giảm sai sót/trả lại hồ sơ, cảnh báo sớm tiến độ; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
+                  }
+            ]
+      },
+      "nv_yte": {
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
+            "items": [
+                  {
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
+                  },
+                  {
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
+                  }
+            ]
+      },
+      "nv_tuvan": {
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
+            "items": [
+                  {
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
+                  },
+                  {
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_giaovu": {
-            "group": "Nhóm 6 – Nhân viên Giáo vụ",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): chuẩn hóa dữ liệu/Học bạ số & phục vụ đồng bộ 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-GVU-01",
-                        "text": "Cải tiến biểu mẫu/quy trình đối chiếu dữ liệu HS, tuyển sinh, Học bạ số rút ngắn thời gian & giảm sai sót.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-GVU-02",
-                        "text": "Chốt số liệu kịp thời, chính xác trên 3 điểm trường; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_thuvien": {
-            "group": "Nhóm 6 – Nhân viên Thư viện",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): tăng khai thác đọc/học liệu & lan tỏa 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-TVB-01",
-                        "text": "Cải tiến phân loại/tra cứu/không gian đọc & truyền thông sách có hiệu quả đo được trên 3 điểm trường.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-TVB-02",
-                        "text": "Tối ưu kiểm kê/bảo quản; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_thietbi": {
-            "group": "Nhóm 6 – Nhân viên Thiết bị, thí nghiệm",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): bảo trì/vận hành ổn định, giảm sự cố & hỗ trợ 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-TB-01",
-                        "text": "Cải tiến quy trình chuẩn bị thí nghiệm/STEM & bảo trì dự phòng giảm sự cố trên 3 điểm trường.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-TB-02",
-                        "text": "Tối ưu chi phí linh kiện/vận hành; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_thuvien_thietbi": {
-            "group": "Nhóm 6 – Kiêm nhiệm Thư viện – Thiết bị",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): vận hành đồng bộ 2 mảng (hoặc thiết bị đơn lẻ) & lan tỏa.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-TVTB-01",
-                        "text": "Cải tiến quy trình quản lý sách/TBDH/STEM rút ngắn thời gian & tăng mức độ khai thác thực tế.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-TVTB-02",
-                        "text": "Chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_quantri": {
-            "group": "Nhóm 6 – Nhân viên Quản trị công sở",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): cảnh quan/an toàn/sửa chữa chủ động & tiết kiệm 3 điểm trường.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-QT-01",
-                        "text": "Cải tiến quy trình bảo trì CSVC, PCCC, vệ sinh – cảnh quan 3 điểm trường được BGH công nhận.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-QT-02",
-                        "text": "Tối ưu chi phí sửa chữa; chia sẻ cách làm & gánh vác việc đột xuất không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "nv_htkt": {
-            "group": "Nhóm 6 – Hỗ trợ giáo dục người khuyết tật",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), trần ≤ 20%): hỗ trợ hòa nhập hiệu quả, an toàn & có minh chứng tiến bộ.",
+            "group": "Tất cả CBQL, GV, NV (Nhân viên) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-HTKT-01",
-                        "text": "Cải tiến học liệu/phương pháp hỗ trợ HS khuyết tật có chuyển biến rõ rệt, an toàn tuyệt đối.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-HTKT-02",
-                        "text": "Chia sẻ cách làm & phối hợp đồng bộ 3 điểm trường, không đùn đẩy, không phản ánh tiêu cực.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "bgh_ht": {
-            "group": "Người đứng đầu đơn vị (Hiệu trưởng)",
-            "rule": "NĐ 233/2026/NĐ-CP (Điều 12): mức xếp loại của người đứng đầu không cao hơn mức xếp loại của đơn vị.",
+            "group": "Tất cả CBQL, GV, NV (Cán bộ quản lý) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-HT-01",
-                        "text": "Điều hành thống nhất 3 điểm trường; hoàn thành vượt chỉ tiêu kế hoạch & chuyển đổi số/KPI.",
-                        "pts": 5.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-HT-02",
-                        "text": "Công khai minh bạch, đoàn kết nội bộ vững mạnh, không có khiếu nại/vi phạm kỷ luật.",
-                        "pts": 5.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       },
       "bgh_pht": {
-            "group": "Nhóm 8 – Viên chức quản lý (Phó Hiệu trưởng)",
-            "rule": "NĐ 233/2026/NĐ-CP (≥ 80/90đ (P.I 30 + P.II 50 + P.III 10), kiểm soát trần ≤ 20%/tổ): kỷ cương, chất lượng thực chất theo cấp học, đoàn kết, sáng kiến & tiết kiệm CSVC.",
+            "group": "Tất cả CBQL, GV, NV (Cán bộ quản lý) – NĐ 233/2026/NĐ-CP",
+            "rule": "Khung điểm: Phần I (30) + Phần II (70) + Phần III (Điểm cộng theo NĐ 233/2026/NĐ-CP, trần xếp loại XS ≤ 20%). Chỉ cộng khi có xác nhận/phê duyệt/ghi nhận của BGH.",
             "items": [
                   {
-                        "id": "XS-PHT-01",
-                        "text": "Kỷ cương, nề nếp, an toàn trường học tại điểm trường phụ trách (không bạo lực/vi phạm đạo đức); điều hành thông tin thông suốt, giải quyết tại chỗ.",
-                        "pts": 4.0
+                        "id": "XS-ALL-01",
+                        "pts": 2.0,
+                        "text": "Tự đăng ký sáng kiến có tính mới trong nhiệm vụ được giao, áp dụng có hiệu quả và lan tỏa trong công tác giáo dục, được BGH phê duyệt công nhận.",
+                        "evidence": "Bản đăng ký sáng kiến; Quyết định/văn bản phê duyệt công nhận của BGH; Minh chứng hiệu quả thực tế."
                   },
                   {
-                        "id": "XS-PHT-02",
-                        "text": "Chất lượng thực chất theo cấp học (TH: không HS yếu trừ hồ sơ đặc biệt; THCS: vượt chỉ tiêu thi vào THPT); đoàn kết nội bộ & sáng kiến quản lý lan tỏa.",
-                        "pts": 3.0
-                  },
-                  {
-                        "id": "XS-PHT-03",
-                        "text": "Kiểm soát trần ≤ 20% các tổ CM công tâm, minh bạch; quản lý CSVC không thất thoát, lãng phí, tiết kiệm kinh phí.",
-                        "pts": 3.0
+                        "id": "XS-ALL-02",
+                        "pts": 2.0,
+                        "text": "Có tư duy, ý tưởng, giải pháp mang lại giá trị lan tỏa lớn về hình ảnh, thương hiệu Trường TH&THCS 915 Gia Sàng, được BGH ghi nhận.",
+                        "evidence": "Văn bản/biên bản ghi nhận của BGH; Sản phẩm/link truyền thông quảng bá thương hiệu nhà trường."
                   }
             ]
       }
@@ -2219,35 +2274,31 @@
       const bonusSection = document.querySelector("#module-eval .bonus-box")?.closest("section.card");
       if (!tbody) return;
 
-      // Remove old panel if any
       const oldPanel = document.getElementById("partIIIExcellencePanel");
       if (oldPanel) oldPanel.remove();
 
-      // Remove previously injected Phần III rows in tbody
       tbody.querySelectorAll("tr.part3-row, tr.part3-header-row").forEach(tr => tr.remove());
 
-      // Check flow columns currently visible from header
       const thLead = document.getElementById("th-lead");
       const thBgh = document.getElementById("th-bgh");
       const showLead = thLead ? thLead.style.display !== "none" : true;
       const showBgh = thBgh ? thBgh.style.display !== "none" : true;
       const colSpanAll = 5 + (showLead ? 1 : 0) + (showBgh ? 1 : 0);
 
-      // Insert Phần III header row
       const hdrTr = document.createElement("tr");
       hdrTr.className = "part3-header-row";
       hdrTr.innerHTML = `
         <td colspan="${colSpanAll}" style="background:#fff7ed; color:#9a3412; font-weight:800; border-top:2px solid #ea580c; border-bottom:1px solid #fdba74;">
-          <i class="fa-solid fa-crown"></i> PHẦN III: TIÊU CHÍ VƯỢT TRỘI (10.0 ĐIỂM – NĐ 233/2026/NĐ-CP) — ${cfg.group}
+          <i class="fa-solid fa-crown"></i> PHẦN III: ĐIỂM CỘNG XẾP LOẠI HOÀN THÀNH XUẤT SẮC (NĐ 233/2026/NĐ-CP) — ${cfg.group}
           <div style="font-size:0.76rem; font-weight:600; color:#7c2d12; margin-top:3px;">${cfg.rule}</div>
         </td>
       `;
       tbody.appendChild(hdrTr);
 
-      // Insert each Phần III item with identical structure to Phần I & II (including evidence link + file attach)
-      (cfg.items || []).forEach((it, idx) => {
+      (cfg.items || []).forEach((it) => {
         const p3Key = "P3_" + it.id;
         const scObj = currentScores[p3Key] || { self: "", lead: "", bgh: "", note: "", files: [] };
+        const evText = it.evidence || cfg.rule || "";
         const tr = document.createElement("tr");
         tr.className = "part3-row";
         const filesHtml = (scObj.files || []).map((fn, fIdx) => `
@@ -2261,18 +2312,18 @@
           <td style="text-align:center;"><span class="badge-code" style="background:#fff7ed; color:#9a3412; border-color:#fdba74;">${it.id}</span></td>
           <td>
             <div style="font-weight:700; color:#0f172a;">${it.text}</div>
-            <div class="rule-note" style="border-left-color:#ea580c;">Hồ sơ minh chứng bắt buộc: ${cfg.rule}</div>
+            <div class="rule-note" style="border-left-color:#ea580c;"><b>Hồ sơ minh chứng kèm theo:</b> ${evText}</div>
           </td>
           <td style="text-align:center; font-weight:800; color:#9a3412;">${Number(it.pts || 0).toFixed(1)}</td>
           <td style="text-align:center;">
-            <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score" value="""}"
+            <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score" value="${scObj.self ?? ""}"
               oninput="updateCriteriaScore('${p3Key}', 'self', this.value, ${it.pts})">
           </td>
         `;
         if (showLead) {
           cells += `
             <td style="text-align:center;">
-              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-lead" value="""}"
+              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-lead" value="${scObj.lead ?? ""}"
                 oninput="updateCriteriaScore('${p3Key}', 'lead', this.value, ${it.pts})">
             </td>
           `;
@@ -2280,7 +2331,7 @@
         if (showBgh) {
           cells += `
             <td style="text-align:center;">
-              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-bgh" value="""}"
+              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-bgh" value="${scObj.bgh ?? ""}"
                 oninput="updateCriteriaScore('${p3Key}', 'bgh', this.value, ${it.pts})">
             </td>
           `;
@@ -2304,12 +2355,10 @@
         tbody.appendChild(tr);
       });
 
-      // Ensure Phần IV (Bonus) stays below Phần III
       if (bonusSection && bonusSection.parentNode) {
         bonusSection.parentNode.appendChild(bonusSection);
       }
     }
-
 
     let currentGroupCategory = "chuyenmon";
     let currentRoleKey = "gv_tieuhoc";
@@ -2360,7 +2409,7 @@
     }
 
     function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V27");
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V33");
       if (saved) {
         try {
           KPI_ROLES = JSON.parse(saved);
@@ -2769,7 +2818,7 @@
     }
 
     function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V27", JSON.stringify(KPI_ROLES));
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V33", JSON.stringify(KPI_ROLES));
       renderApp();
       showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
     }
@@ -2777,7 +2826,7 @@
     function resetCriteriaToDefault() {
       showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
         KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V27");
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V33");
         renderConfigTable();
         renderApp();
         showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
@@ -3218,18 +3267,38 @@
         else p2 += sc;
       });
 
+      // Phần III: Điểm cộng xếp loại "Hoàn thành xuất sắc nhiệm vụ" theo NĐ 233/2026/NĐ-CP
+      let p3 = 0, maxP3 = 0;
+      const p3Cfg = typeof getPartIIIConfig === "function" ? getPartIIIConfig(currentRoleKey) : null;
+      if (p3Cfg && Array.isArray(p3Cfg.items)) {
+        p3Cfg.items.forEach(it => {
+          maxP3 += Number(it.pts || 0);
+          const sc3 = currentScores["P3_" + it.id]?.[evalColKey];
+          if (sc3 !== undefined && sc3 !== "" && !isNaN(parseFloat(sc3))) {
+            p3 += parseFloat(sc3);
+          }
+        });
+      }
+
       let bonusScore = 0;
       BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonusScore += b.pts; });
       if (bonusScore > 10) bonusScore = 10;
 
-      const finalTotal = Math.min(110, p1 + p2 + bonusScore);
+      const baseMax = 100;
+      const part3PlusBonus = p3 + bonusScore;
+      const finalTotal = p1 + p2 + part3PlusBonus;
+
+      const col2Desc = document.querySelector('#val-col2')?.closest('.metric-card')?.querySelector('.metric-desc');
+      if (col2Desc) {
+        col2Desc.textContent = "Khung chuẩn: Phần I (30) + Phần II (70) = 100";
+      }
 
       document.getElementById("val-col1").textContent = p1.toFixed(1);
-      document.getElementById("max-col1").textContent = maxP1;
+      document.getElementById("max-col1").textContent = maxP1 || 30;
       document.getElementById("val-col2").textContent = p2.toFixed(1);
-      document.getElementById("max-col2").textContent = maxP2;
-      document.getElementById("max-total-base").textContent = maxP1 + maxP2;
-      document.getElementById("val-bonus").textContent = bonusScore.toFixed(1);
+      document.getElementById("max-col2").textContent = maxP2 || 70;
+      document.getElementById("max-total-base").textContent = baseMax;
+      document.getElementById("val-bonus").textContent = part3PlusBonus.toFixed(1);
       document.getElementById("bonusScoreText").textContent = bonusScore.toFixed(1);
       document.getElementById("val-total").textContent = finalTotal.toFixed(1);
 
