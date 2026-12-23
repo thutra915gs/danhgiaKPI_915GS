@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.23.v32";
+      var APP_VERSION = "2026.12.23.v33";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "32") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "33") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "32") {
-            url.searchParams.set("v", "32");
+          if (url.searchParams.get("v") !== "33") {
+            url.searchParams.set("v", "33");
             window.location.replace(url.toString());
           }
         }
@@ -774,7 +774,7 @@
       <section class="card">
         <div class="bonus-box">
           <div class="bonus-header">
-            <div><i class="fa-solid fa-medal"></i> PHẦN III: TIÊU CHÍ ĐIỂM THƯỞNG CỐNG HIẾN VƯỢT MỨC (BONUS KPI - TỐI ĐA +10 ĐIỂM)</div>
+            <div><i class="fa-solid fa-medal"></i> PHẦN IV: TIÊU CHÍ ĐIỂM THƯỞNG CỐNG HIẾN VƯỢT MỨC (BONUS KPI - TỐI ĐA +10 ĐIỂM)</div>
             <div>Điểm thưởng đạt: <span id="bonusScoreText" style="font-size: 1.15rem; color: var(--orange-main);">0</span>/10 đ</div>
           </div>
           <div class="bonus-list" id="bonusListContainer"></div>
@@ -2051,33 +2051,100 @@
     }
 
     function renderBonusBoxForCurrentRole() {
-      const box = document.querySelector("#module-eval .bonus-box");
-      if (!box) return;
       const cfg = getPartIIIConfig(currentRoleKey);
-      let panel = document.getElementById("partIIIExcellencePanel");
-      if (!panel) {
-        panel = document.createElement("div");
-        panel.id = "partIIIExcellencePanel";
-        panel.style.cssText = "margin-top:14px; padding:12px 14px; background:#fff7ed; border:1.5px solid #fdba74; border-radius:10px;";
-        box.appendChild(panel);
-      }
-      const listHtml = (cfg.items || []).map(it => {
-        const checked = activeBonuses.has(it.id) ? "checked" : "";
-        return `
-          <label class="bonus-item" style="border-color:#fed7aa;">
-            <input type="checkbox" data-bonus-id="${it.id}" ${checked} onchange="toggleBonusItem('${it.id}', this.checked)">
-            <div class="bonus-item-desc">${it.text}</div>
-            <div class="bonus-pts">+${it.pts}đ</div>
-          </label>
-        `;
-      }).join("");
-      panel.innerHTML = `
-        <div style="font-weight:800; color:#9a3412; font-size:0.88rem; margin-bottom:6px;">
-          <i class="fa-solid fa-crown"></i> PHẦN III (NĐ 233/2026/NĐ-CP) – TIÊU CHÍ XÉT "HOÀN THÀNH XUẤT SẮC" RIÊNG CHO: ${cfg.group}
-        </div>
-        <div style="font-size:0.79rem; color:#7c2d12; margin-bottom:10px;">${cfg.rule}</div>
-        <div class="bonus-list">${listHtml}</div>
+      const tbody = document.getElementById("kpiTableBody");
+      const bonusSection = document.querySelector("#module-eval .bonus-box")?.closest("section.card");
+      if (!tbody) return;
+
+      // Remove old panel if any
+      const oldPanel = document.getElementById("partIIIExcellencePanel");
+      if (oldPanel) oldPanel.remove();
+
+      // Remove previously injected Phần III rows in tbody
+      tbody.querySelectorAll("tr.part3-row, tr.part3-header-row").forEach(tr => tr.remove());
+
+      // Check flow columns currently visible from header
+      const thLead = document.getElementById("th-lead");
+      const thBgh = document.getElementById("th-bgh");
+      const showLead = thLead ? thLead.style.display !== "none" : true;
+      const showBgh = thBgh ? thBgh.style.display !== "none" : true;
+      const colSpanAll = 5 + (showLead ? 1 : 0) + (showBgh ? 1 : 0);
+
+      // Insert Phần III header row
+      const hdrTr = document.createElement("tr");
+      hdrTr.className = "part3-header-row";
+      hdrTr.innerHTML = `
+        <td colspan="${colSpanAll}" style="background:#fff7ed; color:#9a3412; font-weight:800; border-top:2px solid #ea580c; border-bottom:1px solid #fdba74;">
+          <i class="fa-solid fa-crown"></i> PHẦN III: TIÊU CHÍ VƯỢT TRỘI (MỨC HOÀN THÀNH XUẤT SẮC – NĐ 233/2026/NĐ-CP) — ${cfg.group}
+          <div style="font-size:0.76rem; font-weight:600; color:#7c2d12; margin-top:3px;">${cfg.rule}</div>
+        </td>
       `;
+      tbody.appendChild(hdrTr);
+
+      // Insert each Phần III item with identical structure to Phần I & II (including evidence link + file attach)
+      (cfg.items || []).forEach((it, idx) => {
+        const p3Key = "P3_" + it.id;
+        const scObj = currentScores[p3Key] || { self: "", lead: "", bgh: "", note: "", files: [] };
+        const tr = document.createElement("tr");
+        tr.className = "part3-row";
+        const filesHtml = (scObj.files || []).map((fn, fIdx) => `
+          <span class="file-tag">
+            <span class="file-tag-name" title="${fn}">${fn}</span>
+            <span class="file-tag-remove" onclick="removeEvidenceFile('${p3Key}', ${fIdx})">&times;</span>
+          </span>
+        `).join("");
+
+        let cells = `
+          <td style="text-align:center;"><span class="badge-code" style="background:#fff7ed; color:#9a3412; border-color:#fdba74;">${it.id}</span></td>
+          <td>
+            <div style="font-weight:700; color:#0f172a;">${it.text}</div>
+            <div class="rule-note" style="border-left-color:#ea580c;">Hồ sơ minh chứng bắt buộc: ${cfg.rule}</div>
+          </td>
+          <td style="text-align:center; font-weight:800; color:#9a3412;">${Number(it.pts || 0).toFixed(1)}</td>
+          <td style="text-align:center;">
+            <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score" value="${scObj.self ?? ""}"
+              oninput="updateCriteriaScore('${p3Key}', 'self', this.value, ${it.pts})">
+          </td>
+        `;
+        if (showLead) {
+          cells += `
+            <td style="text-align:center;">
+              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-lead" value="${scObj.lead ?? ""}"
+                oninput="updateCriteriaScore('${p3Key}', 'lead', this.value, ${it.pts})">
+            </td>
+          `;
+        }
+        if (showBgh) {
+          cells += `
+            <td style="text-align:center;">
+              <input type="number" step="0.5" min="0" max="${it.pts}" class="input-score highlight-bgh" value="${scObj.bgh ?? ""}"
+                oninput="updateCriteriaScore('${p3Key}', 'bgh', this.value, ${it.pts})">
+            </td>
+          `;
+        }
+        cells += `
+          <td>
+            <div class="evidence-cell">
+              <input type="text" class="input-text-sm" placeholder="Link Drive / mô tả minh chứng..." value="${scObj.note || ""}"
+                oninput="updateCriteriaNote('${p3Key}', this.value)">
+              <div class="file-attach-wrapper">
+                <label class="btn-attach-file">
+                  <i class="fa-solid fa-paperclip"></i> Đính kèm tệp
+                  <input type="file" multiple onchange="handleEvidenceFiles('${p3Key}', this.files)">
+                </label>
+                <div class="file-badge-list">${filesHtml}</div>
+              </div>
+            </div>
+          </td>
+        `;
+        tr.innerHTML = cells;
+        tbody.appendChild(tr);
+      });
+
+      // Ensure Phần IV (Bonus) stays below Phần III
+      if (bonusSection && bonusSection.parentNode) {
+        bonusSection.parentNode.appendChild(bonusSection);
+      }
     }
 
 
@@ -2130,7 +2197,7 @@
     }
 
     function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V18");
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V19");
       if (saved) {
         try {
           KPI_ROLES = JSON.parse(saved);
@@ -2539,7 +2606,7 @@
     }
 
     function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V18", JSON.stringify(KPI_ROLES));
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V19", JSON.stringify(KPI_ROLES));
       renderApp();
       showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
     }
@@ -2547,7 +2614,7 @@
     function resetCriteriaToDefault() {
       showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
         KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V18");
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V19");
         renderConfigTable();
         renderApp();
         showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
