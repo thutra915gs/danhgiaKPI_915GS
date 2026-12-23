@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.23.v31";
+      var APP_VERSION = "2026.12.23.v32";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "31") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "32") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "31") {
-            url.searchParams.set("v", "31");
+          if (url.searchParams.get("v") !== "32") {
+            url.searchParams.set("v", "32");
             window.location.replace(url.toString());
           }
         }
@@ -1901,6 +1901,186 @@
       { id: "BONUS-04", text: "Giải Khuyến khích / Sáng kiến kinh nghiệm được công nhận cấp cơ sở", pts: 1 }
     ];
 
+    const PART_III_EXCELLENCE_BY_ROLE = {
+      "gv_tieuhoc": {
+        "group": "Nhóm 1 – Giáo viên Tiểu học (dạy 9 môn / GVCN)",
+        "rule": "Trần ≤ 20% theo nhóm tương đồng (NĐ 233/2026/NĐ-CP); bắt buộc ≥ 90/100đ, không vi phạm kỷ luật/quy chế & có 01–02 minh chứng vượt trội thực chất.",
+        "items": [
+          { "id": "XS-GVTH-01", "text": "Chất lượng & nề nếp vượt chỉ tiêu đăng ký đầu năm; tỷ lệ HS yếu giảm rõ rệt (kèm thống kê đầu/cuối năm & xác nhận Tổ CM/PHT/HT).", "pts": 3 },
+          { "id": "XS-GVTH-02", "text": "Dân vận, phối hợp phụ huynh đồng thuận cao, không gây áp lực; hồ sơ & ClassDojo chuẩn xác, không sai sót khi kiểm tra chéo.", "pts": 2 },
+          { "id": "XS-GVTH-03", "text": "Có HS đạt giải do trực tiếp bồi dưỡng hoặc chủ trì 01 chuyên đề/tiết dạy đổi mới (AI/STEM/học liệu số) được nhân rộng.", "pts": 5 }
+        ]
+      },
+      "gv_thcs": {
+        "group": "Nhóm 4 & 5 – Giáo viên THCS (có chủ nhiệm / không chủ nhiệm)",
+        "rule": "Trần ≤ 20% theo nhóm tương đồng (NĐ 233/2026/NĐ-CP); ưu tiên thành tích mũi nhọn/thi vào 10/HSG → sáng kiến áp dụng thực tế → đóng góp đột xuất.",
+        "items": [
+          { "id": "XS-GVTHCS-01", "text": "Chất lượng 2 mặt & nề nếp vượt cam kết, không bạo lực học đường/bỏ học (GVCN); hoặc điểm TB/tỷ lệ đạt chuẩn cao hơn mặt bằng (GVBM).", "pts": 3 },
+          { "id": "XS-GVTHCS-02", "text": "Bồi dưỡng HSG/phụ đạo có kết quả rõ; xây dựng ngân hàng câu hỏi/học liệu dùng chung hoặc dân vận phụ huynh hiệu quả.", "pts": 2 },
+          { "id": "XS-GVTHCS-03", "text": "Có sáng kiến/chuyên đề đổi mới PPDH (AI/STEM) được đồng nghiệp áp dụng và có xác nhận của Tổ CM & BGH.", "pts": 5 }
+        ]
+      },
+      "gv_tpt": {
+        "group": "Nhóm 3 – Tổng phụ trách Đội (TPT)",
+        "rule": "Trần ≤ 20% theo nhóm tương đồng; ưu tiên giải/mô hình cấp Tỉnh/Trung ương → mô hình liên điểm trường nhân rộng.",
+        "items": [
+          { "id": "XS-TPT-01", "text": "Liên đội/chi đội xuất sắc; hoạt động truyền thống, trải nghiệm liên thông 3 điểm trường an toàn, đúng tiến độ.", "pts": 4 },
+          { "id": "XS-TPT-02", "text": "Đổi mới quản lý nề nếp, sinh hoạt Sao Nhi đồng; hồ sơ Đội khoa học; triển khai ≥ 01 mô hình măng non/KNS/ATGT lặp lại được.", "pts": 6 }
+        ]
+      },
+      "gv_ptpt": {
+        "group": "Nhóm 3b – Phó Tổng phụ trách Đội (điểm trường)",
+        "rule": "Trần ≤ 20% theo nhóm tương đồng; ưu tiên hiệu quả phối hợp liên thông 3 điểm trường & tính lặp lại của mô hình.",
+        "items": [
+          { "id": "XS-PTPT-01", "text": "Dạy đủ 12 tiết/tuần; cụ thể hóa kế hoạch Đội & điều hành chào cờ/thể dục tại điểm trường đúng chỉ đạo TPT.", "pts": 4 },
+          { "id": "XS-PTPT-02", "text": "Tự chủ mô hình/hoạt động điểm trường được nhân rộng; chuẩn hóa ClassDojo rút ngắn thời gian chốt số liệu; phát hiện sớm ca nguy cơ.", "pts": 6 }
+        ]
+      },
+      "nv_yte": {
+        "group": "Nhóm 6a – Nhân viên Y tế trường học",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu có sai sót chuyên môn, hết hạn thuốc hoặc lộ hồ sơ.",
+        "items": [
+          { "id": "XS-YT-01", "text": "Chủ động ngăn chặn sớm nguy cơ dịch bệnh/ATTP trên 3 điểm trường (không lây lan/ngộ độc); xử lý chuẩn xác ca cấp cứu phức tạp.", "pts": 5 },
+          { "id": "XS-YT-02", "text": "Xây dựng bản đồ cảnh báo bệnh nền/dị ứng cho bếp ăn – GVCN – Thể dục; tập huấn sơ cứu thực hành có đo lường.", "pts": 5 }
+        ]
+      },
+      "nv_tuvan": {
+        "group": "Nhóm 6b – Nhân viên Tư vấn học sinh",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; bắt buộc bảo mật thông tin HS và có chuyển biến đo lường được.",
+        "items": [
+          { "id": "XS-TV-01", "text": "Rà soát ClassDojo hằng tuần (4–5 tuần/tháng) chọn HS vinh danh minh bạch, gắn cảnh báo sớm tâm lý/hành vi.", "pts": 5 },
+          { "id": "XS-TV-02", "text": "Hồ sơ theo dõi sau can thiệp có chuyển biến đo lường được; hướng nghiệp lớp 9 hiệu quả; bộ phiếu/kịch bản dùng chung 3 điểm trường.", "pts": 5 }
+        ]
+      },
+      "nv_ketoan": {
+        "group": "Nhóm 6c – Hành chính – Tài chính – Lưu trữ (Kế toán)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu sai sót chứng từ, chi sai mục lục hoặc chậm quyết toán.",
+        "items": [
+          { "id": "XS-KT-01", "text": "Cải tiến quy trình/biểu mẫu/đối chiếu vượt chuẩn, rút ngắn thời gian xử lý & giảm sai sót.", "pts": 5 },
+          { "id": "XS-KT-02", "text": "Tối ưu chi phí/định mức, quyết toán đúng hạn, phục vụ đồng bộ 3 điểm trường, không phản ánh tiêu cực.", "pts": 5 }
+        ]
+      },
+      "nv_thuquy": {
+        "group": "Nhóm 6c – Hành chính – Tài chính – Lưu trữ (Thủ quỹ)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu tồn quỹ sai lệch, chậm nộp ngân hàng hoặc thiếu biên lai.",
+        "items": [
+          { "id": "XS-TQ-01", "text": "Cải tiến quy trình đối chiếu thu – chi bán trú/xã hội hóa, rút ngắn thời gian chốt quỹ.", "pts": 5 },
+          { "id": "XS-TQ-02", "text": "Bảo toàn tuyệt đối quỹ tiền mặt/két sắt/chứng từ; phục vụ đồng bộ 3 điểm trường, không phản ánh tiêu cực.", "pts": 5 }
+        ]
+      },
+      "nv_vanthu": {
+        "group": "Nhóm 6c – Hành chính – Tài chính – Lưu trữ (Văn thư)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu cấp trùng số, sai thể thức nghiêm trọng hoặc chậm văn bản hỏa tốc.",
+        "items": [
+          { "id": "XS-VT-01", "text": "Cải tiến quy trình tiếp nhận/phát hành/số hóa văn bản vượt chuẩn, rút ngắn thời gian xử lý.", "pts": 5 },
+          { "id": "XS-VT-02", "text": "0% hồ sơ trả lại; cảnh báo sớm CSDL/Học bạ số; quản lý con dấu & lưu trữ chuẩn xác trên 3 điểm trường.", "pts": 5 }
+        ]
+      },
+      "nv_giaovu": {
+        "group": "Nhóm 6c – Hành chính – Tài chính – Lưu trữ (Giáo vụ)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu sai lệch dữ liệu HS/tốt nghiệp hoặc chậm báo cáo ngành.",
+        "items": [
+          { "id": "XS-GVU-01", "text": "Cải tiến quy trình đối chiếu dữ liệu HS/tuyển sinh/Học bạ số, giảm sai sót.", "pts": 5 },
+          { "id": "XS-GVU-02", "text": "Cảnh báo sớm CSDL/Học bạ số, chốt số liệu kịp thời phục vụ đồng bộ 3 điểm trường, không phản ánh tiêu cực.", "pts": 5 }
+        ]
+      },
+      "nv_thuvien": {
+        "group": "Nhóm 6d – Kỹ thuật – CSVC – Hỗ trợ (Thư viện)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; ưu tiên hiệu quả lan tỏa văn hóa đọc & độ chính xác kiểm kê.",
+        "items": [
+          { "id": "XS-TVB-01", "text": "Cải tiến vượt quy trình: tăng khai thác đọc/thư viện số, chuyên mục sách/video lan tỏa thực chất.", "pts": 5 },
+          { "id": "XS-TVB-02", "text": "Chia sẻ cách làm mới, hỗ trợ đồng bộ 3 điểm trường không đùn đẩy.", "pts": 5 }
+        ]
+      },
+      "nv_thietbi": {
+        "group": "Nhóm 6d – Kỹ thuật – CSVC – Hỗ trợ (Thiết bị, thí nghiệm)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu để sự cố PCCC/hóa chất/hạ tầng kéo dài.",
+        "items": [
+          { "id": "XS-TB-01", "text": "Cải tiến vượt quy trình: bảo trì dự phòng giảm sự cố 3 điểm trường; tối ưu thí nghiệm/STEM & hạ tầng CNTT.", "pts": 5 },
+          { "id": "XS-TB-02", "text": "Chia sẻ cách làm mới, gánh vác việc đột xuất không đùn đẩy.", "pts": 5 }
+        ]
+      },
+      "nv_thuvien_thietbi": {
+        "group": "Nhóm 6d – Kỹ thuật – CSVC – Hỗ trợ (Kiêm nhiệm TV–TB)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; áp dụng linh hoạt phần thư viện nếu là thiết bị đơn lẻ tại điểm trường.",
+        "items": [
+          { "id": "XS-TVTB-01", "text": "Tăng khai thác đọc/thực hành STEM & bảo trì dự phòng giảm sự cố trên phạm vi được phân công.", "pts": 5 },
+          { "id": "XS-TVTB-02", "text": "Vận hành linh hoạt 2 mảng (hoặc thiết bị đơn lẻ), chia sẻ cách làm mới không đùn đẩy.", "pts": 5 }
+        ]
+      },
+      "nv_quantri": {
+        "group": "Nhóm 6d – Kỹ thuật – CSVC – Hỗ trợ (Quản trị công sở)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu mất an toàn PCCC, vệ sinh nghiêm trọng hoặc chậm sự cố.",
+        "items": [
+          { "id": "XS-QT-01", "text": "Bảo trì dự phòng giảm sự cố điện nước/CSVC; an ninh – cảnh quan 3 điểm trường chủ động, xanh – sạch – đẹp.", "pts": 5 },
+          { "id": "XS-QT-02", "text": "Gánh vác việc đột xuất, hậu cần sự kiện không đùn đẩy.", "pts": 5 }
+        ]
+      },
+      "nv_htkt": {
+        "group": "Nhóm 6d – Kỹ thuật – CSVC – Hỗ trợ (Hỗ trợ giáo dục người khuyết tật)",
+        "rule": "Trần ≤ 20% theo nhóm nhân viên; loại trừ nếu để xảy ra mất an toàn hoặc thiếu hồ sơ hỗ trợ cá nhân.",
+        "items": [
+          { "id": "XS-HTKT-01", "text": "Học liệu đặc thù & tiến bộ hòa nhập của HS khuyết tật đo lường được; phối hợp hiệu quả GVCN – Y tế – PH.", "pts": 5 },
+          { "id": "XS-HTKT-02", "text": "Chia sẻ cách làm mới, bảo đảm an toàn tuyệt đối cho HS trong lớp học & bán trú.", "pts": 5 }
+        ]
+      },
+      "bgh_ht": {
+        "group": "Người đứng đầu đơn vị (Hiệu trưởng)",
+        "rule": "Mức của người đứng đầu không cao hơn mức của đơn vị (NĐ 233/2026/NĐ-CP).",
+        "items": [
+          { "id": "XS-HT-01", "text": "Điều hành thống nhất 3 điểm trường; hoàn thành vượt chỉ tiêu kế hoạch năm học & chuyển đổi số/KPI.", "pts": 5 },
+          { "id": "XS-HT-02", "text": "Công khai minh bạch, đoàn kết nội bộ vững mạnh, không có khiếu nại/vi phạm kỷ luật.", "pts": 5 }
+        ]
+      },
+      "bgh_pht": {
+        "group": "Nhóm 8 – Viên chức quản lý (Phó Hiệu trưởng)",
+        "rule": "Kiểm soát trần ≤ 20% các tổ phụ trách; gắn với hiệu quả điều hành điểm trường được giao.",
+        "items": [
+          { "id": "XS-PHT-01", "text": "Kỷ cương, nề nếp, an toàn trường học tại điểm trường phụ trách; xử lý vướng mắc tại chỗ trước khi lên HT.", "pts": 5 },
+          { "id": "XS-PHT-02", "text": "Chất lượng thực chất theo cấp học; đoàn kết nội bộ; kiểm soát trần 20% các tổ; quản lý CSVC tiết kiệm.", "pts": 5 }
+        ]
+      }
+    };
+
+    function getPartIIIConfig(roleKey) {
+      return PART_III_EXCELLENCE_BY_ROLE[roleKey] || {
+        group: "Tiêu chí vượt trội (NĐ 233/2026/NĐ-CP)",
+        rule: "Trần ≤ 20% theo nhóm nhiệm vụ tương đồng; bắt buộc có 01–02 minh chứng vượt trội thực chất.",
+        items: BONUS_KPI_LIST
+      };
+    }
+
+    function renderBonusBoxForCurrentRole() {
+      const box = document.querySelector("#module-eval .bonus-box");
+      if (!box) return;
+      const cfg = getPartIIIConfig(currentRoleKey);
+      let panel = document.getElementById("partIIIExcellencePanel");
+      if (!panel) {
+        panel = document.createElement("div");
+        panel.id = "partIIIExcellencePanel";
+        panel.style.cssText = "margin-top:14px; padding:12px 14px; background:#fff7ed; border:1.5px solid #fdba74; border-radius:10px;";
+        box.appendChild(panel);
+      }
+      const listHtml = (cfg.items || []).map(it => {
+        const checked = activeBonuses.has(it.id) ? "checked" : "";
+        return `
+          <label class="bonus-item" style="border-color:#fed7aa;">
+            <input type="checkbox" data-bonus-id="${it.id}" ${checked} onchange="toggleBonusItem('${it.id}', this.checked)">
+            <div class="bonus-item-desc">${it.text}</div>
+            <div class="bonus-pts">+${it.pts}đ</div>
+          </label>
+        `;
+      }).join("");
+      panel.innerHTML = `
+        <div style="font-weight:800; color:#9a3412; font-size:0.88rem; margin-bottom:6px;">
+          <i class="fa-solid fa-crown"></i> PHẦN III (NĐ 233/2026/NĐ-CP) – TIÊU CHÍ XÉT "HOÀN THÀNH XUẤT SẮC" RIÊNG CHO: ${cfg.group}
+        </div>
+        <div style="font-size:0.79rem; color:#7c2d12; margin-bottom:10px;">${cfg.rule}</div>
+        <div class="bonus-list">${listHtml}</div>
+      `;
+    }
+
+
     let currentGroupCategory = "chuyenmon";
     let currentRoleKey = "gv_tieuhoc";
     let currentScores = {};
@@ -1950,7 +2130,7 @@
     }
 
     function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V17");
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V18");
       if (saved) {
         try {
           KPI_ROLES = JSON.parse(saved);
@@ -2359,7 +2539,7 @@
     }
 
     function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V17", JSON.stringify(KPI_ROLES));
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V18", JSON.stringify(KPI_ROLES));
       renderApp();
       showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
     }
@@ -2367,7 +2547,7 @@
     function resetCriteriaToDefault() {
       showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
         KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V17");
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V18");
         renderConfigTable();
         renderApp();
         showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
@@ -2620,6 +2800,7 @@
       });
 
       calculateTotals();
+          renderBonusBoxForCurrentRole();
     }
 
     function handleQtyChange(code, val) {
