@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.22.v30";
+      var APP_VERSION = "2026.12.23.v31";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "30") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "31") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "30") {
-            url.searchParams.set("v", "30");
+          if (url.searchParams.get("v") !== "31") {
+            url.searchParams.set("v", "31");
             window.location.replace(url.toString());
           }
         }
@@ -1315,7 +1315,7 @@
       "Phạm Thị Bảo Yến": "Tổ KHXH",
       "Đào Thị Vân Anh": "Tổ KHXH",
       "Nguyễn Thị Thuỳ Linh (Văn)": "Tổ KHXH",
-      "Nguyễn Thị Hạnh": "Tổ KHXH",
+      "Nguyễn Thị Hạnh": "Phân hiệu 1",
       "Trần Thị Thanh Xuyên": "Tổ KHXH",
       "Đào Thị Phương Nhung": "Tổ KHXH",
       "Đinh Thị Thanh Nam": "Tổ KHXH",
@@ -1441,7 +1441,7 @@
       "Lê Khắc Phúc": "THCS Gia Sàng",
       "Phạm Thị Bảo Yến": "Trường chính",
       "Đào Thị Vân Anh": "Trường chính",
-      "Nguyễn Thị Hạnh": "Trường chính",
+      "Nguyễn Thị Hạnh": "Phân hiệu 1",
       "Trần Thị Thanh Xuyên": "THCS Gia Sàng",
       "Đào Thị Phương Nhung": "THCS Gia Sàng",
       "Đinh Thị Thanh Nam": "Trường chính",
@@ -1500,14 +1500,20 @@
 };
 
     const BGH_CAMPUS_SCOPE = {
+      "Nguyễn Thị Hồng Vân": "Phân hiệu 1",
       "Bùi Thị Nhíp": "Trường chính",
-      "Trần Thu Hoài": "Tiểu học Gia Sàng",
-      "Nguyễn Thị Hồng Vân": "THCS Gia Sàng"
+      "Trần Thu Hoài": "Phân hiệu 2"
     };
 
     function getStaffCampus(empName) {
       const cleanName = (empName || "").trim();
-      return STAFF_CAMPUS_MAP[cleanName] || "Trường chính";
+      if (STAFF_CAMPUS_MAP[cleanName]) return STAFF_CAMPUS_MAP[cleanName];
+      const recs = typeof getCombinedUnitRecords === "function" ? getCombinedUnitRecords() : [];
+      const found = recs.find(r => String(r.empName || "").trim() === cleanName);
+      if (found && (found.campus || found.empCampus || (found.payload && found.payload.campus))) {
+        return String(found.campus || found.empCampus || found.payload.campus).trim();
+      }
+      return "Trường chính";
     }
 
 
@@ -1944,7 +1950,7 @@
     }
 
     function loadCustomCriteriaConfig() {
-      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V16");
+      const saved = localStorage.getItem("KPI_915_VTVL_CUSTOM_ROLES_V17");
       if (saved) {
         try {
           KPI_ROLES = JSON.parse(saved);
@@ -2353,7 +2359,7 @@
     }
 
     function saveCriteriaConfig() {
-      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V16", JSON.stringify(KPI_ROLES));
+      localStorage.setItem("KPI_915_VTVL_CUSTOM_ROLES_V17", JSON.stringify(KPI_ROLES));
       renderApp();
       showCustomModal("✅ Đã lưu cấu hình Danh mục & Trọng số KPI theo VTVL thành công!");
     }
@@ -2361,7 +2367,7 @@
     function resetCriteriaToDefault() {
       showCustomConfirm("Khôi phục toàn bộ danh mục nhiệm vụ & điểm chuẩn về mặc định theo file Excel Biểu tổng hợp (A1, A2, C1)?", () => {
         KPI_ROLES = JSON.parse(JSON.stringify(DEFAULT_KPI_ROLES));
-        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V16");
+        localStorage.removeItem("KPI_915_VTVL_CUSTOM_ROLES_V17");
         renderConfigTable();
         renderApp();
         showCustomModal("✅ Đã khôi phục danh mục nhiệm vụ chuẩn theo Biểu A1, A2, C1.");
