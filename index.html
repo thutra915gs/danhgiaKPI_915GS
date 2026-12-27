@@ -5996,6 +5996,114 @@ function doPost(e) {
   window.addEventListener("DOMContentLoaded", () => setTimeout(computeExactPillars, 250));
 })();
 </script>
+<script>
+(function () {
+  const LOGO_SVG = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23064e3b' stroke='%23ea580c' stroke-width='6'/><text x='50' y='57' font-size='28' font-weight='bold' text-anchor='middle' fill='white' font-family='Arial'>915</text></svg>";
+  window.EMBEDDED_SCHOOL_LOGO = window.EMBEDDED_SCHOOL_LOGO || LOGO_SVG;
+  document.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => { if (img.src !== LOGO_SVG) img.src = LOGO_SVG; }, { once: true });
+  });
 
+  function numOrZero(v) {
+    if (v === undefined || v === null || v === "") return 0;
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : 0;
+  }
+  function hasNum(v) {
+    return v !== undefined && v !== null && v !== "" && Number.isFinite(parseFloat(v));
+  }
+
+  window.calculateTotals = function () {
+    const cfg = (window.KPI_ROLES && (KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"])) || null;
+    if (!cfg) return { total: 0, rank: "" };
+    let p1 = 0, p2 = 0, p3 = 0, maxP1 = 0, maxP2 = 0, hasUnder70 = false;
+    const flowType = typeof getEvaluationFlowType === "function" ? getEvaluationFlowType() : "full_3";
+    const evalColKey = flowType === "ht_only" ? "self"
+      : (flowType === "bgh_direct" ? (currentAuthRole === "bgh" ? "bgh" : "self")
+      : (currentAuthRole === "tt" ? "lead" : (currentAuthRole === "bgh" ? "bgh" : "self")));
+
+    cfg.items.forEach(item => {
+      const raw = currentScores?.[item.code]?.[evalColKey];
+      const ok = hasNum(raw);
+      const sc = ok ? parseFloat(raw) : 0;
+      if (item.pillar === 1) { maxP1 += numOrZero(item.max); p1 += sc; if (ok && sc < item.max * 0.7) hasUnder70 = true; }
+      else if (item.pillar === 2) { maxP2 += numOrZero(item.max); p2 += sc; if (ok && sc < item.max * 0.7) hasUnder70 = true; }
+      else if (item.pillar === 3) { p3 += sc; }
+    });
+
+    const p3Cfg = typeof getPartIIIConfig === "function" ? getPartIIIConfig(currentRoleKey) : null;
+    if (p3Cfg && Array.isArray(p3Cfg.items)) {
+      p3Cfg.items.forEach(it => {
+        const raw3 = currentScores?.["P3_" + it.id]?.[evalColKey];
+        if (hasNum(raw3)) p3 += parseFloat(raw3);
+      });
+    }
+
+    let bonus = 0;
+    if (Array.isArray(window.BONUS_KPI_LIST) && window.activeBonuses) {
+      BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonus += numOrZero(b.pts); });
+    }
+    bonus = Math.min(10, bonus);
+    const part3PlusBonus = Math.min(10, p3 + bonus);
+    const finalTotal = Math.min(100, p1 + p2 + part3PlusBonus);
+
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt("val-col1", p1.toFixed(1));
+    setTxt("max-col1", String(Math.round(maxP1) || 30));
+    setTxt("val-col2", p2.toFixed(1));
+    setTxt("max-col2", String(Math.round(maxP2) || 60));
+    setTxt("max-total-base", "100");
+    setTxt("val-bonus", part3PlusBonus.toFixed(1));
+    setTxt("bonusScoreText", bonus.toFixed(1));
+    setTxt("val-total", finalTotal.toFixed(1));
+
+    const badge = document.getElementById("badge-rank");
+    if (badge) {
+      let rank = "Mức 4: Cần cố gắng", cls = "rank-d";
+      if (finalTotal >= 90) { rank = hasUnder70 ? "Mức 2: Tốt (hạ bậc do tiêu chí < 70%)" : "Mức 1: Xuất sắc"; cls = hasUnder70 ? "rank-b" : "rank-a"; }
+      else if (finalTotal >= 70) { rank = "Mức 2: Tốt"; cls = "rank-b"; }
+      else if (finalTotal >= 50) { rank = "Mức 3: Đạt yêu cầu"; cls = "rank-c"; }
+      badge.className = "rank-badge " + cls;
+      badge.textContent = rank;
+    }
+    return { total: finalTotal, rank: badge ? badge.textContent : "" };
+  };
+
+  window.calculateAllRoleScores = function () {
+    const cfg = (window.KPI_ROLES && (KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"])) || { items: [] };
+    let selfSum = 0, leadSum = 0, bghSum = 0, hasLead = false, hasBgh = false, sU = false, lU = false, bU = false;
+    cfg.items.forEach(item => {
+      if (item.pillar !== 1 && item.pillar !== 2) return;
+      const o = currentScores?.[item.code] || {};
+      const okS = hasNum(o.self), sVal = okS ? parseFloat(o.self) : 0;
+      selfSum += sVal; if (okS && sVal < item.max * 0.7) sU = true;
+      if (hasNum(o.lead)) { hasLead = true; const lVal = parseFloat(o.lead); leadSum += lVal; if (lVal < item.max * 0.7) lU = true; }
+      else { leadSum += sVal; if (okS && sVal < item.max * 0.7) lU = true; }
+      if (hasNum(o.bgh)) { hasBgh = true; const bVal = parseFloat(o.bgh); bghSum += bVal; if (bVal < item.max * 0.7) bU = true; }
+      else { const fb = hasNum(o.lead) ? parseFloat(o.lead) : sVal; bghSum += fb; if (fb > 0 && fb < item.max * 0.7) bU = true; }
+    });
+    let bonus = 0;
+    if (Array.isArray(window.BONUS_KPI_LIST) && window.activeBonuses) {
+      BONUS_KPI_LIST.forEach(b => { if (activeBonuses.has(b.id)) bonus += numOrZero(b.pts); });
+    }
+    bonus = Math.min(10, bonus);
+    const flowType = typeof getEvaluationFlowType === "function" ? getEvaluationFlowType() : "full_3";
+    const selfTotal = Math.min(100, selfSum + bonus);
+    const leadTotal = (flowType === "full_3" && hasLead) ? Math.min(100, leadSum + bonus) : null;
+    const bghTotal = (flowType !== "ht_only" && hasBgh) ? Math.min(100, bghSum + bonus) : null;
+    const r = (t, u) => typeof classifyKpiLevel === "function" ? classifyKpiLevel(t, u).label : "";
+    const selfRank = r(selfTotal, sU), leadRank = leadTotal !== null ? r(leadTotal, lU) : selfRank;
+    const bghRank = bghTotal !== null ? r(bghTotal, bU) : (leadTotal !== null ? leadRank : selfRank);
+    let activeTotal = selfTotal, activeRank = selfRank;
+    if (flowType === "bgh_direct" && currentAuthRole === "bgh") { activeTotal = bghTotal ?? selfTotal; activeRank = bghRank; }
+    else if (flowType === "full_3") {
+      if (currentAuthRole === "tt" && leadTotal !== null) { activeTotal = leadTotal; activeRank = leadRank; }
+      else if (currentAuthRole === "bgh") { activeTotal = bghTotal ?? leadTotal ?? selfTotal; activeRank = bghRank; }
+    }
+    return { selfTotal, leadTotal, bghTotal, selfRank, leadRank, bghRank, activeTotal, activeRank };
+  };
+  try { window.calculateTotals(); } catch (e) {}
+})();
+</script>
 </body>
 </html>
