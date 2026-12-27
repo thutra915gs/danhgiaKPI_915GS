@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v78";
+      var APP_VERSION = "2026.12.27.v79";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "78") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "79") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "78") {
-            url.searchParams.set("v", "78");
+          if (url.searchParams.get("v") !== "79") {
+            url.searchParams.set("v", "79");
             window.location.replace(url.toString());
           }
         }
@@ -2906,7 +2906,7 @@
       activeBonuses.clear();
       const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
       cfg.items.forEach(item => {
-        currentScores[item.code] = { qty: "", self: '', lead: '', bgh: '', note: "", files: [] };
+        currentScores[item.code] = { qty: "", self: item.max, lead: '', bgh: '', note: "", files: [] };
       });
     }
 
@@ -2963,9 +2963,9 @@
       // Quyền chỉnh sửa từng cột
       const currentEmpName = document.getElementById("empName")?.value || "";
       const loggedUser = localStorage.getItem("KPI_915_LOGGED_USER") || "";
-      const isEditingOwnSelf = (currentAuthRole === "vc" || currentAuthRole === "tk") && (!loggedUser || loggedUser === currentEmpName);
-      const canEditSelf = isEditingOwnSelf;
-      const canEditLead = showLeadCol && (currentAuthRole === "tt");
+      const isEditingOwnSelf = (currentAuthRole === "vc" || currentAuthRole === "tt" || currentAuthRole === "tk") && (!loggedUser || loggedUser === currentEmpName);
+      const canEditSelf = isEditingOwnSelf || currentAuthRole === "bgh";
+      const canEditLead = showLeadCol && (currentAuthRole === "tt" || currentAuthRole === "bgh");
       const assignedBghCampus = currentAuthRole === "bgh" ? BGH_CAMPUS_SCOPE[loggedUser.trim()] : null;
       const isInBghScope = !assignedBghCampus || (getStaffCampus(currentEmpName) === assignedBghCampus && currentEmpName.trim() !== loggedUser.trim());
       const canEditBgh = showBghCol && (currentAuthRole === "bgh") && isInBghScope;
@@ -2983,7 +2983,7 @@
         }
 
         if (!currentScores[item.code]) {
-          currentScores[item.code] = { qty: "", self: '', lead: '', bgh: '', note: "", files: [] };
+          currentScores[item.code] = { qty: "", self: item.max, lead: '', bgh: '', note: "", files: [] };
         }
         const scoreObj = currentScores[item.code];
         const tr = document.createElement("tr");
@@ -3105,7 +3105,7 @@
       if (num !== '' && isNaN(num)) num = 0;
       if (num !== '' && num > maxVal) num = maxVal;
       if (num !== '' && num < 0) num = 0;
-      if (!currentScores[code]) currentScores[code] = { qty: "", self: '', lead: '', bgh: '', note: "", files: [] };
+      if (!currentScores[code]) currentScores[code] = { qty: "", self: maxVal, lead: '', bgh: '', note: "", files: [] };
       currentScores[code][roleKey] = num;
       calculateTotals();
       autoSave();
@@ -3270,7 +3270,7 @@
         if (val !== undefined && val !== '') {
           sc = parseFloat(val);
         } else {
-          const _sVal = currentScores[item.code]?.self; sc = (_sVal !== undefined && _sVal !== '' && !Number.isNaN(parseFloat(_sVal))) ? parseFloat(_sVal) : 0;
+          const _sv = currentScores[item.code]?.self; sc = (_sv !== undefined && _sv !== '' && !Number.isNaN(parseFloat(_sv))) ? parseFloat(_sv) : 0;
         }
 
         if (sc < item.max * 0.7) hasUnder70 = true;
@@ -5723,19 +5723,14 @@ function doPost(e) {
     });
 
     const bonusCapped = Math.min(10, Math.max(0, sumP3));
-    const cfg = (typeof KPI_ROLES !== "undefined" && KPI_ROLES[currentRoleKey]) ? KPI_ROLES[currentRoleKey] : (typeof KPI_ROLES !== "undefined" ? KPI_ROLES["gv_tieuhoc"] : null);
-    const maxP2 = cfg && Array.isArray(cfg.items) ? cfg.items.filter(it => it.pillar !== 1).reduce((s, it) => s + Number(it.max || 0), 0) : 70;
-    const sumP2Clamped = Math.min(sumP2, maxP2);
     const el1 = document.getElementById("val-col1");
     const el2 = document.getElementById("val-col2");
     const elB = document.getElementById("val-bonus");
     const elT = document.getElementById("val-total");
     if (el1) el1.textContent = sumP1.toFixed(1);
-    if (el2) el2.textContent = sumP2Clamped.toFixed(1);
-    const maxEl2 = document.getElementById("max-col2");
-    if (maxEl2) maxEl2.textContent = String(Math.round(maxP2));
+    if (el2) el2.textContent = sumP2.toFixed(1);
     if (elB) elB.textContent = bonusCapped.toFixed(1);
-    if (elT) elT.textContent = (sumP1 + sumP2Clamped + bonusCapped).toFixed(1);
+    if (elT) elT.textContent = (sumP1 + sumP2 + bonusCapped).toFixed(1);
   }
 
   function getUnder70CriteriaList() {
@@ -5853,225 +5848,21 @@ function doPost(e) {
 
 <script>
 (function() {
-  function cleanCardII() {
-    const valCol2 = document.getElementById("val-col2");
-    if (!valCol2) return;
-    const card = valCol2.closest(".metric-card");
-    if (!card) return;
-    card.querySelectorAll("*").forEach(el => {
-      if (el.children.length === 0 && /Khung chuẩn|Phần I \(30\)/i.test(el.textContent || "")) {
-        el.textContent = "";
-      }
-    });
-  }
-
-  function clearPartIIIDefaults() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return;
-    let inPartIII = false;
-    Array.from(tbody.rows).forEach(tr => {
-      if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
-        const htxt = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) inPartIII = true;
-        else if (/PHẦN I\b|PHẦN II\b/i.test(htxt)) inPartIII = false;
-        return;
-      }
-      const codeTxt = tr.cells[0] ? (tr.cells[0].textContent || "") : "";
-      if (inPartIII || /XS-/i.test(codeTxt)) {
-        tr.querySelectorAll("input.input-score").forEach(inp => {
-          if (!inp.dataset.touched) {
-            inp.value = "";
-            inp.setAttribute("placeholder", "Tự nhập");
-          }
-        });
-      }
-    });
-  }
-
-  function recalcStrictlyNoDoubleCount() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return;
-    let p1 = 0, p2 = 0, p3 = 0;
-    let section = 2;
-    Array.from(tbody.rows).forEach(tr => {
-      if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
-        const htxt = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) section = 3;
-        else if (/PHẦN I\b/i.test(htxt)) section = 1;
-        else if (/PHẦN II\b/i.test(htxt)) section = 2;
-        return;
-      }
-      const codeTxt = tr.cells[0] ? (tr.cells[0].textContent || "") : "";
-      const ins = Array.from(tr.querySelectorAll("input.input-score"));
-      if (!ins.length) return;
-      let chosen = 0;
-      for (let i = ins.length - 1; i >= 0; i--) {
-        const v = parseFloat(String(ins[i].value || "").replace(",", "."));
-        if (!isNaN(v)) { chosen = v; break; }
-      }
-      if (section === 3 || /XS-/i.test(codeTxt)) p3 += chosen;
-      else if (section === 1 || /TC-/i.test(codeTxt)) p1 += chosen;
-      else p2 += chosen;
-    });
-    const bonus = Math.min(10, Math.max(0, p3));
-    const el1 = document.getElementById("val-col1");
-    const el2 = document.getElementById("val-col2");
-    const elB = document.getElementById("val-bonus");
-    const elT = document.getElementById("val-total");
-    if (el1) el1.textContent = p1.toFixed(1);
-    if (el2) el2.textContent = p2.toFixed(1);
-    if (elB) elB.textContent = bonus.toFixed(1);
-    
-    const cfg = (typeof KPI_ROLES !== "undefined" && KPI_ROLES[currentRoleKey]) ? KPI_ROLES[currentRoleKey] : (typeof KPI_ROLES !== "undefined" ? KPI_ROLES["gv_tieuhoc"] : null);
-    const maxP2 = cfg && Array.isArray(cfg.items) ? cfg.items.filter(it => it.pillar !== 1).reduce((s, it) => s + Number(it.max || 0), 0) : 70;
-    const p2Clamped = Math.min(p2, maxP2);
-    if (el2) el2.textContent = p2Clamped.toFixed(1);
-    const maxEl2 = document.getElementById("max-col2");
-    if (maxEl2) maxEl2.textContent = String(Math.round(maxP2));
-    if (elT) elT.textContent = (p1 + p2Clamped + bonus).toFixed(1);
-  }
-
-  document.addEventListener("input", (e) => {
-    const inp = e.target;
-    if (!inp || !inp.matches || !inp.matches("input.input-score")) return;
-    inp.dataset.touched = "1";
-    setTimeout(() => {
-      cleanCardII();
-      recalcStrictlyNoDoubleCount();
-    }, 0);
-  });
-
-  window.addEventListener("DOMContentLoaded", () => {
-    cleanCardII();
-    clearPartIIIDefaults();
-    recalcStrictlyNoDoubleCount();
-    setTimeout(() => {
-      cleanCardII();
-      clearPartIIIDefaults();
-      recalcStrictlyNoDoubleCount();
-    }, 350);
-  });
-})();
-</script>
-
-
-<script>
-(function() {
   function parseNum(v) {
     if (v === "" || v === null || v === undefined) return NaN;
     const n = parseFloat(String(v).replace(",", "."));
     return Number.isFinite(n) ? n : NaN;
   }
-  function computeExactPillars() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return;
-    let sumP1 = 0, sumP2 = 0, sumP3 = 0;
-    let section = 2;
-    Array.from(tbody.rows).forEach(tr => {
-      const firstCell = tr.cells && tr.cells[0];
-      if (!firstCell) return;
-      if (tr.cells.length === 1 || firstCell.colSpan >= 4) {
-        const h = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
-        else if (/PHẦN I\b/i.test(h)) section = 1;
-        else if (/PHẦN II\b/i.test(h)) section = 2;
-        return;
+
+  function getRoleMaxP2() {
+    if (typeof KPI_ROLES !== "undefined" && typeof currentRoleKey !== "undefined") {
+      const cfg = KPI_ROLES[currentRoleKey] || KPI_ROLES["gv_tieuhoc"];
+      if (cfg && Array.isArray(cfg.items)) {
+        const sum = cfg.items.filter(it => it.pillar !== 1).reduce((acc, it) => acc + Number(it.max || 0), 0);
+        if (sum > 0) return sum;
       }
-      const code = (firstCell.textContent || "").trim();
-      const inputs = Array.from(tr.querySelectorAll("input.input-score"));
-      if (!inputs.length) return;
-      let rowScore = 0;
-      for (let i = inputs.length - 1; i >= 0; i--) {
-        const v = parseNum(inputs[i].value);
-        if (!Number.isNaN(v)) { rowScore = v; break; }
-      }
-      if (section === 3 || /^XS-/i.test(code) || /PHẦN III|ĐIỂM CỘNG/i.test(tr.textContent || "")) sumP3 += rowScore;
-      else if (section === 1 || /^TC-/i.test(code)) sumP1 += rowScore;
-      else sumP2 += rowScore;
-    });
-    const bonus = Math.min(10, Math.max(0, sumP3));
-    const el1 = document.getElementById("val-col1");
-    const el2 = document.getElementById("val-col2");
-    const elB = document.getElementById("val-bonus");
-    const elT = document.getElementById("val-total");
-    if (el1) el1.textContent = sumP1.toFixed(1);
-    if (el2) el2.textContent = sumP2.toFixed(1);
-    if (elB) elB.textContent = bonus.toFixed(1);
-    if (elT) elT.textContent = (sumP1 + sumP2 + bonus).toFixed(1);
-  }
-  window.computeExactPillars = computeExactPillars;
-  document.addEventListener("input", (e) => {
-    if (e.target && e.target.matches && e.target.matches("input.input-score")) {
-      setTimeout(computeExactPillars, 0);
     }
-  });
-  window.addEventListener("DOMContentLoaded", () => setTimeout(computeExactPillars, 250));
-})();
-</script>
-
-<script>
-(function() {
-  function parseNum(v) {
-    if (v === "" || v === null || v === undefined) return NaN;
-    const n = parseFloat(String(v).replace(",", "."));
-    return Number.isFinite(n) ? n : NaN;
-  }
-
-  function clearPartIIIPrefills() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return;
-    let inP3 = false;
-    Array.from(tbody.rows).forEach(tr => {
-      const c0 = tr.cells && tr.cells[0];
-      if (!c0) return;
-      if (tr.cells.length === 1 || c0.colSpan >= 4) {
-        const h = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) inP3 = true;
-        else if (/PHẦN I\b|PHẦN II\b/i.test(h)) inP3 = false;
-        return;
-      }
-      const code = (c0.textContent || "").trim();
-      if (inP3 || /^XS-/i.test(code)) {
-        tr.querySelectorAll("input.input-score").forEach(inp => {
-          if (!inp.dataset.userEdited) {
-            inp.value = "";
-            inp.setAttribute("placeholder", "Tự nhập");
-          }
-        });
-      }
-    });
-  }
-
-  function getUnder70Warnings() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return [];
-    const warns = [];
-    let section = 2;
-    Array.from(tbody.rows).forEach(tr => {
-      const c0 = tr.cells && tr.cells[0];
-      if (!c0) return;
-      if (tr.cells.length === 1 || c0.colSpan >= 4) {
-        const h = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
-        else if (/PHẦN I\b/i.test(h)) section = 1;
-        else if (/PHẦN II\b/i.test(h)) section = 2;
-        return;
-      }
-      if (section === 3) return;
-      const code = (c0.textContent || "").trim();
-      const maxVal = tr.cells[2] ? parseNum(tr.cells[2].textContent) : NaN;
-      if (!Number.isFinite(maxVal) || maxVal <= 0) return;
-      const ins = Array.from(tr.querySelectorAll("input.input-score"));
-      let active = NaN;
-      for (let i = ins.length - 1; i >= 0; i--) {
-        const v = parseNum(ins[i].value);
-        if (!Number.isNaN(v)) { active = v; break; }
-      }
-      if (!Number.isNaN(active) && active < 0.7 * maxVal) {
-        warns.push(`${code || "Tiêu chí"}: ${active.toFixed(1)}/${maxVal.toFixed(1)} (< 70%)`);
-      }
-    });
-    return warns;
+    return 60;
   }
 
   function recalculateStrictly() {
@@ -6093,108 +5884,46 @@ function doPost(e) {
       const code = (c0.textContent || "").trim();
       const ins = Array.from(tr.querySelectorAll("input.input-score"));
       if (!ins.length) return;
-
       let rowScore = 0;
       for (let i = ins.length - 1; i >= 0; i--) {
         const v = parseNum(ins[i].value);
         if (!Number.isNaN(v)) { rowScore = v; break; }
       }
-
-      if (section === 3 || /^XS-/i.test(code) || /PHẦN III|ĐIỂM CỘNG/i.test(tr.textContent || "")) sumP3 += rowScore;
+      if (section === 3 || /^P3_|^XS-/i.test(code)) sumP3 += rowScore;
       else if (section === 1 || /^TC-/i.test(code)) sumP1 += rowScore;
       else sumP2 += rowScore;
     });
 
+    const maxP2 = getRoleMaxP2();
+    const p2Clamped = Math.min(sumP2, maxP2);
     const bonusCapped = Math.min(10, Math.max(0, sumP3));
+
     const el1 = document.getElementById("val-col1");
     const el2 = document.getElementById("val-col2");
+    const maxEl2 = document.getElementById("max-col2");
     const elB = document.getElementById("val-bonus");
     const elT = document.getElementById("val-total");
+
     if (el1) el1.textContent = sumP1.toFixed(1);
-    if (el2) el2.textContent = sumP2.toFixed(1);
+    if (el2) el2.textContent = p2Clamped.toFixed(1);
+    if (maxEl2) maxEl2.textContent = String(Math.round(maxP2));
     if (elB) elB.textContent = bonusCapped.toFixed(1);
-    if (elT) elT.textContent = (sumP1 + sumP2 + bonusCapped).toFixed(1);
+    if (elT) elT.textContent = (sumP1 + p2Clamped + bonusCapped).toFixed(1);
   }
 
   window.recalculateStrictly = recalculateStrictly;
-
-  window.openRankingRulesModal = function() {
-    const modal = document.getElementById("customModal");
-    const box = document.getElementById("customModalBox");
-    const header = document.getElementById("customModalHeader");
-    const msg = document.getElementById("customModalMessage");
-    const footer = document.getElementById("customModalFooter");
-    if (!modal || !msg || !header || !footer) return;
-
-    const warns = getUnder70Warnings();
-    const warnHtml = warns.length
-      ? `<div style="margin-bottom:12px; padding:10px 12px; border-radius:8px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.84rem; font-weight:700;">
-           <i class="fa-solid fa-triangle-exclamation"></i> Cảnh báo hạ bậc: Phiếu hiện có ${warns.length} tiêu chí dưới 70% điểm chuẩn (${warns.join("; ")}) — sẽ bị hạ 1 bậc xếp loại.
-         </div>`
-      : `<div style="margin-bottom:12px; padding:10px 12px; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:0.84rem; font-weight:700;">
-           <i class="fa-solid fa-circle-check"></i> Hiện chưa phát hiện tiêu chí nào dưới 70% điểm chuẩn.
-         </div>`;
-
-    const tableHtml = `
-      ${warnHtml}
-      <div class="table-container" style="margin-bottom:0;">
-        <table>
-          <thead>
-            <tr>
-              <th>Mức xếp loại</th>
-              <th style="width:130px;">Mức điểm tổng (thang 100)</th>
-              <th>Điều kiện tiêu chí &amp; quy tắc hạ bậc</th>
-              <th style="width:190px;">Mức độ đáp ứng nhiệm vụ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong style="color:#15803d;">Mức 1: Hoàn thành xuất sắc nhiệm vụ</strong></td>
-              <td><strong>90 – 100 điểm</strong></td>
-              <td>Hoàn thành 100% các nhiệm vụ được giao, đúng thời hạn, bảo đảm chất lượng, hiệu quả, nổi bật, chuẩn mực, đáp ứng ≥ 1 tiêu chí thuộc Phần III.</td>
-              <td>Hoàn thành nổi bật, chuẩn mực, đủ minh chứng đúng hạn.</td>
-            </tr>
-            <tr>
-              <td><strong style="color:#1d4ed8;">Mức 2: Hoàn thành tốt nhiệm vụ</strong></td>
-              <td><strong>70 – dưới 90 điểm</strong></td>
-              <td>Hoàn thành 100% nhiệm vụ, đúng hạn, bảo đảm chất lượng, hiệu quả; hoặc ≥ 90 điểm nhưng bị hạ 1 bậc do có tiêu chí &lt; 70%.</td>
-              <td>Hoàn thành tốt nhiệm vụ, ít sai sót hoặc trừ điểm.</td>
-            </tr>
-            <tr>
-              <td><strong style="color:#a16207;">Mức 3: Hoàn thành nhiệm vụ</strong></td>
-              <td><strong>50 – dưới 70 điểm</strong></td>
-              <td>Hoàn thành 100% nhiệm vụ, số nhiệm vụ chưa bảo đảm tiến độ ≤ 20%; hoặc hạ 1 bậc từ Mức 2 xuống do có tiêu chí &lt; 70%.</td>
-              <td>Đáp ứng mức cơ bản, còn thiếu sót hoặc trễ hạn.</td>
-            </tr>
-            <tr>
-              <td><strong style="color:#b91c1c;">Mức 4: Không hoàn thành nhiệm vụ</strong></td>
-              <td><strong>Dưới 50 điểm</strong></td>
-              <td>Tổng điểm đánh giá dưới 50 điểm; hoặc hạ 1 bậc từ Mức 3 xuống do có tiêu chí &lt; 70%.</td>
-              <td>Nhiều hạn chế hoặc vi phạm, cần chấn chỉnh.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    `;
-
-    if (box) box.classList.add("wide-modal");
-    header.innerHTML = '<i class="fa-solid fa-scale-balanced"></i> QUY TẮC &amp; TIÊU CHÍ XẾP LOẠI KPI (THANG 100)';
-    msg.innerHTML = tableHtml;
-    footer.innerHTML = '<button type="button" class="btn btn-orange-primary" onclick="closeCustomModal()">Đóng</button>';
-    modal.style.display = "flex";
-  };
+  window.recalcStrictlyNoDoubleCount = recalculateStrictly;
 
   document.addEventListener("input", (e) => {
     const inp = e.target;
     if (!inp || !inp.matches || !inp.matches("input.input-score")) return;
-    inp.dataset.userEdited = "1";
+    inp.dataset.touched = "1";
     setTimeout(recalculateStrictly, 0);
   }, true);
 
   window.addEventListener("DOMContentLoaded", () => {
-    clearPartIIIPrefills();
     recalculateStrictly();
-    setTimeout(() => { clearPartIIIPrefills(); recalculateStrictly(); }, 300);
+    setTimeout(recalculateStrictly, 300);
   });
 })();
 </script>
