@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v65";
+      var APP_VERSION = "2026.12.27.v66";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "65") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "66") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "65") {
-            url.searchParams.set("v", "65");
+          if (url.searchParams.get("v") !== "66") {
+            url.searchParams.set("v", "66");
             window.location.replace(url.toString());
           }
         }
@@ -5577,7 +5577,7 @@ function doPost(e) {
     const wrap = document.createElement("div");
     wrap.style.cssText = "margin-top:10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;";
     wrap.innerHTML = `
-      <label for="bonusScoreInput" style="font-weight:700; color:#9a3412;">Điểm Phần III (người dùng tự nhập):</label>
+      <label for="bonusScoreInput" style="font-weight:700; color:#9a3412;"></label>
       <input id="bonusScoreInput" type="number" min="0" max="10" step="0.5" placeholder="Nhập điểm" class="input-score" style="width:96px;" />
     `;
     card.appendChild(wrap);
@@ -5637,6 +5637,75 @@ function doPost(e) {
   window.addEventListener("DOMContentLoaded", () => {
     clearPartIIIPrefill();
     setTimeout(clearPartIIIPrefill, 250);
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  function sanitizePartIII() {
+    const card = document.getElementById("nd233SectionIIICard");
+    if (card) {
+      const bonusWrap = document.getElementById("bonusScoreInput")?.closest("div");
+      if (bonusWrap) bonusWrap.remove();
+      card.querySelectorAll("label").forEach(lbl => {
+        if (/Điểm Phần III/i.test(lbl.textContent || "")) {
+          const parent = lbl.closest("div");
+          if (parent && parent !== card) parent.remove();
+          else lbl.remove();
+        }
+      });
+    }
+    const tbody = document.getElementById("kpiTableBody");
+    if (tbody) {
+      let inPartIII = false;
+      tbody.querySelectorAll("tr").forEach(tr => {
+        const txt = tr.textContent || "";
+        if (/PHẦN II:\s*I|PHẦN III|XS-TH-/i.test(txt)) inPartIII = true;
+        const codeCell = tr.cells && tr.cells[0] ? (tr.cells[0].textContent || "") : "";
+        if (inPartIII || /XS-/.test(codeCell)) {
+          tr.querySelectorAll("input.input-score").forEach(inp => {
+            if (!inp.dataset.userEdited) {
+              inp.value = "";
+              inp.setAttribute("placeholder", "Tự nhập");
+            }
+          });
+        }
+      });
+    }
+    const bEl = document.getElementById("val-bonus");
+    if (bEl && (!document.getElementById("bonusScoreInput") || !document.getElementById("bonusScoreInput").value)) {
+      bEl.textContent = "0.0";
+    }
+  }
+
+  document.addEventListener("input", (e) => {
+    const inp = e.target;
+    if (!inp || !inp.matches || !inp.matches("input.input-score")) return;
+    inp.dataset.userEdited = "1";
+    const tr = inp.closest("tr");
+    const codeCell = tr && tr.cells && tr.cells[0] ? (tr.cells[0].textContent || "") : "";
+    if (/XS-/.test(codeCell)) {
+      let sum = 0;
+      const tbody = document.getElementById("kpiTableBody");
+      tbody?.querySelectorAll("tr").forEach(r => {
+        const c = r.cells && r.cells[0] ? (r.cells[0].textContent || "") : "";
+        if (/XS-/.test(c)) {
+          const ins = r.querySelectorAll("input.input-score");
+          const last = ins.length ? parseFloat(ins[ins.length - 1].value) : NaN;
+          if (!isNaN(last)) sum += last;
+        }
+      });
+      const bEl = document.getElementById("val-bonus");
+      if (bEl) bEl.textContent = sum.toFixed(1);
+    }
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    sanitizePartIII();
+    setTimeout(sanitizePartIII, 250);
+    setTimeout(sanitizePartIII, 700);
   });
 })();
 </script>
