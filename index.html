@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v81";
+      var APP_VERSION = "2026.12.27.v82";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "81") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "82") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "81") {
-            url.searchParams.set("v", "81");
+          if (url.searchParams.get("v") !== "82") {
+            url.searchParams.set("v", "82");
             window.location.replace(url.toString());
           }
         }
@@ -5831,6 +5831,135 @@ function doPost(e) {
       recalculateStrictly();
     }, 350);
   });
+})();
+</script>
+<script>
+(function() {
+  function isPartIIIRow(tr) {
+    if (!tr || !tr.cells || !tr.cells.length) return false;
+    const code = (tr.cells[0].textContent || "").trim();
+    if (/^(XS-|P3_)/i.test(code)) return true;
+    const prev = tr.previousElementSibling;
+    if (prev && prev.cells && (prev.cells.length === 1 || prev.cells[0].colSpan >= 4)) {
+      if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(prev.textContent || "")) return true;
+    }
+    return false;
+  }
+
+  function enforceRoleLocksAndPartIII() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+    const role = (typeof currentAuthRole !== "undefined") ? currentAuthRole : "vc";
+    const isVC = (role === "vc");
+    const isTT = (role === "tt");
+
+    let inPartIII = false;
+    Array.from(tbody.rows).forEach(tr => {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) return;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const h = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) inPartIII = true;
+        else if (/PHẦN I\b|PHẦN II\b/i.test(h)) inPartIII = false;
+        return;
+      }
+
+      const inputs = Array.from(tr.querySelectorAll("input.input-score"));
+      if (inputs.length >= 3) {
+        const colSelf = inputs[0];
+        const colLead = inputs[1];
+        const colBgh  = inputs[2];
+
+        if (isVC) {
+          [colLead, colBgh].forEach(inp => {
+            if (!inp) return;
+            inp.disabled = true;
+            inp.readOnly = true;
+            inp.classList.add("locked-score");
+            if (inPartIII || isPartIIIRow(tr)) {
+              if (inp.dataset.bghApproved !== "1") {
+                inp.value = "";
+              }
+            }
+          });
+        } else if (isTT) {
+          if (colBgh) {
+            colBgh.disabled = true;
+            colBgh.readOnly = true;
+            colBgh.classList.add("locked-score");
+          }
+        }
+      }
+    });
+  }
+
+  const origRecalc = window.recalculateStrictly;
+  window.recalculateStrictly = function() {
+    enforceRoleLocksAndPartIII();
+    if (typeof origRecalc === "function") {
+      origRecalc();
+    }
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+    let p1 = 0, p2 = 0, p3 = 0, section = 2;
+    Array.from(tbody.rows).forEach(tr => {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) return;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const h = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
+        else if (/PHẦN I\b/i.test(h)) section = 1;
+        else if (/PHẦN II\b/i.test(h)) section = 2;
+        return;
+      }
+      const code = (c0.textContent || "").trim();
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      if (!ins.length) return;
+      const role = (typeof currentAuthRole !== "undefined") ? currentAuthRole : "vc";
+      const idxOrder = role === "bgh" ? [2, 1, 0] : (role === "tt" ? [1, 0] : [0]);
+      let val = 0;
+      for (const idx of idxOrder) {
+        const inp = ins[idx];
+        if (!inp) continue;
+        const raw = String(inp.value || "").trim().replace(",", ".");
+        if (raw !== "" && !Number.isNaN(parseFloat(raw))) {
+          val = parseFloat(raw);
+          break;
+        }
+      }
+      if (section === 3 || /^(XS-|P3_)/i.test(code)) p3 += val;
+      else if (section === 1 || /^TC-/i.test(code)) p1 += val;
+      else p2 += val;
+    });
+
+    const bonus = Math.min(10, Math.max(0, p3));
+    const el1 = document.getElementById("val-col1");
+    const el2 = document.getElementById("val-col2");
+    const elB = document.getElementById("val-bonus");
+    const elT = document.getElementById("val-total");
+    const maxP2 = parseFloat(document.getElementById("max-col2")?.textContent || "60") || 60;
+    const p2Safe = Math.min(p2, maxP2);
+
+    if (el1) el1.textContent = p1.toFixed(1);
+    if (el2) el2.textContent = p2Safe.toFixed(1);
+    if (elB) elB.textContent = bonus.toFixed(1);
+    if (elT) elT.textContent = (p1 + p2Safe + bonus).toFixed(1);
+    if (typeof updateRankBadge === "function") updateRankBadge(p1 + p2Safe + bonus);
+  };
+
+  window.recalcStrictlyNoDoubleCount = window.recalculateStrictly;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    enforceRoleLocksAndPartIII();
+    setTimeout(() => { enforceRoleLocksAndPartIII(); window.recalculateStrictly(); }, 400);
+  });
+  const obsTarget = document.getElementById("kpiTableBody");
+  if (obsTarget && typeof MutationObserver !== "undefined") {
+    const mo = new MutationObserver(() => {
+      enforceRoleLocksAndPartIII();
+    });
+    mo.observe(obsTarget, { childList: true, subtree: true });
+  }
 })();
 </script>
 </body>
