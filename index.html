@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v87";
+      var APP_VERSION = "2026.12.27.v88";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "87") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "88") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "87") {
-            url.searchParams.set("v", "87");
+          if (url.searchParams.get("v") !== "88") {
+            url.searchParams.set("v", "88");
             window.location.replace(url.toString());
           }
         }
@@ -5845,7 +5845,13 @@ function doPost(e) {
 </script>
 <script>
 (function () {
-  const getRole = () => (typeof currentAuthRole !== "undefined" && currentAuthRole) ? String(currentAuthRole).toLowerCase() : "vc";
+  const getRole = () => {
+    if (typeof currentAuthRole !== "undefined" && currentAuthRole) {
+      return String(currentAuthRole).toLowerCase();
+    }
+    return "vc";
+  };
+
   const parseNum = (v) => {
     if (v === null || v === undefined) return NaN;
     const s = String(v).trim().replace(",", ".");
@@ -5895,20 +5901,30 @@ function doPost(e) {
     const card = badge ? badge.closest(".metric-card") : null;
     const titleEl = card ? card.querySelector(".metric-title") : null;
     if (!titleEl) return;
+
     card.querySelectorAll("button, a, [role='button']").forEach((el) => {
       if (/quy tắc xếp loại/i.test(el.textContent || "")) el.remove();
     });
+    titleEl.querySelectorAll("span, i").forEach((el) => {
+      if (el !== titleEl.firstElementChild && /quy tắc xếp loại/i.test(el.textContent || "")) el.remove();
+    });
+
     titleEl.style.display = "flex";
     titleEl.style.alignItems = "center";
     titleEl.style.justifyContent = "space-between";
     titleEl.style.gap = "6px";
+
     const btn = document.createElement("button");
     btn.type = "button";
     btn.id = "btnRankingRules";
     btn.className = "btn btn-orange-outline no-print";
     btn.style.cssText = "padding:3px 8px;font-size:0.72rem;background:#fff7ed;color:#9a3412;border-color:#fdba74;display:inline-flex;align-items:center;gap:4px;";
     btn.innerHTML = '<i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại';
-    btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openRankingRulesModal(); });
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openRankingRulesModal();
+    });
     titleEl.appendChild(btn);
   }
 
@@ -5917,6 +5933,7 @@ function doPost(e) {
     if (!tbody) return;
     const role = getRole();
     let section = 2;
+
     Array.from(tbody.rows).forEach((tr) => {
       const c0 = tr.cells && tr.cells[0];
       if (!c0) return;
@@ -5927,29 +5944,40 @@ function doPost(e) {
         else if (/PHẦN II\b/i.test(txt)) section = 2;
         return;
       }
+
       const inputs = Array.from(tr.querySelectorAll("input.input-score"));
       if (inputs.length < 3) return;
       const [colSelf, colLead, colBgh] = inputs;
       const isP3 = section === 3 || /^(XS-|P3_)/i.test((c0.textContent || "").trim());
+
       const setLock = (inp, locked) => {
         if (!inp) return;
         inp.disabled = locked;
         inp.readOnly = locked;
         inp.classList.toggle("locked-score", locked);
       };
+
       if (role === "vc") {
-        setLock(colSelf, false); setLock(colLead, true); setLock(colBgh, true);
+        setLock(colSelf, false);
+        setLock(colLead, true);
+        setLock(colBgh, true);
         if (isP3) {
           if (colLead && colLead.dataset.ttApproved !== "1") colLead.value = "";
           if (colBgh && colBgh.dataset.bghApproved !== "1") colBgh.value = "";
         }
       } else if (role === "tt") {
-        setLock(colSelf, true); setLock(colLead, false); setLock(colBgh, true);
+        setLock(colSelf, true);
+        setLock(colLead, false);
+        setLock(colBgh, true);
         if (isP3 && colBgh && colBgh.dataset.bghApproved !== "1") colBgh.value = "";
       } else if (role === "bgh") {
-        setLock(colSelf, true); setLock(colLead, true); setLock(colBgh, false);
+        setLock(colSelf, true);
+        setLock(colLead, true);
+        setLock(colBgh, false);
       } else {
-        setLock(colSelf, true); setLock(colLead, true); setLock(colBgh, true);
+        setLock(colSelf, true);
+        setLock(colLead, true);
+        setLock(colBgh, true);
       }
     });
   }
@@ -5969,11 +5997,14 @@ function doPost(e) {
   function recalculateStrictly() {
     fixSingleRankingButton();
     lockColumnsByRole();
+
     const tbody = document.getElementById("kpiTableBody");
     if (!tbody) return;
+
     const role = getRole();
     const order = role === "bgh" ? [2, 1, 0] : role === "tt" ? [1, 0] : [0];
     let section = 2, p1 = 0, p2 = 0, p3 = 0, hasUnder70 = false;
+
     Array.from(tbody.rows).forEach((tr) => {
       const c0 = tr.cells && tr.cells[0];
       if (!c0) return;
@@ -5984,14 +6015,17 @@ function doPost(e) {
         else if (/PHẦN II\b/i.test(t)) section = 2;
         return;
       }
+
       const code = (c0.textContent || "").trim();
       const ins = Array.from(tr.querySelectorAll("input.input-score"));
       if (!ins.length) return;
+
       let val = 0;
       for (const i of order) {
         const n = parseNum(ins[i] ? ins[i].value : "");
         if (!Number.isNaN(n)) { val = n; break; }
       }
+
       if (section === 3 || /^(XS-|P3_)/i.test(code)) {
         p3 += val;
       } else if (section === 1 || /^TC-/i.test(code)) {
@@ -6002,17 +6036,20 @@ function doPost(e) {
         if (maxRow > 0 && val < maxRow * 0.7) hasUnder70 = true;
       }
     });
+
     const maxP1 = parseNum(document.getElementById("max-col1")?.textContent) || 30;
     const maxP2 = parseNum(document.getElementById("max-col2")?.textContent) || 60;
     const p1Safe = Math.min(Math.max(0, p1), maxP1);
     const p2Safe = Math.min(Math.max(0, p2), maxP2);
     const bonusSafe = Math.min(Math.max(0, p3), 10);
     const total = Number((p1Safe + p2Safe + bonusSafe).toFixed(1));
+
     const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     setText("val-col1", p1Safe.toFixed(1));
     setText("val-col2", p2Safe.toFixed(1));
     setText("val-bonus", bonusSafe.toFixed(1));
     setText("val-total", total.toFixed(1));
+
     const badge = document.getElementById("badge-rank");
     if (badge) {
       const r = rankFromScore(total, hasUnder70);
@@ -6025,12 +6062,12 @@ function doPost(e) {
   window.recalcStrictlyNoDoubleCount = recalculateStrictly;
 
   const origSubmit = window.submitKpiToCloud;
-  if (typeof origSubmit === "function" && !origSubmit._v87Guarded) {
+  if (typeof origSubmit === "function" && !origSubmit._v88Guarded) {
     const wrapped = async function (...args) {
       recalculateStrictly();
       return await origSubmit.apply(this, args);
     };
-    wrapped._v87Guarded = true;
+    wrapped._v88Guarded = true;
     window.submitKpiToCloud = wrapped;
   }
 
@@ -6039,6 +6076,7 @@ function doPost(e) {
     lockColumnsByRole();
     setTimeout(recalculateStrictly, 300);
   });
+
   const tbody = document.getElementById("kpiTableBody");
   if (tbody && typeof MutationObserver !== "undefined") {
     new MutationObserver(() => {
