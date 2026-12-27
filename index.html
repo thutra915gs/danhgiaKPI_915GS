@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v74";
+      var APP_VERSION = "2026.12.27.v75";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "74") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "75") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "74") {
-            url.searchParams.set("v", "74");
+          if (url.searchParams.get("v") !== "75") {
+            url.searchParams.set("v", "72");
             window.location.replace(url.toString());
           }
         }
@@ -5846,166 +5846,48 @@ function doPost(e) {
 })();
 </script>
 
+
+
 <script>
 (function() {
-  function cleanCardII() {
-    const valCol2 = document.getElementById("val-col2");
-    if (!valCol2) return;
-    const card = valCol2.closest(".metric-card");
-    if (!card) return;
-    card.querySelectorAll("*").forEach(el => {
-      if (el.children.length === 0 && /Khung chuẩn|Phần I \(30\)/i.test(el.textContent || "")) {
-        el.textContent = "";
-      }
-    });
+  function parseNum(v) {
+    if (v === "" || v === null || v === undefined) return NaN;
+    const n = parseFloat(String(v).replace(",", "."));
+    return Number.isFinite(n) ? n : NaN;
   }
 
-  function clearPartIIIDefaults() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return;
-    let inPartIII = false;
-    Array.from(tbody.rows).forEach(tr => {
-      if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
-        const htxt = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) inPartIII = true;
-        else if (/PHẦN I\b|PHẦN II\b/i.test(htxt)) inPartIII = false;
-        return;
-      }
-      const codeTxt = tr.cells[0] ? (tr.cells[0].textContent || "") : "";
-      if (inPartIII || /XS-/i.test(codeTxt)) {
-        tr.querySelectorAll("input.input-score").forEach(inp => {
-          if (!inp.dataset.touched) {
-            inp.value = "";
-            inp.setAttribute("placeholder", "Tự nhập");
-          }
-        });
-      }
-    });
+  function getActiveAuthRole() {
+    return String(window.currentAuthRole || localStorage.getItem("KPI_915_AUTH_ROLE") || "vc").toLowerCase();
   }
 
-  function recalcStrictlyNoDoubleCount() {
+  function applyRoleColumnPermissions() {
     const tbody = document.getElementById("kpiTableBody");
     if (!tbody) return;
-    let p1 = 0, p2 = 0, p3 = 0;
-    let section = 2;
+    const authRole = getActiveAuthRole();
+    const isTT = (authRole === "tt");
+    const isBGH = (authRole === "bgh");
+
     Array.from(tbody.rows).forEach(tr => {
-      if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
-        const htxt = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) section = 3;
-        else if (/PHẦN I\b/i.test(htxt)) section = 1;
-        else if (/PHẦN II\b/i.test(htxt)) section = 2;
-        return;
-      }
-      const codeTxt = tr.cells[0] ? (tr.cells[0].textContent || "") : "";
       const ins = Array.from(tr.querySelectorAll("input.input-score"));
-      if (!ins.length) return;
-      let chosen = 0;
-      for (let i = ins.length - 1; i >= 0; i--) {
-        const v = parseFloat(String(ins[i].value || "").replace(",", "."));
-        if (!isNaN(v)) { chosen = v; break; }
+      if (ins.length < 3) return;
+      const [c1, c2, c3] = ins;
+      if (isTT) {
+        c1.readOnly = true; c1.disabled = true; c1.classList.add("locked-score");
+        c2.readOnly = false; c2.disabled = false; c2.classList.remove("locked-score");
+        c3.readOnly = true; c3.disabled = true; c3.classList.add("locked-score");
+      } else if (isBGH) {
+        c1.readOnly = true; c1.disabled = true; c1.classList.add("locked-score");
+        c2.readOnly = true; c2.disabled = true; c2.classList.add("locked-score");
+        c3.readOnly = false; c3.disabled = false; c3.classList.remove("locked-score");
+      } else {
+        c1.readOnly = false; c1.disabled = false; c1.classList.remove("locked-score");
+        c2.readOnly = true; c2.disabled = true; c2.classList.add("locked-score");
+        c3.readOnly = true; c3.disabled = true; c3.classList.add("locked-score");
       }
-      if (section === 3 || /XS-/i.test(codeTxt)) p3 += chosen;
-      else if (section === 1 || /TC-/i.test(codeTxt)) p1 += chosen;
-      else p2 += chosen;
     });
-    const bonus = Math.min(10, Math.max(0, p3));
-    const el1 = document.getElementById("val-col1");
-    const el2 = document.getElementById("val-col2");
-    const elB = document.getElementById("val-bonus");
-    const elT = document.getElementById("val-total");
-    if (el1) el1.textContent = p1.toFixed(1);
-    if (el2) el2.textContent = p2.toFixed(1);
-    if (elB) elB.textContent = bonus.toFixed(1);
-    if (elT) elT.textContent = (p1 + p2 + bonus).toFixed(1);
   }
 
-  document.addEventListener("input", (e) => {
-    const inp = e.target;
-    if (!inp || !inp.matches || !inp.matches("input.input-score")) return;
-    inp.dataset.touched = "1";
-    setTimeout(() => {
-      cleanCardII();
-      recalcStrictlyNoDoubleCount();
-    }, 0);
-  });
-
-  window.addEventListener("DOMContentLoaded", () => {
-    cleanCardII();
-    clearPartIIIDefaults();
-    recalcStrictlyNoDoubleCount();
-    setTimeout(() => {
-      cleanCardII();
-      clearPartIIIDefaults();
-      recalcStrictlyNoDoubleCount();
-    }, 350);
-  });
-})();
-</script>
-
-
-<script>
-(function() {
-  function parseNum(v) {
-    if (v === "" || v === null || v === undefined) return NaN;
-    const n = parseFloat(String(v).replace(",", "."));
-    return Number.isFinite(n) ? n : NaN;
-  }
-  function computeExactPillars() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return;
-    let sumP1 = 0, sumP2 = 0, sumP3 = 0;
-    let section = 2;
-    Array.from(tbody.rows).forEach(tr => {
-      const firstCell = tr.cells && tr.cells[0];
-      if (!firstCell) return;
-      if (tr.cells.length === 1 || firstCell.colSpan >= 4) {
-        const h = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
-        else if (/PHẦN I\b/i.test(h)) section = 1;
-        else if (/PHẦN II\b/i.test(h)) section = 2;
-        return;
-      }
-      const code = (firstCell.textContent || "").trim();
-      const inputs = Array.from(tr.querySelectorAll("input.input-score"));
-      if (!inputs.length) return;
-      let rowScore = 0;
-      for (let i = inputs.length - 1; i >= 0; i--) {
-        const v = parseNum(inputs[i].value);
-        if (!Number.isNaN(v)) { rowScore = v; break; }
-      }
-      if (section === 3 || /^XS-/i.test(code)) sumP3 += rowScore;
-      else if (section === 1 || /^TC-/i.test(code)) sumP1 += rowScore;
-      else sumP2 += rowScore;
-    });
-    const bonus = Math.min(10, Math.max(0, sumP3));
-    const el1 = document.getElementById("val-col1");
-    const el2 = document.getElementById("val-col2");
-    const elB = document.getElementById("val-bonus");
-    const elT = document.getElementById("val-total");
-    if (el1) el1.textContent = sumP1.toFixed(1);
-    if (el2) el2.textContent = sumP2.toFixed(1);
-    if (elB) elB.textContent = bonus.toFixed(1);
-    if (elT) elT.textContent = (sumP1 + sumP2 + bonus).toFixed(1);
-  }
-  window.computeExactPillars = computeExactPillars;
-  document.addEventListener("input", (e) => {
-    if (e.target && e.target.matches && e.target.matches("input.input-score")) {
-      setTimeout(computeExactPillars, 0);
-    }
-  });
-  window.addEventListener("DOMContentLoaded", () => setTimeout(computeExactPillars, 250));
-})();
-</script>
-
-<script>
-(function() {
-  function parseNum(v) {
-    if (v === "" || v === null || v === undefined) return NaN;
-    const n = parseFloat(String(v).replace(",", "."));
-    return Number.isFinite(n) ? n : NaN;
-  }
-
-  function clearPartIIIPrefills() {
+  function clearPartIIIPrefillsOnOpen() {
     const tbody = document.getElementById("kpiTableBody");
     if (!tbody) return;
     let inP3 = false;
@@ -6028,38 +5910,6 @@ function doPost(e) {
         });
       }
     });
-  }
-
-  function getUnder70Warnings() {
-    const tbody = document.getElementById("kpiTableBody");
-    if (!tbody) return [];
-    const warns = [];
-    let section = 2;
-    Array.from(tbody.rows).forEach(tr => {
-      const c0 = tr.cells && tr.cells[0];
-      if (!c0) return;
-      if (tr.cells.length === 1 || c0.colSpan >= 4) {
-        const h = tr.textContent || "";
-        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
-        else if (/PHẦN I\b/i.test(h)) section = 1;
-        else if (/PHẦN II\b/i.test(h)) section = 2;
-        return;
-      }
-      if (section === 3) return;
-      const code = (c0.textContent || "").trim();
-      const maxVal = tr.cells[2] ? parseNum(tr.cells[2].textContent) : NaN;
-      if (!Number.isFinite(maxVal) || maxVal <= 0) return;
-      const ins = Array.from(tr.querySelectorAll("input.input-score"));
-      let active = NaN;
-      for (let i = ins.length - 1; i >= 0; i--) {
-        const v = parseNum(ins[i].value);
-        if (!Number.isNaN(v)) { active = v; break; }
-      }
-      if (!Number.isNaN(active) && active < 0.7 * maxVal) {
-        warns.push(`${code || "Tiêu chí"}: ${active.toFixed(1)}/${maxVal.toFixed(1)} (< 70%)`);
-      }
-    });
-    return warns;
   }
 
   function recalculateStrictly() {
@@ -6104,7 +5954,40 @@ function doPost(e) {
     if (elT) elT.textContent = (sumP1 + sumP2 + bonusCapped).toFixed(1);
   }
 
+  function getUnder70Warnings() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return [];
+    const warns = [];
+    let section = 2;
+    Array.from(tbody.rows).forEach(tr => {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) return;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const h = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
+        else if (/PHẦN I\b/i.test(h)) section = 1;
+        else if (/PHẦN II\b/i.test(h)) section = 2;
+        return;
+      }
+      if (section === 3) return;
+      const code = (c0.textContent || "").trim();
+      const maxVal = tr.cells[2] ? parseNum(tr.cells[2].textContent) : NaN;
+      if (!Number.isFinite(maxVal) || maxVal <= 0) return;
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      let active = NaN;
+      for (let i = ins.length - 1; i >= 0; i--) {
+        const v = parseNum(ins[i].value);
+        if (!Number.isNaN(v)) { active = v; break; }
+      }
+      if (!Number.isNaN(active) && active < 0.7 * maxVal) {
+        warns.push(`${code || "Tiêu chí"}: ${active.toFixed(1)}/${maxVal.toFixed(1)} (< 70%)`);
+      }
+    });
+    return warns;
+  }
+
   window.recalculateStrictly = recalculateStrictly;
+  window.applyRoleColumnPermissions = applyRoleColumnPermissions;
 
   window.openRankingRulesModal = function() {
     const modal = document.getElementById("customModal");
@@ -6180,9 +6063,14 @@ function doPost(e) {
   }, true);
 
   window.addEventListener("DOMContentLoaded", () => {
-    clearPartIIIPrefills();
+    clearPartIIIPrefillsOnOpen();
+    applyRoleColumnPermissions();
     recalculateStrictly();
-    setTimeout(() => { clearPartIIIPrefills(); recalculateStrictly(); }, 300);
+    setTimeout(() => {
+      clearPartIIIPrefillsOnOpen();
+      applyRoleColumnPermissions();
+      recalculateStrictly();
+    }, 350);
   });
 })();
 </script>
