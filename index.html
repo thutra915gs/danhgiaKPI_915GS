@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v68";
+      var APP_VERSION = "2026.12.27.v70";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "68") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "70") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "68") {
-            url.searchParams.set("v", "67";
+          if (url.searchParams.get("v") !== "70") {
+            url.searchParams.set("v", "70";
             window.location.replace(url.toString());
           }
         }
@@ -726,7 +726,12 @@
           <div class="metric-desc"></div>
         </div>
         <div class="metric-card">
-          <div class="metric-title">TỔNG ĐIỂM & XẾP LOẠI</div>
+          <div class="metric-title" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <span>TỔNG ĐIỂM & XẾP LOẠI</span>
+            <button type="button" class="btn btn-orange-outline no-print" style="padding:3px 8px; font-size:0.72rem; background:#fff7ed; color:#9a3412; border-color:#fdba74;" onclick="openRankingRulesModal()">
+              <i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại
+            </button>
+          </div>
           <div class="metric-value"><span id="val-total" style="color: var(--green-dark);">0.0</span> <span>/ <span id="max-total-base">100</span></span></div>
           <div>
             <span id="badge-rank" class="rank-badge rank-d">KHTNV (Không hoàn thành nhiệm vụ)</span>
@@ -5642,52 +5647,78 @@ function doPost(e) {
 </script>
 
 
+
+
+
+
+
 <script>
 (function() {
   function isBonusRow(tr) {
-    const txt = (tr.textContent || "");
     const codeCell = tr.cells && tr.cells[0] ? (tr.cells[0].textContent || "") : "";
-    return /XS-|PHẦN II:\s*I|PHẦN III|ĐIỂM CỘNG XẾP LOẠI/i.test(codeCell) || /XS-/i.test(txt);
+    const txt = tr.textContent || "";
+    return /XS-|PHẦN III|ĐIỂM CỘNG XẾP LOẠI/i.test(codeCell) || /XS-TH-|XS-TD-|XS-NV-/i.test(txt);
   }
 
-  function getRowRoleScore(tr) {
-    const ins = Array.from(tr.querySelectorAll("input.input-score"));
-    if (!ins.length) return 0;
-    for (let i = ins.length - 1; i >= 0; i--) {
-      if (!ins[i].disabled && ins[i].value !== "") {
-        const v = parseFloat(ins[i].value);
-        if (!isNaN(v)) return v;
+  function clearPartIIIPrefillsOnly() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+    let inPartIII = false;
+    Array.from(tbody.rows).forEach(tr => {
+      if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
+        const htxt = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) inPartIII = true;
+        else if (/PHẦN I\b|PHẦN II\b/i.test(htxt)) inPartIII = false;
+        return;
       }
-    }
-    for (let i = ins.length - 1; i >= 0; i--) {
-      const v = parseFloat(ins[i].value);
-      if (!isNaN(v)) return v;
-    }
-    return 0;
+      if (inPartIII || isBonusRow(tr)) {
+        tr.querySelectorAll("input.input-score").forEach(inp => {
+          if (!inp.dataset.userEdited) {
+            inp.value = "";
+            inp.setAttribute("placeholder", "Tự nhập");
+          }
+        });
+      }
+    });
   }
 
-  function recalculatePillarsStrictly() {
+  function parseScore(val) {
+    if (val === "" || val === null || val === undefined) return NaN;
+    const n = parseFloat(String(val).replace(",", "."));
+    return isNaN(n) ? NaN : n;
+  }
+
+  function recalculateStrictly() {
     const tbody = document.getElementById("kpiTableBody");
     if (!tbody) return;
     let sumP1 = 0, sumP2 = 0, sumP3 = 0;
-    let currentSection = 2;
+    let section = 2;
 
     Array.from(tbody.rows).forEach(tr => {
       if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
         const htxt = tr.textContent || "";
-        if (/PHẦN I\b/i.test(htxt)) currentSection = 1;
-        else if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) currentSection = 3;
-        else if (/PHẦN II\b/i.test(htxt)) currentSection = 2;
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) section = 3;
+        else if (/PHẦN I\b/i.test(htxt)) section = 1;
+        else if (/PHẦN II\b/i.test(htxt)) section = 2;
         return;
       }
       const codeTxt = tr.cells[0] ? (tr.cells[0].textContent || "") : "";
-      const score = getRowRoleScore(tr);
-      if (/XS-|PHẦN III/i.test(codeTxt) || currentSection === 3) {
-        sumP3 += score;
-      } else if (/TC-/i.test(codeTxt) || currentSection === 1) {
-        sumP1 += score;
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      if (!ins.length) return;
+
+      // Lấy điểm theo thứ tự ưu tiên: BGH (cuối) -> Tổ trưởng (giữa) -> Tự chấm (đầu)
+      let rowScore = 0;
+      for (let i = ins.length - 1; i >= 0; i--) {
+        const v = parseScore(ins[i].value);
+        if (!isNaN(v)) { rowScore = v; break; }
+      }
+
+      if (section === 3 || /XS-/i.test(codeTxt)) {
+        sumP3 += rowScore;
+      } else if (section === 1 || /TC-/i.test(codeTxt)) {
+        sumP1 += rowScore;
       } else {
-        sumP2 += score;
+        sumP2 += rowScore;
       }
     });
 
@@ -5702,49 +5733,117 @@ function doPost(e) {
     if (elT) elT.textContent = (sumP1 + sumP2 + bonusCapped).toFixed(1);
   }
 
-  function sanitizePartIII() {
-    const card = document.getElementById("nd233SectionIIICard");
-    if (card) {
-      const bonusWrap = document.getElementById("bonusScoreInput")?.closest("div");
-      if (bonusWrap) bonusWrap.remove();
-      card.querySelectorAll("label").forEach(lbl => {
-        if (/Điểm Phần III/i.test(lbl.textContent || "")) {
-          const parent = lbl.closest("div");
-          if (parent && parent !== card) parent.remove();
-          else lbl.remove();
-        }
-      });
-    }
+  function getUnder70CriteriaList() {
     const tbody = document.getElementById("kpiTableBody");
-    if (tbody) {
-      tbody.querySelectorAll("tr").forEach(tr => {
-        if (isBonusRow(tr)) {
-          tr.querySelectorAll("input.input-score").forEach(inp => {
-            if (!inp.dataset.userEdited) {
-              inp.value = "";
-              inp.setAttribute("placeholder", "Tự nhập");
-            }
-          });
-        }
-      });
-    }
-    recalculatePillarsStrictly();
+    if (!tbody) return [];
+    const warnings = [];
+    let section = 2;
+
+    Array.from(tbody.rows).forEach(tr => {
+      if (tr.cells.length === 1 || (tr.cells[0] && tr.cells[0].colSpan >= 4)) {
+        const htxt = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(htxt)) section = 3;
+        else if (/PHẦN I\b/i.test(htxt)) section = 1;
+        else if (/PHẦN II\b/i.test(htxt)) section = 2;
+        return;
+      }
+      if (section === 3) return;
+      const code = tr.cells[0] ? (tr.cells[0].textContent || "").trim() : "";
+      const maxVal = tr.cells[2] ? parseScore(tr.cells[2].textContent) : NaN;
+      if (isNaN(maxVal) || maxVal <= 0) return;
+
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      let activeScore = NaN;
+      for (let i = ins.length - 1; i >= 0; i--) {
+        const v = parseScore(ins[i].value);
+        if (!isNaN(v)) { activeScore = v; break; }
+      }
+      if (!isNaN(activeScore) && activeScore < 0.7 * maxVal) {
+        warnings.push(`${code || "Tiêu chí"}: ${activeScore.toFixed(1)}/${maxVal.toFixed(1)} (< 70%)`);
+      }
+    });
+    return warnings;
   }
+
+  window.openRankingRulesModal = function() {
+    const modal = document.getElementById("customModal");
+    const box = document.getElementById("customModalBox");
+    const header = document.getElementById("customModalHeader");
+    const msg = document.getElementById("customModalMessage");
+    const footer = document.getElementById("customModalFooter");
+    if (!modal || !msg || !header || !footer) return;
+
+    const under70 = getUnder70CriteriaList();
+    const warningHtml = under70.length
+      ? `<div style="margin-bottom:12px; padding:10px 12px; border-radius:8px; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:0.84rem; font-weight:700;">
+           <i class="fa-solid fa-triangle-exclamation"></i> Cảnh báo hạ bậc: Phiếu hiện có ${under70.length} tiêu chí dưới 70% điểm chuẩn (${under70.join("; ")}) — sẽ bị hạ 1 bậc xếp loại.
+         </div>`
+      : `<div style="margin-bottom:12px; padding:10px 12px; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46; font-size:0.84rem; font-weight:700;">
+           <i class="fa-solid fa-circle-check"></i> Hiện chưa phát hiện tiêu chí nào dưới 70% điểm chuẩn.
+         </div>`;
+
+    const tableHtml = `
+      ${warningHtml}
+      <div class="table-container" style="margin-bottom:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Mức xếp loại</th>
+              <th style="width:130px;">Mức điểm tổng (thang 100)</th>
+              <th>Điều kiện tiêu chí &amp; quy tắc hạ bậc</th>
+              <th style="width:190px;">Mức độ đáp ứng nhiệm vụ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong style="color:#15803d;">Mức 1: Hoàn thành xuất sắc nhiệm vụ</strong></td>
+              <td><strong>90 – 100 điểm</strong></td>
+              <td>Hoàn thành 100% các nhiệm vụ được giao, đúng thời hạn, bảo đảm chất lượng, hiệu quả, nổi bật, chuẩn mực, đáp ứng ≥ 1 tiêu chí thuộc Phần III.</td>
+              <td>Hoàn thành nổi bật, chuẩn mực, đủ minh chứng đúng hạn.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#1d4ed8;">Mức 2: Hoàn thành tốt nhiệm vụ</strong></td>
+              <td><strong>70 – dưới 90 điểm</strong></td>
+              <td>Hoàn thành 100% nhiệm vụ, đúng hạn, bảo đảm chất lượng, hiệu quả; hoặc ≥ 90 điểm nhưng bị hạ 1 bậc do có tiêu chí &lt; 70%.</td>
+              <td>Hoàn thành tốt nhiệm vụ, ít sai sót hoặc trừ điểm.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#a16207;">Mức 3: Hoàn thành nhiệm vụ</strong></td>
+              <td><strong>50 – dưới 70 điểm</strong></td>
+              <td>Hoàn thành 100% nhiệm vụ, số nhiệm vụ chưa bảo đảm tiến độ ≤ 20%; hoặc hạ 1 bậc từ Mức 2 xuống do có tiêu chí &lt; 70%.</td>
+              <td>Đáp ứng mức cơ bản, còn thiếu sót hoặc trễ hạn.</td>
+            </tr>
+            <tr>
+              <td><strong style="color:#b91c1c;">Mức 4: Không hoàn thành nhiệm vụ</strong></td>
+              <td><strong>Dưới 50 điểm</strong></td>
+              <td>Tổng điểm đánh giá dưới 50 điểm; hoặc hạ 1 bậc từ Mức 3 xuống do có tiêu chí &lt; 70%.</td>
+              <td>Nhiều hạn chế hoặc vi phạm, cần chấn chỉnh.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    if (box) box.classList.add("wide-modal");
+    header.innerHTML = '<i class="fa-solid fa-scale-balanced"></i> QUY TẮC &amp; TIÊU CHÍ XẾP LOẠI KPI (THANG 100)';
+    msg.innerHTML = tableHtml;
+    footer.innerHTML = '<button type="button" class="btn btn-orange-primary" onclick="closeCustomModal()">Đóng</button>';
+    modal.style.display = "flex";
+  };
 
   document.addEventListener("input", (e) => {
     const inp = e.target;
     if (!inp || !inp.matches || !inp.matches("input.input-score")) return;
     inp.dataset.userEdited = "1";
-    // Do NOT touch or auto-fill any other inputs; only recalculate totals
-    setTimeout(recalculatePillarsStrictly, 0);
+    setTimeout(recalculateStrictly, 0);
   });
 
   window.addEventListener("DOMContentLoaded", () => {
-    sanitizePartIII();
-    setTimeout(sanitizePartIII, 250);
+    clearPartIIIPrefillsOnly();
+    recalculateStrictly();
+    setTimeout(() => { clearPartIIIPrefillsOnly(); recalculateStrictly(); }, 300);
   });
 })();
 </script>
-
 </body>
 </html>
