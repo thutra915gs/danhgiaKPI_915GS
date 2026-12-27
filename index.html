@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v60";
+      var APP_VERSION = "2026.12.27.v61";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "60") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "61") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "60") {
-            url.searchParams.set("v", "60");
+          if (url.searchParams.get("v") !== "61") {
+            url.searchParams.set("v", "61");
             window.location.replace(url.toString());
           }
         }
@@ -5436,6 +5436,149 @@ function doPost(e) {
   window.addEventListener("DOMContentLoaded", () => {
     enforceV60Cards();
     setTimeout(enforceV60Cards, 250);
+  });
+})();
+</script>
+
+
+<script>
+(function() {
+  function getRowMax(inp) {
+    const tr = inp.closest("tr");
+    if (!tr || !tr.cells || tr.cells.length < 3) return null;
+    const maxVal = parseFloat(tr.cells[2].textContent);
+    return isNaN(maxVal) ? null : maxVal;
+  }
+
+  function applyMaxDefaultsAndLockTyping() {
+    const inputs = document.querySelectorAll("#kpiTableBody input.input-score");
+    inputs.forEach(inp => {
+      const maxVal = getRowMax(inp);
+      if (maxVal !== null) {
+        inp.setAttribute("min", "0");
+        inp.setAttribute("max", String(maxVal));
+        inp.setAttribute("step", "0.5");
+        inp.setAttribute("inputmode", "none");
+        inp.setAttribute("autocomplete", "off");
+        if (!inp.disabled && !inp.readOnly) {
+          if (String(inp.value || "").trim() === "" || parseFloat(inp.value) > maxVal) {
+            inp.value = String(maxVal);
+          }
+        }
+      }
+    });
+    recalcFromSpinners();
+  }
+
+  function recalcFromSpinners() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+    let col1 = 0, col2 = 0, hasAny = false;
+    tbody.querySelectorAll("tr").forEach(tr => {
+      const inputs = tr.querySelectorAll("input.input-score");
+      if (!inputs.length) return;
+      const maxVal = parseFloat(tr.cells[2]?.textContent);
+      let chosen = NaN;
+      for (let i = inputs.length - 1; i >= 0; i--) {
+        const raw = String(inputs[i].value || "").trim();
+        if (raw !== "") {
+          let num = parseFloat(raw);
+          if (!isNaN(num)) {
+            if (!isNaN(maxVal) && num > maxVal) num = maxVal;
+            if (num < 0) num = 0;
+            inputs[i].value = String(num);
+            chosen = num;
+            hasAny = true;
+            break;
+          }
+        }
+      }
+      if (!isNaN(chosen)) {
+        const codeCell = tr.cells[0] ? tr.cells[0].textContent : "";
+        if (codeCell.includes("TC-")) col1 += chosen;
+        else col2 += chosen;
+      }
+    });
+
+    const bonus = parseFloat(document.getElementById("val-bonus")?.textContent || "0") || 0;
+    const total = hasAny ? (col1 + col2 + bonus) : 0;
+
+    const c1El = document.getElementById("val-col1");
+    const c2El = document.getElementById("val-col2");
+    const totEl = document.getElementById("val-total");
+    if (c1El) c1El.textContent = col1.toFixed(1);
+    if (c2El) c2El.textContent = col2.toFixed(1);
+    if (totEl) totEl.textContent = total.toFixed(1);
+
+    const badge = document.getElementById("badge-rank");
+    if (badge && typeof window.classifyKpiLevel === "function") {
+      let hasUnder70 = false;
+      tbody.querySelectorAll("tr").forEach(tr => {
+        const maxVal = parseFloat(tr.cells[2]?.textContent);
+        const inputs = tr.querySelectorAll("input.input-score");
+        if (!(maxVal > 0) || !inputs.length) return;
+        for (let i = inputs.length - 1; i >= 0; i--) {
+          const v = parseFloat(inputs[i].value);
+          if (!isNaN(v)) {
+            if (v < 0.7 * maxVal) hasUnder70 = true;
+            break;
+          }
+        }
+      });
+      const res = window.classifyKpiLevel(total, hasUnder70, 0, { hasPartIII: bonus > 0 });
+      badge.className = "rank-badge " + res.badgeClass;
+      badge.textContent = res.label;
+    }
+  }
+
+  // Block direct typing & pasting while keeping spinner arrows (ArrowUp/ArrowDown) working
+  document.addEventListener("keydown", (e) => {
+    const inp = e.target && e.target.matches && e.target.matches("#kpiTableBody input.input-score") ? e.target : null;
+    if (!inp) return;
+    if (e.key === "ArrowUp" || e.key === "ArrowDown" || e.key === "Tab") {
+      return;
+    }
+    e.preventDefault();
+  }, true);
+
+  document.addEventListener("paste", (e) => {
+    if (e.target && e.target.matches && e.target.matches("#kpiTableBody input.input-score")) {
+      e.preventDefault();
+    }
+  }, true);
+
+  document.addEventListener("beforeinput", (e) => {
+    if (e.target && e.target.matches && e.target.matches("#kpiTableBody input.input-score")) {
+      if (e.inputType !== "insertReplacementText" && e.inputType !== "deleteContentBackward") {
+        e.preventDefault();
+      }
+    }
+  }, true);
+
+  document.addEventListener("change", (e) => {
+    const inp = e.target && e.target.matches && e.target.matches("#kpiTableBody input.input-score") ? e.target : null;
+    if (!inp) return;
+    const maxVal = getRowMax(inp);
+    let num = parseFloat(inp.value);
+    if (isNaN(num)) num = maxVal !== null ? maxVal : 0;
+    if (num < 0) num = 0;
+    if (maxVal !== null && num > maxVal) num = maxVal;
+    inp.value = String(num);
+    recalcFromSpinners();
+  });
+
+  // Watch tbody updates so every role switch gets max defaults & spinner lock
+  const tbody = document.getElementById("kpiTableBody");
+  if (tbody && typeof MutationObserver !== "undefined") {
+    const obs = new MutationObserver(() => {
+      setTimeout(applyMaxDefaultsAndLockTyping, 40);
+    });
+    obs.observe(tbody, { childList: true, subtree: true });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(applyMaxDefaultsAndLockTyping, 220);
+    setTimeout(applyMaxDefaultsAndLockTyping, 600);
   });
 })();
 </script>
