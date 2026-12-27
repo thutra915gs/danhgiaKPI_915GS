@@ -6313,7 +6313,208 @@ function doPost(e) {
     }).observe(tbodyEl, { childList: true, subtree: true });
   }
 })();
-</script>
+<script>
+(function () {
+  const getRole = () => (typeof currentAuthRole !== "undefined" && currentAuthRole) ? String(currentAuthRole).toLowerCase() : "vc";
 
+  const parseNum = (v) => {
+    if (v === null || v === undefined) return NaN;
+    const s = String(v).trim().replace(",", ".");
+    if (!s) return NaN;
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? n : NaN;
+  };
+
+  function showRankingModal() {
+    const content = `
+      <div style="text-align:left;font-size:0.9rem;line-height:1.6;">
+        <p><strong>Nguyên tắc tính:</strong> Tổng = Phần I + Phần II (đã kẹp trần theo VTVL) + Phần III Điểm cộng (tối đa 10). <strong>Không</strong> cộng Phần III vào Phần II.</p>
+        <ul style="margin:8px 0 10px 18px;">
+          <li><strong>Mức 1 (Hoàn thành xuất sắc):</strong> &ge; 90 điểm và không có tiêu chí &lt; 70%.</li>
+          <li><strong>Mức 2 (Hoàn thành tốt):</strong> 70 – 89.9 điểm (hoặc hạ bậc từ Mức 1 nếu có tiêu chí &lt; 70%).</li>
+          <li><strong>Mức 3 (Đạt yêu cầu):</strong> 50 – 69.9 điểm (hoặc hạ bậc từ Mức 2 nếu có tiêu chí &lt; 70%).</li>
+          <li><strong>Mức 4 (Cần cố gắng):</strong> &lt; 50 điểm.</li>
+        </ul>
+        <p><strong>Phân quyền cột:</strong> Viên chức mở cột 1; Tổ trưởng mở cột 1–2; BGH mở cột 1–2–3 (áp dụng cho cả Phần III).</p>
+      </div>
+    `;
+    const overlay = document.getElementById("customModal");
+    const header = document.getElementById("customModalHeader");
+    const body = document.getElementById("customModalMessage");
+    const footer = document.getElementById("customModalFooter");
+    if (overlay && header && body && footer) {
+      header.innerHTML = '<i class="fa-solid fa-scale-balanced"></i> QUY TẮC XẾP LOẠI KPI';
+      body.innerHTML = content;
+      footer.innerHTML = '<button type="button" class="btn btn-orange-primary" id="btnCloseRankingModal">Đóng</button>';
+      overlay.style.display = "flex";
+      overlay.style.zIndex = "999999";
+      document.getElementById("btnCloseRankingModal").onclick = () => {
+        if (typeof closeCustomModal === "function") closeCustomModal();
+        else overlay.style.display = "none";
+      };
+    } else {
+      alert("Mức 1: >=90đ (không tiêu chí <70%) | Mức 2: 70-89.9đ | Mức 3: 50-69.9đ | Mức 4: <50đ");
+    }
+  }
+  window.openRankingRulesModal = showRankingModal;
+
+  function fixSingleRankingButton() {
+    const badge = document.getElementById("badge-rank");
+    const card = badge ? badge.closest(".metric-card") : null;
+    const titleEl = card ? card.querySelector(".metric-title") : null;
+    if (!titleEl) return;
+
+    // Xóa mọi nút/phần tử trùng chữ "Quy tắc xếp loại" trong card
+    card.querySelectorAll("button, a, [role='button']").forEach((el) => {
+      if (/quy tắc xếp loại/i.test(el.textContent || "")) el.remove();
+    });
+
+    titleEl.style.display = "flex";
+    titleEl.style.alignItems = "center";
+    titleEl.style.justifyContent = "space-between";
+    titleEl.style.gap = "6px";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "btnRankingRules";
+    btn.className = "btn btn-orange-outline no-print";
+    btn.style.cssText = "padding:3px 8px;font-size:0.72rem;background:#fff7ed;color:#9a3412;border-color:#fdba74;display:inline-flex;align-items:center;gap:4px;";
+    btn.innerHTML = '<i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại';
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showRankingModal();
+    });
+    titleEl.appendChild(btn);
+  }
+
+  function lockColumnsByRole() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+    const role = getRole();
+
+    Array.from(tbody.rows).forEach((tr) => {
+      const inputs = Array.from(tr.querySelectorAll("input.input-score"));
+      if (inputs.length < 3) return;
+      const [colSelf, colLead, colBgh] = inputs;
+
+      const setLock = (inp, locked) => {
+        if (!inp) return;
+        inp.disabled = locked;
+        inp.readOnly = locked;
+        inp.classList.toggle("locked-score", locked);
+      };
+
+      if (role === "vc") {
+        setLock(colSelf, false);
+        setLock(colLead, true);
+        setLock(colBgh, true);
+      } else if (role === "tt") {
+        setLock(colSelf, true);
+        setLock(colLead, false);
+        setLock(colBgh, true);
+      } else {
+        // bgh hoặc tk
+        const isBgh = role === "bgh";
+        setLock(colSelf, isBgh);
+        setLock(colLead, isBgh);
+        setLock(colBgh, !isBgh);
+      }
+    });
+  }
+
+  function recalcFixed() {
+    fixSingleRankingButton();
+    lockColumnsByRole();
+
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+
+    const role = getRole();
+    const order = role === "bgh" ? [2, 1, 0] : role === "tt" ? [1, 0] : [0];
+
+    let section = 2, p1 = 0, p2 = 0, p3 = 0, hasUnder70 = false;
+
+    Array.from(tbody.rows).forEach((tr) => {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) return;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const t = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(t)) section = 3;
+        else if (/PHẦN I\b/i.test(t)) section = 1;
+        else if (/PHẦN II\b/i.test(t)) section = 2;
+        return;
+      }
+
+      const code = (c0.textContent || "").trim();
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      if (!ins.length) return;
+
+      let val = 0;
+      for (const i of order) {
+        const n = parseNum(ins[i] ? ins[i].value : "");
+        if (!Number.isNaN(n)) { val = n; break; }
+      }
+
+      if (section === 3 || /^(XS-|P3_)/i.test(code)) {
+        p3 += val;
+      } else if (section === 1 || /^TC-/i.test(code)) {
+        p1 += val;
+      } else {
+        p2 += val;
+        const maxRow = parseNum(tr.cells[2] ? tr.cells[2].textContent : "");
+        if (maxRow > 0 && val < maxRow * 0.7) hasUnder70 = true;
+      }
+    });
+
+    const maxP1 = parseNum(document.getElementById("max-col1")?.textContent) || 30;
+    const maxP2 = parseNum(document.getElementById("max-col2")?.textContent) || 60;
+    const p1Safe = Math.min(Math.max(0, p1), maxP1);
+    const p2Safe = Math.min(Math.max(0, p2), maxP2);
+    const bonusSafe = Math.min(Math.max(0, p3), 10);
+    const total = p1Safe + p2Safe + bonusSafe;
+
+    const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setText("val-col1", p1Safe.toFixed(1));
+    setText("val-col2", p2Safe.toFixed(1));
+    setText("val-bonus", bonusSafe.toFixed(1));
+    setText("val-total", total.toFixed(1));
+
+    const badge = document.getElementById("badge-rank");
+    if (badge) {
+      if (total >= 90 && !hasUnder70) {
+        badge.textContent = "Mức 1: Hoàn thành xuất sắc nhiệm vụ";
+        badge.className = "rank-badge rank-a";
+      } else if (total >= 70 && !hasUnder70) {
+        badge.textContent = "Mức 2: Hoàn thành tốt nhiệm vụ";
+        badge.className = "rank-badge rank-b";
+      } else if (total >= 50) {
+        badge.textContent = hasUnder70 && total >= 70 ? "Mức 3: Đạt yêu cầu (hạ bậc)" : "Mức 3: Đạt yêu cầu";
+        badge.className = "rank-badge rank-c";
+      } else {
+        badge.textContent = "Mức 4: Cần cố gắng";
+        badge.className = "rank-badge rank-d";
+      }
+    }
+  }
+
+  window.recalculateStrictly = recalcFixed;
+  window.recalcStrictlyNoDoubleCount = recalcFixed;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    fixSingleRankingButton();
+    lockColumnsByRole();
+    setTimeout(recalcFixed, 300);
+  });
+
+  const tbody = document.getElementById("kpiTableBody");
+  if (tbody && typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => {
+      fixSingleRankingButton();
+      lockColumnsByRole();
+    }).observe(tbody, { childList: true, subtree: true });
+  }
+})();
+</script>
 </body>
 </html>
