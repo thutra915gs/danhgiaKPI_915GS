@@ -6085,6 +6085,235 @@ function doPost(e) {
     }).observe(obsTarget, { childList: true, subtree: true });
   }
 })();
+<script>
+(function () {
+  function parseScore(v) {
+    if (v === null || v === undefined) return NaN;
+    const s = String(v).trim().replace(",", ".");
+    if (s === "") return NaN;
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? n : NaN;
+  }
+
+  function getRole() {
+    if (typeof currentAuthRole !== "undefined" && currentAuthRole) return currentAuthRole;
+    return "vc";
+  }
+
+  function isPartIII(tr, section) {
+    if (section === 3) return true;
+    const code = (tr.cells && tr.cells[0] ? tr.cells[0].textContent : "").trim();
+    return /^(XS-|P3_)/i.test(code);
+  }
+
+  function ensureRankingButton() {
+    const badge = document.getElementById("badge-rank");
+    if (!badge) return;
+    const card = badge.closest(".metric-card");
+    const titleEl = card ? card.querySelector(".metric-title") : null;
+    if (!titleEl) return;
+
+    titleEl.style.display = "flex";
+    titleEl.style.alignItems = "center";
+    titleEl.style.justifyContent = "space-between";
+    titleEl.style.gap = "6px";
+
+    const existing = Array.from(document.querySelectorAll("#btnRankingRules"));
+    existing.slice(1).forEach((el) => el.remove());
+
+    let btn = existing[0];
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "btnRankingRules";
+      btn.className = "btn btn-orange-outline no-print";
+      btn.style.cssText = "padding:3px 8px;font-size:0.72rem;background:#fff7ed;color:#9a3412;border-color:#fdba74;display:inline-flex;align-items:center;gap:4px;";
+      btn.innerHTML = '<i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại';
+      titleEl.appendChild(btn);
+    } else if (btn.parentElement !== titleEl) {
+      titleEl.appendChild(btn);
+    }
+
+    btn.onclick = function () {
+      window.openRankingRulesModal();
+    };
+  }
+
+  window.openRankingRulesModal = function () {
+    const html = `
+      <div style="text-align:left;font-size:0.88rem;line-height:1.6;">
+        <p><strong>Nguyên tắc tính:</strong> Phần I (30) + Phần II (theo VTVL) + Phần III Điểm cộng NĐ 233/2026/NĐ-CP (tối đa 10). Điểm cộng <strong>không</strong> cộng vào Phần II.</p>
+        <ul style="margin:8px 0 10px 18px;">
+          <li><strong>Mức 1 (Hoàn thành xuất sắc nhiệm vụ):</strong> &ge; 90 điểm và không có tiêu chí nào &lt; 70% điểm chuẩn.</li>
+          <li><strong>Mức 2 (Hoàn thành tốt nhiệm vụ):</strong> 70 – 89.9 điểm (hoặc hạ bậc từ Mức 1 nếu có tiêu chí &lt; 70%).</li>
+          <li><strong>Mức 3 (Đạt yêu cầu):</strong> 50 – 69.9 điểm (hoặc hạ bậc từ Mức 2 nếu có tiêu chí &lt; 70%).</li>
+          <li><strong>Mức 4 (Cần cố gắng):</strong> &lt; 50 điểm hoặc vi phạm theo quy định.</li>
+        </ul>
+      </div>
+    `;
+    const overlay = document.getElementById("customModal");
+    const header = document.getElementById("customModalHeader");
+    const body = document.getElementById("customModalMessage");
+    const footer = document.getElementById("customModalFooter");
+    if (overlay && header && body && footer) {
+      header.innerHTML = '<i class="fa-solid fa-scale-balanced"></i> QUY TẮC XẾP LOẠI KPI';
+      body.innerHTML = html;
+      footer.innerHTML = '<button type="button" class="btn btn-orange-primary" onclick="closeCustomModal()">Đóng</button>';
+      overlay.style.display = "flex";
+    } else {
+      alert("Mức 1: >=90đ (không tiêu chí <70%) | Mức 2: 70-89.9đ | Mức 3: 50-69.9đ | Mức 4: <50đ");
+    }
+  };
+
+  function applyLocksAndClearPartIII() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+    const role = getRole();
+    let section = 2;
+
+    Array.from(tbody.rows).forEach((tr) => {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) return;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const txt = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(txt)) section = 3;
+        else if (/PHẦN I\b/i.test(txt)) section = 1;
+        else if (/PHẦN II\b/i.test(txt)) section = 2;
+        return;
+      }
+
+      const inputs = Array.from(tr.querySelectorAll("input.input-score"));
+      if (inputs.length >= 3) {
+        const [, colLead, colBgh] = inputs;
+        if (role === "vc") {
+          [colLead, colBgh].forEach((inp) => {
+            if (!inp) return;
+            inp.disabled = true;
+            inp.readOnly = true;
+            inp.classList.add("locked-score");
+            if (isPartIII(tr, section) && inp.dataset.bghApproved !== "1") {
+              inp.value = "";
+            }
+          });
+        } else if (role === "tt" && colBgh) {
+          colBgh.disabled = true;
+          colBgh.readOnly = true;
+          colBgh.classList.add("locked-score");
+        }
+      }
+    });
+  }
+
+  function updateBadge(total, hasUnder70) {
+    const badge = document.getElementById("badge-rank");
+    if (!badge) return;
+    if (total >= 90) {
+      badge.textContent = hasUnder70
+        ? "Mức 2: Hoàn thành tốt nhiệm vụ (hạ bậc do tiêu chí < 70%)"
+        : "Mức 1: Hoàn thành xuất sắc nhiệm vụ";
+      badge.className = hasUnder70 ? "rank-badge rank-b" : "rank-badge rank-a";
+    } else if (total >= 70) {
+      badge.textContent = hasUnder70
+        ? "Mức 3: Đạt yêu cầu (hạ bậc do tiêu chí < 70%)"
+        : "Mức 2: Hoàn thành tốt nhiệm vụ";
+      badge.className = hasUnder70 ? "rank-badge rank-c" : "rank-badge rank-b";
+    } else if (total >= 50) {
+      badge.textContent = "Mức 3: Đạt yêu cầu";
+      badge.className = "rank-badge rank-c";
+    } else {
+      badge.textContent = "Mức 4: Cần cố gắng";
+      badge.className = "rank-badge rank-d";
+    }
+  }
+
+  function recalculateStrictly() {
+    applyLocksAndClearPartIII();
+    ensureRankingButton();
+
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return;
+
+    const role = getRole();
+    const idxOrder = role === "bgh" ? [2, 1, 0] : role === "tt" ? [1, 0] : [0];
+
+    let p1 = 0, p2 = 0, p3 = 0, section = 2, hasUnder70 = false;
+
+    Array.from(tbody.rows).forEach((tr) => {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) return;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const txt = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(txt)) section = 3;
+        else if (/PHẦN I\b/i.test(txt)) section = 1;
+        else if (/PHẦN II\b/i.test(txt)) section = 2;
+        return;
+      }
+
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      if (!ins.length) return;
+
+      let val = 0;
+      for (const idx of idxOrder) {
+        const n = parseScore(ins[idx] ? ins[idx].value : "");
+        if (!Number.isNaN(n)) { val = n; break; }
+      }
+
+      const part3 = isPartIII(tr, section);
+      if (part3) {
+        p3 += val;
+      } else if (section === 1 || /^TC-/i.test((c0.textContent || "").trim())) {
+        p1 += val;
+      } else {
+        p2 += val;
+        const maxVal = parseScore(tr.cells[2] ? tr.cells[2].textContent : "");
+        if (maxVal > 0 && val < maxVal * 0.7) hasUnder70 = true;
+      }
+    });
+
+    const maxP2 = parseScore(document.getElementById("max-col2")?.textContent) || 60;
+    const p2Safe = Math.min(Math.max(0, p2), maxP2);
+    const bonus = Math.min(10, Math.max(0, p3));
+    const total = p1 + p2Safe + bonus;
+
+    const el1 = document.getElementById("val-col1");
+    const el2 = document.getElementById("val-col2");
+    const elB = document.getElementById("val-bonus");
+    const elT = document.getElementById("val-total");
+    if (el1) el1.textContent = p1.toFixed(1);
+    if (el2) el2.textContent = p2Safe.toFixed(1);
+    if (elB) elB.textContent = bonus.toFixed(1);
+    if (elT) elT.textContent = total.toFixed(1);
+    updateBadge(total, hasUnder70);
+  }
+
+  window.recalculateStrictly = recalculateStrictly;
+  window.recalcStrictlyNoDoubleCount = recalculateStrictly;
+
+  const origSubmit = window.submitKpiToCloud;
+  if (typeof origSubmit === "function" && !origSubmit._kpiGuard) {
+    const wrapped = async function (...args) {
+      recalculateStrictly();
+      return await origSubmit.apply(this, args);
+    };
+    wrapped._kpiGuard = true;
+    window.submitKpiToCloud = wrapped;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    ensureRankingButton();
+    applyLocksAndClearPartIII();
+    setTimeout(recalculateStrictly, 300);
+  });
+
+  const tbodyEl = document.getElementById("kpiTableBody");
+  if (tbodyEl && typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => {
+      ensureRankingButton();
+      applyLocksAndClearPartIII();
+    }).observe(tbodyEl, { childList: true, subtree: true });
+  }
+})();
 </script>
+
 </body>
 </html>
