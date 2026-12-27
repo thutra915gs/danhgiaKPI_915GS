@@ -3,15 +3,15 @@
 <head>
   <script>
     (function() {
-      var APP_VERSION = "2026.12.27.v82";
+      var APP_VERSION = "2026.12.27.v83";
       try {
         localStorage.removeItem("KPI_915_VTVL_UNIT_RECORDS");
         var savedVer = localStorage.getItem("KPI_915_APP_VERSION");
         var url = new URL(window.location.href);
-        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "82") {
+        if (savedVer !== APP_VERSION || url.searchParams.get("v") !== "83") {
           localStorage.setItem("KPI_915_APP_VERSION", APP_VERSION);
-          if (url.searchParams.get("v") !== "82") {
-            url.searchParams.set("v", "82");
+          if (url.searchParams.get("v") !== "83") {
+            url.searchParams.set("v", "83");
             window.location.replace(url.toString());
           }
         }
@@ -727,7 +727,7 @@
         </div>
         <div class="metric-card">
           <div class="metric-title" style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-            <span>TỔNG ĐIỂM & XẾP LOẠI</span>
+            <span>TỔNG ĐIỂM & XẾP LOẠI</span><button type="button" id="btnRankingRules" class="btn btn-orange-outline no-print" style="padding:3px 8px;font-size:0.72rem;background:#fff7ed;color:#9a3412;border-color:#fdba74;display:inline-flex;align-items:center;gap:4px;" onclick="if(typeof openRankingRulesModal==='function')openRankingRulesModal()"><i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại</button>
             <button type="button" class="btn btn-orange-outline no-print" style="padding:3px 8px; font-size:0.72rem; background:#fff7ed; color:#9a3412; border-color:#fdba74;" onclick="openRankingRulesModal()">
               <i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại
             </button>
@@ -5835,6 +5835,12 @@ function doPost(e) {
 </script>
 <script>
 (function() {
+  function parseNum(v) {
+    if (v === "" || v === null || v === undefined) return NaN;
+    const n = parseFloat(String(v).replace(",", "."));
+    return Number.isFinite(n) ? n : NaN;
+  }
+
   function isPartIIIRow(tr) {
     if (!tr || !tr.cells || !tr.cells.length) return false;
     const code = (tr.cells[0].textContent || "").trim();
@@ -5846,14 +5852,40 @@ function doPost(e) {
     return false;
   }
 
+  function ensureRankingRulesButton() {
+    const badge = document.getElementById("badge-rank");
+    if (!badge) return;
+    const card = badge.closest(".metric-card");
+    if (!card) return;
+    const titleEl = card.querySelector(".metric-title");
+    if (titleEl) {
+      titleEl.style.display = "flex";
+      titleEl.style.alignItems = "center";
+      titleEl.style.justifyContent = "space-between";
+      titleEl.style.gap = "6px";
+      if (!titleEl.querySelector("#btnRankingRules")) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "btnRankingRules";
+        btn.className = "btn btn-orange-outline no-print";
+        btn.style.cssText = "padding:3px 8px;font-size:0.72rem;background:#fff7ed;color:#9a3412;border-color:#fdba74;display:inline-flex;align-items:center;gap:4px;";
+        btn.innerHTML = '<i class="fa-solid fa-circle-info"></i> Quy tắc xếp loại';
+        btn.onclick = function() {
+          if (typeof openRankingRulesModal === "function") openRankingRulesModal();
+        };
+        titleEl.appendChild(btn);
+      }
+    }
+  }
+
   function enforceRoleLocksAndPartIII() {
     const tbody = document.getElementById("kpiTableBody");
     if (!tbody) return;
     const role = (typeof currentAuthRole !== "undefined") ? currentAuthRole : "vc";
     const isVC = (role === "vc");
     const isTT = (role === "tt");
-
     let inPartIII = false;
+
     Array.from(tbody.rows).forEach(tr => {
       const c0 = tr.cells && tr.cells[0];
       if (!c0) return;
@@ -5863,45 +5895,96 @@ function doPost(e) {
         else if (/PHẦN I\b|PHẦN II\b/i.test(h)) inPartIII = false;
         return;
       }
-
       const inputs = Array.from(tr.querySelectorAll("input.input-score"));
       if (inputs.length >= 3) {
-        const colSelf = inputs[0];
-        const colLead = inputs[1];
-        const colBgh  = inputs[2];
-
+        const [, colLead, colBgh] = inputs;
         if (isVC) {
           [colLead, colBgh].forEach(inp => {
             if (!inp) return;
             inp.disabled = true;
             inp.readOnly = true;
             inp.classList.add("locked-score");
-            if (inPartIII || isPartIIIRow(tr)) {
-              if (inp.dataset.bghApproved !== "1") {
-                inp.value = "";
-              }
+            if ((inPartIII || isPartIIIRow(tr)) && inp.dataset.bghApproved !== "1") {
+              inp.value = "";
             }
           });
-        } else if (isTT) {
-          if (colBgh) {
-            colBgh.disabled = true;
-            colBgh.readOnly = true;
-            colBgh.classList.add("locked-score");
-          }
+        } else if (isTT && colBgh) {
+          colBgh.disabled = true;
+          colBgh.readOnly = true;
+          colBgh.classList.add("locked-score");
         }
       }
     });
   }
 
-  const origRecalc = window.recalculateStrictly;
-  window.recalculateStrictly = function() {
-    enforceRoleLocksAndPartIII();
-    if (typeof origRecalc === "function") {
-      origRecalc();
+  function hasAnyCriteriaUnder70Pct() {
+    const tbody = document.getElementById("kpiTableBody");
+    if (!tbody) return false;
+    let section = 2;
+    for (const tr of Array.from(tbody.rows)) {
+      const c0 = tr.cells && tr.cells[0];
+      if (!c0) continue;
+      if (tr.cells.length === 1 || c0.colSpan >= 4) {
+        const h = tr.textContent || "";
+        if (/PHẦN III|ĐIỂM CỘNG|NĐ 233/i.test(h)) section = 3;
+        else if (/PHẦN I\b/i.test(h)) section = 1;
+        else if (/PHẦN II\b/i.test(h)) section = 2;
+        continue;
+      }
+      if (section === 3) continue;
+      const maxVal = parseFloat(String(tr.cells[2]?.textContent || "").replace(",", "."));
+      if (!Number.isFinite(maxVal) || maxVal <= 0) continue;
+      const ins = Array.from(tr.querySelectorAll("input.input-score"));
+      for (let i = ins.length - 1; i >= 0; i--) {
+        const v = parseNum(ins[i].value);
+        if (!Number.isNaN(v)) {
+          if (v < maxVal * 0.7) return true;
+          break;
+        }
+      }
     }
+    return false;
+  }
+
+  function updateRankBadge(total) {
+    const badge = document.getElementById("badge-rank");
+    if (!badge) return;
+    const under70 = hasAnyCriteriaUnder70Pct();
+    if (total >= 90) {
+      if (under70) {
+        badge.textContent = "Mức 2: Hoàn thành tốt nhiệm vụ (hạ bậc do tiêu chí < 70%)";
+        badge.className = "rank-badge rank-b";
+      } else {
+        badge.textContent = "Mức 1: Hoàn thành xuất sắc nhiệm vụ";
+        badge.className = "rank-badge rank-a";
+      }
+    } else if (total >= 70) {
+      if (under70) {
+        badge.textContent = "Mức 3: Đạt yêu cầu (hạ bậc do tiêu chí < 70%)";
+        badge.className = "rank-badge rank-c";
+      } else {
+        badge.textContent = "Mức 2: Hoàn thành tốt nhiệm vụ";
+        badge.className = "rank-badge rank-b";
+      }
+    } else if (total >= 50) {
+      badge.textContent = "Mức 3: Đạt yêu cầu";
+      badge.className = "rank-badge rank-c";
+    } else {
+      badge.textContent = "Mức 4: Cần cố gắng";
+      badge.className = "rank-badge rank-d";
+    }
+  }
+
+  function recalculateStrictly() {
+    enforceRoleLocksAndPartIII();
+    ensureRankingRulesButton();
     const tbody = document.getElementById("kpiTableBody");
     if (!tbody) return;
+
     let p1 = 0, p2 = 0, p3 = 0, section = 2;
+    const role = (typeof currentAuthRole !== "undefined") ? currentAuthRole : "vc";
+    const idxOrder = role === "bgh" ? [2, 1, 0] : (role === "tt" ? [1, 0] : [0]);
+
     Array.from(tbody.rows).forEach(tr => {
       const c0 = tr.cells && tr.cells[0];
       if (!c0) return;
@@ -5915,17 +5998,12 @@ function doPost(e) {
       const code = (c0.textContent || "").trim();
       const ins = Array.from(tr.querySelectorAll("input.input-score"));
       if (!ins.length) return;
-      const role = (typeof currentAuthRole !== "undefined") ? currentAuthRole : "vc";
-      const idxOrder = role === "bgh" ? [2, 1, 0] : (role === "tt" ? [1, 0] : [0]);
       let val = 0;
       for (const idx of idxOrder) {
         const inp = ins[idx];
         if (!inp) continue;
-        const raw = String(inp.value || "").trim().replace(",", ".");
-        if (raw !== "" && !Number.isNaN(parseFloat(raw))) {
-          val = parseFloat(raw);
-          break;
-        }
+        const v = parseNum(inp.value);
+        if (!Number.isNaN(v)) { val = v; break; }
       }
       if (section === 3 || /^(XS-|P3_)/i.test(code)) p3 += val;
       else if (section === 1 || /^TC-/i.test(code)) p1 += val;
@@ -5933,32 +6011,36 @@ function doPost(e) {
     });
 
     const bonus = Math.min(10, Math.max(0, p3));
+    const maxP2 = parseFloat(document.getElementById("max-col2")?.textContent || "60") || 60;
+    const p2Safe = Math.min(p2, maxP2);
+    const total = p1 + p2Safe + bonus;
+
     const el1 = document.getElementById("val-col1");
     const el2 = document.getElementById("val-col2");
     const elB = document.getElementById("val-bonus");
     const elT = document.getElementById("val-total");
-    const maxP2 = parseFloat(document.getElementById("max-col2")?.textContent || "60") || 60;
-    const p2Safe = Math.min(p2, maxP2);
-
     if (el1) el1.textContent = p1.toFixed(1);
     if (el2) el2.textContent = p2Safe.toFixed(1);
     if (elB) elB.textContent = bonus.toFixed(1);
-    if (elT) elT.textContent = (p1 + p2Safe + bonus).toFixed(1);
-    if (typeof updateRankBadge === "function") updateRankBadge(p1 + p2Safe + bonus);
-  };
+    if (elT) elT.textContent = total.toFixed(1);
+    updateRankBadge(total);
+  }
 
-  window.recalcStrictlyNoDoubleCount = window.recalculateStrictly;
+  window.recalculateStrictly = recalculateStrictly;
+  window.recalcStrictlyNoDoubleCount = recalculateStrictly;
 
   document.addEventListener("DOMContentLoaded", () => {
+    ensureRankingRulesButton();
     enforceRoleLocksAndPartIII();
-    setTimeout(() => { enforceRoleLocksAndPartIII(); window.recalculateStrictly(); }, 400);
+    setTimeout(() => { ensureRankingRulesButton(); enforceRoleLocksAndPartIII(); recalculateStrictly(); }, 400);
   });
+
   const obsTarget = document.getElementById("kpiTableBody");
   if (obsTarget && typeof MutationObserver !== "undefined") {
-    const mo = new MutationObserver(() => {
+    new MutationObserver(() => {
+      ensureRankingRulesButton();
       enforceRoleLocksAndPartIII();
-    });
-    mo.observe(obsTarget, { childList: true, subtree: true });
+    }).observe(obsTarget, { childList: true, subtree: true });
   }
 })();
 </script>
